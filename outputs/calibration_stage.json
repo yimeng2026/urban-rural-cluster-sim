@@ -1,0 +1,17 @@
+{
+  "A_stage_dependence": {
+    "N": 8389,
+    "linear_slope": -0.03468,
+    "linear_intercept": 4.0752,
+    "linear_R2": 0.122,
+    "log_R2": 0.132,
+    "rmse_pct": 2.057,
+    "rmse_base_const": 2.195,
+    "extra_var_explained_pct": 6.3,
+    "mature_turnover_urbanpct_at_1pct_growth": 88.7
+  },
+  "B_damped_trend_heldout": {
+    "damping": 0.9,
+    "mae_urban_pct_5y": 0.405
+  }
+}

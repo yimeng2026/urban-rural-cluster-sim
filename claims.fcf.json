@@ -1,0 +1,41 @@
+[
+  {
+    "claim_id": "URCAL.damped-trend-beats-null.2026-12",
+    "statement": "在世界银行 265 国 1990-2022 城市化面板上，对留出国家以『衰减趋势(damping=0.90)』预测 urban% 的 5 年期 MAE 低于 drift 与 persistence 两个天真基线。",
+    "main_metric": {"name": "heldout_MAE_urbanpct_5y", "direction": "lower_better", "threshold": "< 0.48 (drift) 且 < 1.02 (persistence)"},
+    "zero_model": {"type": "other", "definition": "drift: y_last + slope*Δt；persistence: y_last。与 garden-forecast-null 同口径。", "params": {"drift_mae": 0.48, "persistence_mae": 1.02, "mean_mae": 5.88}},
+    "stop_conditions": ["留出国家数 < 50", "damping 网格最优未显著优于 damp=1", "MAE 单位与主张不一致"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "calibration_params.json", "sha256": "4317ec0b46d286ab6fb0761d8d2cbab49ff6e1dfd25affab5db93c02eaef35a1"},
+      {"name": "calibration_stage.json", "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"},
+      {"name": "urban_pct.json", "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.logistic-level-forecast.FAIL.2026-12",
+    "statement": "用单曲线时间 logistic 外推 urban% 的 5 年期水平，能在留出集上打败天真基线。",
+    "main_metric": {"name": "heldout_MAE_urbanpct_5y", "direction": "lower_better", "threshold": "< 0.48 (drift)"},
+    "zero_model": {"type": "other", "definition": "drift 与 persistence 基线；logistic 实测 MAE=1.43。", "params": {"logistic_mae": 1.43, "drift_mae": 0.48}},
+    "stop_conditions": ["留出国家数 < 50"],
+    "research_phase": "Exploratory",
+    "verdict": "未通过",
+    "evidence": [
+      {"name": "calibration_params.json", "sha256": "4317ec0b46d286ab6fb0761d8d2cbab49ff6e1dfd25affab5db93c02eaef35a1"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.stage-deceleration.2026-12",
+    "statement": "城市人口年增速随城市化率单调下降；以 urban_pct 作阶段变量回归，相较常数基率显著降低预测误差（方向稳健，幅度中等）。",
+    "main_metric": {"name": "extra_variance_explained_pct_over_base_rate", "direction": "higher_better", "threshold": "> 0（RMSE 2.057 < 基率 2.195，+6.3%）"},
+    "zero_model": {"type": "matched_random", "definition": "零模型=用全局平均增速(常数)预测每国城市人口增速。", "params": {"slope": -0.0347, "linear_R2": 0.122, "N": 8389, "mature_turnover_urban_pct": 88.7}},
+    "stop_conditions": ["斜率符号非负", "RMSE 不优于常数基率"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "calibration_stage.json", "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"},
+      {"name": "urban_pct.json", "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"}
+    ]
+  }
+]

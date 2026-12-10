@@ -1,0 +1,70 @@
+{
+  "data_files_sha256": {
+    "urban_pct": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9",
+    "gdp_pc": "7013a5bd6a8b56cbeaac721752fc6832974b3917d9fdbd684cba229425314b63",
+    "urban_growth": "8412d026622ffc14026a308c55184b11c287de236685e088122e39fcfc9b6209",
+    "pop": "84ee17826b7f26684b0b570062144cb2b2df9d9fe3b9697cb98b687947de828f"
+  },
+  "northam": {
+    "saturation_L": 102.23,
+    "slope_b": 0.5335,
+    "gdp_pc_at_50pct": 3331.0,
+    "rmse_pct": 14.55,
+    "r2": 0.598,
+    "N": 8286
+  },
+  "heldout": {
+    "countries": 201,
+    "mae": {
+      "logistic": 1.43,
+      "persistence": 1.02,
+      "drift": 0.48,
+      "mean": 5.88
+    },
+    "beats_drift": false,
+    "beats_persistence": false
+  },
+  "base_rate": {
+    "urban_growth_by_bucket": {
+      "<40": 2.81,
+      "40-60": 2.26,
+      "60-75": 1.19,
+      ">75": 0.99
+    },
+    "pop_shrink_share_pct": 16.5
+  },
+  "counterexamples_worst": [
+    [
+      "LI",
+      74.0
+    ],
+    [
+      "JG",
+      54.0
+    ],
+    [
+      "FO",
+      47.8
+    ],
+    [
+      "AG",
+      42.0
+    ],
+    [
+      "LC",
+      40.5
+    ],
+    [
+      "KN",
+      38.7
+    ],
+    [
+      "NR",
+      38.5
+    ],
+    [
+      "VE",
+      36.4
+    ]
+  ]
+}

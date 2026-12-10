@@ -30,3 +30,12 @@ python3 -m unittest discover -s tests -v
 - η 阈值（固定 → 距离×阶段×初始差距 动态）
 - 教育预警（在校生降幅 → 撤并系数>2 + 上学时长>0.5h）
 - 新增"红线4：精简即剥夺"与引擎中的夕张式"财政–人口死亡螺旋"负反馈
+
+## 数据标定 / 训练（大规模真实数据）
+
+见 [`TRAINING_CALIBRATION_REPORT.md`](TRAINING_CALIBRATION_REPORT.md)：用世界银行 265 国 × 1990–2022（≈43k 观测）对模型做经验标定，遵循 `PFE`/`garden-sim2real`/`garden-forecast-null`/`garden-baserate`/`garden-fcf` 纪律。
+
+- **通过**：damped-trend(0.90) 5 年 urban% 留出预测打败 drift(0.48)/persistence(1.02)；城市人口增速随城市化率单调衰减（成熟拐点 ≈ urban% 88.7）。
+- **未通过（主动登记负结果）**：单曲线 logistic/Northam 的水平外推不beat 天真基线——故模型用于"阶段/区间"而非"点位预测"。
+- 已据此在 `src/core/calibration.py` + `src/simulation/engine.py` 落地趋势衰减与阶段迁移饱和。
+- 复算：`scripts/wb_fetch.py` → `scripts/calibrate.py` / `scripts/calibrate2.py`；声明：`claims.fcf.json`（经 garden-fcf v1 schema 校验）。

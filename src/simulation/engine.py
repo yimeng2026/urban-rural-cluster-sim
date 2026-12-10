@@ -15,6 +15,8 @@ from typing import Callable, Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+from ..core.calibration import CALIB, stage_migration_factor
+
 
 @dataclass
 class ValveRegulators:
@@ -128,7 +130,9 @@ class UrbanRuralClusterSimulator:
                 # 核心城：从腹地/中间镇虹吸劳动力，若无回补则加速失衡
                 siphon_in = sum(e.capacity_c * 1.2 for e in in_edges if e.e_unit_id in ("E2", "E1"))
                 rent_pressure = max(0.0, (node.rent_index - 115.0) * 0.002)
-                pop_delta = siphon_in - node.population * rent_pressure + node.population * eps
+                # 数据标定：成熟区(高城市化/可达)迁移趋于饱和 + 趋势须衰减，防过冲
+                stage = max(0.10, stage_migration_factor(node.service_access_rate * 100.0))
+                pop_delta = siphon_in * CALIB.trend_damping * stage - node.population * rent_pressure + node.population * eps
                 node.population = max(1000.0, node.population + pop_delta)
                 node.fiscal_balance += siphon_in * 0.8 - self.valves.input_valve * 15.0
                 total_extract_s += siphon_in * 1.5
@@ -143,7 +147,8 @@ class UrbanRuralClusterSimulator:
 
                 # 可达性与服务吸引
                 attract = (node.service_access_rate * 0.6 + cap_factor * 0.4) * len(in_edges) * 18.0
-                node.population = max(500.0, node.population + attract - node.population * squeeze_out + node.population * eps)
+                # 反过冲：人口增量按留出标定的衰减系数推进（流量口径 total_output_o 保持原值，不影响 η 判定）
+                node.population = max(500.0, node.population + attract * CALIB.trend_damping - node.population * squeeze_out + node.population * eps)
                 node.service_access_rate = min(0.98, max(0.25, node.service_access_rate + 0.006 * (cap_factor - 0.8)))
                 # 负反馈调节环：空置率上升时投入阀门收紧则回落
                 node.vacancy_rate = min(0.60, max(0.03, node.vacancy_rate + 0.005 * (self.valves.input_valve - 1.0) - 0.004 * cap_factor))
