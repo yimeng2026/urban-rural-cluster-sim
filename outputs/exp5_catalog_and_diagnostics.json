@@ -1,0 +1,907 @@
+{
+  "level2_total": 34,
+  "level2_valid_after_MEM_reconstruction": 34,
+  "level2_audits": {
+    "A1": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A2": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A3": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A4": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A5": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A6": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A7": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "A8": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B1": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B2": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B3": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B4": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B5": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B6": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B7": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "B8": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "C1": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "C2": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "C3": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "C4": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "C5": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "C6": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "D1": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "D2": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "D3": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "D4": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "D5": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "D6": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "E1": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "E2": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "E3": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "E4": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "E5": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    },
+    "E6": {
+      "valid_model": true,
+      "unknown_ids": [],
+      "rule1_incomplete_cards": {},
+      "rule2_covered_categories": [
+        "产业与收入",
+        "产权与增值",
+        "信息与决策",
+        "空间与服务",
+        "连接与交换",
+        "风险与秩序"
+      ],
+      "rule2_missing_categories": [],
+      "rule2_predicted_pathologies": [],
+      "rule3_counts": {
+        "M": 5,
+        "E": 4
+      },
+      "rule3_exceeds_limit_5M_4E": false
+    }
+  },
+  "level3_total": 12,
+  "level3_summary": {
+    "T1": {
+      "name": "流域循环体",
+      "lineage": "谱系一·流域型(以水为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "D2",
+        "D3",
+        "C1",
+        "A5"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T2": {
+      "name": "都市圈梯度体",
+      "lineage": "谱系二·梯度型(以人为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "A1",
+        "B7",
+        "D4"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T3": {
+      "name": "走廊型产业带",
+      "lineage": "谱系四·增值型(以价值捕获为轴)",
+      "loop_closure": "半环",
+      "components": [
+        "B6",
+        "B1",
+        "B5"
+      ],
+      "extra_institutional_part": "合作社持股返利 + 最低结算保障"
+    },
+    "T4": {
+      "name": "分散连通体",
+      "lineage": "谱系二·梯度型(以人为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "R6",
+        "R5",
+        "U2"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T5": {
+      "name": "灾后区域重构体",
+      "lineage": "谱系三·重构型(以存量调整为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "A5",
+        "C2",
+        "C3"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T6": {
+      "name": "锈带再生体",
+      "lineage": "谱系三·重构型(以存量调整为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "A1",
+        "A2",
+        "E5"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T7": {
+      "name": "生态屏障—受益区补偿体",
+      "lineage": "谱系一·流域型(以水为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "D1",
+        "D3",
+        "E3"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T8": {
+      "name": "城乡融合试验区体",
+      "lineage": "谱系二·梯度型(以人为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "B7",
+        "D4",
+        "E2"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T9": {
+      "name": "收缩型精简体",
+      "lineage": "谱系三·重构型(以存量调整为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "R5",
+        "U3",
+        "U7"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T10": {
+      "name": "水—能—食纽带体",
+      "lineage": "谱系一·流域型(以水为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "C1",
+        "D5",
+        "A3"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T11": {
+      "name": "资源枯竭城市转型体",
+      "lineage": "谱系三·重构型(以存量调整为轴)",
+      "loop_closure": "闭环",
+      "components": [
+        "T6",
+        "D3",
+        "E4"
+      ],
+      "extra_institutional_part": ""
+    },
+    "T12": {
+      "name": "知识—产业—社区共生体",
+      "lineage": "谱系四·增值型(以价值捕获为轴)",
+      "loop_closure": "半环",
+      "components": [
+        "B8",
+        "A1",
+        "B5"
+      ],
+      "extra_institutional_part": "税收反哺社区 + 开放生活配套"
+    }
+  },
+  "sample_diagnostics": [
+    {
+      "region_name": "示例A_人口外流弱财政县",
+      "total_score_30": 13.0,
+      "profile": "人口外流 + 财政弱",
+      "veto_reasons": [
+        "红线3[人口持续外流]：禁止梯度型三级系统(T2/T4/T8)"
+      ],
+      "vetoed_models": [
+        "T2",
+        "T4",
+        "T8"
+      ],
+      "recommended_level3": "T9",
+      "recommended_level2_sequence": [
+        "E5",
+        "C4",
+        "A6"
+      ],
+      "discipline": "三个二级模型必须按序落地，不可并行铺开"
+    },
+    {
+      "region_name": "示例B_近郊都市圈协同区",
+      "total_score_30": 23.4,
+      "profile": "近郊 + 市场距离优",
+      "veto_reasons": [],
+      "vetoed_models": [],
+      "recommended_level3": "T2",
+      "recommended_level2_sequence": [
+        "D4",
+        "A7",
+        "B7"
+      ],
+      "discipline": "三个二级模型必须按序落地，不可并行铺开"
+    },
+    {
+      "region_name": "示例C_上游水源生态保护区",
+      "total_score_30": 16.8,
+      "profile": "上游水源地 / 生态屏障",
+      "veto_reasons": [],
+      "vetoed_models": [],
+      "recommended_level3": "T7 / T1",
+      "recommended_level2_sequence": [
+        "D2",
+        "E3",
+        "D5"
+      ],
+      "discipline": "三个二级模型必须按序落地，不可并行铺开"
+    },
+    {
+      "region_name": "示例D_基础极弱无产权区",
+      "total_score_30": 7.2,
+      "profile": "基础条件极弱区",
+      "veto_reasons": [
+        "红线1[无产权基础]：禁止所有重划类(U6/R4系)，必须先做E5底账",
+        "红线2[无组织主体]：禁止农户主体类(R1/R2系)",
+        "红线3[人口持续外流]：禁止梯度型三级系统(T2/T4/T8)",
+        "红线4[无跨区协调机制]：禁止流域型三级系统(T1/T7/T10)"
+      ],
+      "vetoed_models": [
+        "A4",
+        "A8",
+        "B1",
+        "B2",
+        "B3",
+        "B6",
+        "C4",
+        "D2",
+        "D5",
+        "D6",
+        "E4",
+        "T1",
+        "T10",
+        "T2",
+        "T4",
+        "T7",
+        "T8"
+      ],
+      "recommended_level3": "暂不启动三级系统（总分<12分，本年度只做E5底账治理）",
+      "recommended_level2_sequence": [
+        "E5"
+      ],
+      "discipline": "三个二级模型必须按序落地，不可并行铺开"
+    }
+  ]
+}

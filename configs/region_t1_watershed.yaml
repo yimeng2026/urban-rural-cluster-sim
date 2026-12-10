@@ -1,0 +1,12 @@
+scenario_name: "T1_T7_流域生态补偿体"
+lineage: "流域型"
+target_level3: "T1"
+sequence_level2: ["D2", "E3", "D5"]
+horizon_months: 60
+nodes:
+  - id: "down"
+    role: "core"
+    initial_pop: 60000
+  - id: "up"
+    role: "upstream"
+    initial_pop: 14000

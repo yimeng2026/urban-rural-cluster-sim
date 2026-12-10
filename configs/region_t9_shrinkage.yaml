@@ -1,0 +1,22 @@
+scenario_name: "T9_收缩型精简体_五年推演"
+lineage: "重构型"
+target_level3: "T9"
+sequence_level2: ["E5", "C4", "A6"]
+horizon_months: 60
+gates:
+  G1_month: 12
+  G2_month: 30
+  G3_month: 48
+  G4_month: 60
+nodes:
+  - id: "town"
+    role: "middle_town"
+    initial_pop: 12000
+    service_access_rate: 0.55
+  - id: "village"
+    role: "hinterland"
+    initial_pop: 18000
+    service_access_rate: 0.35
+valves:
+  price_valve_rent_gate: true
+  rule_valve_perf_pay_month: 49

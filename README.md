@@ -1,0 +1,32 @@
+# 城乡发展模式层级组合与城市群动态仿真工程 (`urban_rural_cluster_sim`)
+
+本工程严格依据《城乡发展模式层级组合体系研究报告.pdf》与《可以.docx》的理论重构，结合 GitHub 开源城市与区域仿真模型架构（[UDST/urbansim](https://github.com/UDST/urbansim)、[martnzach-wq/KNOWING-integrated-SD-model](https://github.com/martnzach-wq/KNOWING-integrated-SD-model)、[EMob-Lab/MnMS](https://github.com/EMob-Lab/MnMS)）工程化实现。
+
+## 工程结构
+
+- `src/core/primitives.py`：`M1–M14` 节点最小单元、`E1–E8` 关系最小单元、八栏单元卡与三条组合判定规则（缺栏降级、六类功能最小覆盖、`<=5M+4E` 上限）。
+- `src/core/qi_ledger.py`：四参数气账（容量 `C`、成本 `R`、修复期 `T`、半衰期 `H`）、同源五测试（查钱/查权/查线/查人/查时）、有效气算术（串气/并气/交叉气）与护气优先级（延 `H` > 缩 `T` > 换根 > 加钱）。
+- `src/core/board_weiqi.py`：手数预算 `N`、真/假眼去根测试、五手定式顺序校验、七条恶手自动检测、三遍压力测试（断主通道/失引征子/对手打劫）。
+- `src/models/level1_seeds.py`：`U1–U8` 与 `R1–R6` 一级种子模型向 `M/E` 原子单元的剥离映射。
+- `src/models/level2_catalog.py`：全部 **34 个二级模型**（`A1–A8, B1–B8, C1–C6, D1–D6, E1–E6`）及其 `M-E-M` 结构化重构与审计。
+- `src/models/level3_systems.py`：全部 **12 个三级系统**（`T1–T12`）、四组谱系、三重流闭环/半环校验、净流向系数 $\eta = O/S$ 与虹吸六道闸门。
+- `src/models/diagnostic.py`：六维本地适配诊断、四条否决红线与推荐映射表。
+- `src/simulation/engine.py`：配置驱动的多节点 Stock-Flow 动力学仿真引擎（$X_{t+1} = X_t + \sum I_i - \sum O_j + F(X_t, R_t) + \varepsilon_t$）。
+- `src/simulation/experiments.py`：T9 五年四闸门对比、T2 梯度连续与断裂、T1/T7 `H<T` 陷阱与修复、星形 vs 格形三遍压力测试、全量二级/三级模型审计。
+
+## 快速运行
+
+```bash
+python3 run_all.py
+python3 -m unittest discover -s tests -v
+```
+
+## 实证验证与修正
+
+本仓库随附 [`VERIFICATION_REPORT.md`](VERIFICATION_REPORT.md)：以中外历史与当代城乡发展案例（国家发改委收缩城市四类诱因、鹤岗/玉门/淮北、新安江与潮白河跨省生态补偿、2001–2011 撤点并校、增减挂钩/重庆地票、韧性城市冗余设计、夕张市破产反例等）逐条验证模型的 8 组可证伪假设，并据结论修正了：
+
+- ⑤回补闸（新增"权利人所得 ≥ 60%"硬门）
+- ④半径闸（绝对可达 → 叠加"势差/贴大都市"净虹吸判定）
+- η 阈值（固定 → 距离×阶段×初始差距 动态）
+- 教育预警（在校生降幅 → 撤并系数>2 + 上学时长>0.5h）
+- 新增"红线4：精简即剥夺"与引擎中的夕张式"财政–人口死亡螺旋"负反馈

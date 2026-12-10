@@ -1,0 +1,16 @@
+scenario_name: "T2_都市圈梯度体_核心中间边缘"
+lineage: "梯度型"
+target_level3: "T2"
+sequence_level2: ["D4", "A7", "B7"]
+horizon_months: 48
+shock_month: 15
+nodes:
+  - id: "core"
+    role: "core"
+    initial_pop: 80000
+  - id: "mid"
+    role: "middle_town"
+    initial_pop: 22000
+  - id: "edge"
+    role: "hinterland"
+    initial_pop: 15000

@@ -1,0 +1,239 @@
+{
+  "star": {
+    "qi_merge": {
+      "unit_name": "近郊产业组团_星形",
+      "nominal_count": 3,
+      "independent_qi_count": 1,
+      "unknown_qi_count": 0,
+      "invalid_card_count": 0,
+      "merge_reasons": [
+        "R1 & R2 同源合并: 同资金来源(专债A), 同审批授权链(平台P), 同需求方(平台流量), 同时序指标(2026批)",
+        "R1 & R3 同源合并: 同资金来源(专债A), 同审批授权链(平台P), 同物理通道(主干道1), 同时序指标(2026批)",
+        "R2 & R3 同源合并: 同资金来源(专债A), 同审批授权链(平台P), 同时序指标(2026批)"
+      ],
+      "independent_groups": [
+        {
+          "row_ids": [
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "e_units": [
+            "E1",
+            "E6"
+          ],
+          "merged_C": 80,
+          "worst_T": 24,
+          "worst_H": 24,
+          "worst_R": 0.3,
+          "effective_qi": 33.82,
+          "is_baseline": true,
+          "false_qi_warning": false
+        }
+      ]
+    },
+    "bottlenecks": {
+      "t_longest_bottleneck": {
+        "row_id": "R3",
+        "e_unit": "E6",
+        "target": "单一受托运营平台",
+        "T_months": 24,
+        "H_months": 36,
+        "is_baseline": true,
+        "prescription": "必须建异源备份（底线功能没有暂停一说的选项）"
+      },
+      "h_shortest_bottleneck": {
+        "row_id": "R1",
+        "e_unit": "E1",
+        "target": "外地渠道甲",
+        "H_months": 24,
+        "T_months": 12,
+        "prescription": "建议[延H]延长协议或口径稳定期，并定期复核"
+      },
+      "identified_ratio": 1.0,
+      "lock_irreversible_actions": false
+    },
+    "eyes": {
+      "true_eyes": 0,
+      "false_eyes": 1,
+      "details": [
+        "中心平台闭环: 假眼(去根即死或无本地回流)"
+      ]
+    },
+    "sequence": {
+      "sequence_valid": false,
+      "violations": [
+        "时序颠倒致命错：在补气/做眼/定接口/补劫材之前先落了第五手(定形手/硬件工程)",
+        "布局期禁忌：在布局期做了官子的事（过早定形）"
+      ],
+      "completed_moves": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    "bad_moves": [
+      {
+        "bad_move": "自填眼位",
+        "manifestation": "唯一备用点/备用气被占掉，真眼数为0且独立外气<=1",
+        "consequence": "断气即死，失去缓冲余地"
+      },
+      {
+        "bad_move": "愚形重复",
+        "manifestation": "存在同源重复配置: R1 & R2 同源合并: 同资金来源(专债A), 同审批授权链(平台P), 同需求方(平台流量), 同时序指标(2026批)",
+        "consequence": "两个名义平台/渠道争同一笔钱或同一流量，互相削弱"
+      },
+      {
+        "bad_move": "送吃",
+        "manifestation": "手无劫材却强争高争议接口",
+        "consequence": "被迫不断加码，筹码耗尽"
+      },
+      {
+        "bad_move": "落后手",
+        "manifestation": "手数超发(推进5 > 预算3)或连续被迫补救",
+        "consequence": "到处半拉子，每步都在还上一手的债"
+      },
+      {
+        "bad_move": "贪目失势",
+        "manifestation": "过早变现土地、过早要税收，忽略通用设施与制度厚势",
+        "consequence": "失去未来选择权，后续转型锁死"
+      }
+    ],
+    "stress_tests": {
+      "block_name": "甲_星形单中心",
+      "shape": "星",
+      "stress_1_cut_main_channel": {
+        "survives": false,
+        "status": "全盘崩溃(星形枢纽即单点)",
+        "action": "将星形拆分为格形(多路冗余)，或为枢纽节点增设异源备份"
+      },
+      "stress_2_lose_yinzhengzi": {
+        "survives": false,
+        "status": "断裂高危：失去[单一平台流量引征子]后无替代引征子"
+      },
+      "stress_3_opponent_ko": {
+        "survives": false,
+        "status": "劫材未分类(需区分必争/可让/可共，并设期限闸防无限打劫)"
+      },
+      "overall_pass": false
+    }
+  },
+  "grid": {
+    "qi_merge": {
+      "unit_name": "近郊产业组团_格形",
+      "nominal_count": 3,
+      "independent_qi_count": 3,
+      "unknown_qi_count": 0,
+      "invalid_card_count": 0,
+      "merge_reasons": [],
+      "independent_groups": [
+        {
+          "row_ids": [
+            "R1"
+          ],
+          "e_units": [
+            "E1"
+          ],
+          "merged_C": 65,
+          "worst_T": 6,
+          "worst_H": 48,
+          "worst_R": 0.2,
+          "effective_qi": 46.22,
+          "is_baseline": false,
+          "false_qi_warning": false
+        },
+        {
+          "row_ids": [
+            "R2"
+          ],
+          "e_units": [
+            "E1"
+          ],
+          "merged_C": 55,
+          "worst_T": 9,
+          "worst_H": 60,
+          "worst_R": 0.22,
+          "effective_qi": 37.3,
+          "is_baseline": false,
+          "false_qi_warning": false
+        },
+        {
+          "row_ids": [
+            "R3"
+          ],
+          "e_units": [
+            "E6"
+          ],
+          "merged_C": 60,
+          "worst_T": 6,
+          "worst_H": 72,
+          "worst_R": 0.18,
+          "effective_qi": 45.42,
+          "is_baseline": true,
+          "false_qi_warning": false
+        }
+      ]
+    },
+    "bottlenecks": {
+      "t_longest_bottleneck": {
+        "row_id": "R2",
+        "e_unit": "E1",
+        "target": "冷链出口渠道",
+        "T_months": 9,
+        "H_months": 60,
+        "is_baseline": false,
+        "prescription": "T长但H长(断得慢)：提前建切换预案，不建昂贵冗余"
+      },
+      "h_shortest_bottleneck": {
+        "row_id": "R1",
+        "e_unit": "E1",
+        "target": "直供商超渠道",
+        "H_months": 48,
+        "T_months": 6,
+        "prescription": "建议[延H]延长协议或口径稳定期，并定期复核"
+      },
+      "identified_ratio": 1.0,
+      "lock_irreversible_actions": false
+    },
+    "eyes": {
+      "true_eyes": 2,
+      "false_eyes": 0,
+      "details": [
+        "本地消费回流眼: 真眼(去根测试通过, 独立根=本地商超)",
+        "片区基金滚存眼: 真眼(去根测试通过, 独立根=独立托管基金)"
+      ]
+    },
+    "sequence": {
+      "sequence_valid": true,
+      "violations": [],
+      "completed_moves": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "bad_moves": [],
+    "stress_tests": {
+      "block_name": "乙_格形多路冗余",
+      "shape": "格",
+      "stress_1_cut_main_channel": {
+        "survives": true,
+        "status": "存活(剩余气或双真眼可维持底线运行)",
+        "action": "按切换预案维持运行，启动修复期T内恢复"
+      },
+      "stress_2_lose_yinzhengzi": {
+        "survives": true,
+        "status": "抗失引征子(均有本地替代或第二渠道)"
+      },
+      "stress_3_opponent_ko": {
+        "survives": true,
+        "status": "可打劫(已分类劫材共3枚，含可让筹码用于换势)"
+      },
+      "overall_pass": true
+    }
+  }
+}
