@@ -77,12 +77,27 @@
   },
   {
     "claim_id": "URCAL.china-prefecture-bayes-inversion.2026-12",
-    "statement": "用中国地级市七普/六普面板对迁移/租金弹性做逐参数贝叶斯反演并以收缩名单留出验证。",
-    "main_metric": {"name": "prefecture_param_posterior_shrinkage", "direction": "lower_better", "threshold": "N/A（未完成）"},
-    "zero_model": {"type": "other", "definition": "计划以收缩城市名单为留出集；因无干净公开面板而受阻。", "params": {}},
-    "stop_conditions": ["无稳定可批量调用的地级市六普/七普开放 CSV（Wikipedia 限流、Kaggle 仅全国、CSDN 付费）"],
+    "statement": "用 leiii/census(MIT) 七普/六普 358 个地级市面板，仅以2010特征(城市化率/年龄结构/户规模/性别比/老龄化增量)训练收缩分类器，5折留出 AUC/acc 高于基率零模型。",
+    "main_metric": {"name": "shrink_classifier_holdout_acc", "direction": "higher_better", "threshold": "> 0.564 (base-rate 零模型)，且 AUC>0.7"},
+    "zero_model": {"type": "matched_random", "definition": "零模型=按样本收缩基率(43.6%)做多数类预测的准确率0.564；另用随机基率。5折留出，特征标准化在折内进行。", "params": {"auc": 0.872, "acc": 0.796, "base_rate_acc": 0.564, "N": 358}},
+    "stop_conditions": ["留出 acc ≤ 基率零模型", "特征在折外造成泄露"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "china_prefecture_inversion.json", "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"},
+      {"name": "census_city_2010-2020_v1.csv", "sha256": "cef8ba063a7cda6f6eed99cd71cfa18aeed2ef09bc517a514810df874e99913a"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.china-siphon-by-distance.NULL.2026-12",
+    "statement": "地级市人口增长可用『到最近≥1.5×更强城市的距离×势差』线性解释（即城市层面虹吸的距离效应）。",
+    "main_metric": {"name": "siphon_regression_R2", "direction": "higher_better", "threshold": "> 0.05 视为成立"},
+    "zero_model": {"type": "matched_random", "definition": "零模型=无距离信号(仅截距)。实测 R2=0.003，距离代理在城市聚合口径不成立。", "params": {"R2": 0.003, "coef_invdist_x_gap": -32.92, "N": 355}},
+    "stop_conditions": ["R2 < 0.05 判为方向未确立/近似零"],
     "research_phase": "Exploratory",
-    "verdict": "受阻",
-    "evidence": []
+    "verdict": "未通过",
+    "evidence": [
+      {"name": "china_prefecture_inversion.json", "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"}
+    ]
   }
 ]

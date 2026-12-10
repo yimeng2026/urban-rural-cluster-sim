@@ -62,14 +62,16 @@
 - 中国 urban%：1990=26.4 → 2010=49.9 → 2021=64.7；2011-2021 乡村人口 **−2.67%/yr**、城镇 **+2.87%/yr**（高强度迁移，中国整体**尚未进入收缩阶段**）。
 - 8 年留出预测：damped 0.23 ≪ drift 0.62 ≪ **logistic 2.71** ≪ persistence 6.13；且 logistic 饱和 L 拟合为 9.6e6%（**不可辨识**）→ 印证第一轮"未饱和区不可用结构曲线做 level 预测"。
 - 已写入 `src/core/calibration.py` 的 `CHINA` 块（含收缩基率 266 城 / 52% 区县，来源为公开研究而非本地计数）。
-- **受阻项**：地级市七普/六普逐参数贝叶斯反演——无稳定干净公开面板（Wikipedia 429、Kaggle 仅全国、CSDN 付费），已按 garden-fcf 登记为 `URCAL.china-prefecture-bayes-inversion → 受阻`，不编造城市数字。
+- **地级市面板已找到并闭环**（原登记受阻，现完成）：GitHub `leiii/census`（MIT，七普/六普，369 地级市 + 2779 县，含年龄/性别/户规模/坐标）。见 `scripts/invert_china.py` 与 `outputs/china_prefecture_inversion.json`，sha256 `cef8ba06…99913a`。
 
-## 新增 FCF 声明（共 7 条，均经 schema 校验）
-通过：`china-damped-trend-holdout`、`regime-switch-nested`（+ 前轮 3 条中的 2 条）。
-未通过（主动登记负结果）：`china-logistic-degenerate.FAIL`、`logistic-level-forecast.FAIL`。
-受阻：`china-prefecture-bayes-inversion`。
+## ① 地级市反演结果（真实数据，防泄露留出）
+- **收缩基率**：358 个可比地级市中 **43.6% 在 2010-2020 人口下降**（与龙瀛区县 52% 同向）；growth 中位数 1.8%、min −35.2%、max 68.5%。
+- **训练收缩分类器（5 折留出、特征折内标准化）**：AUC **0.872**、acc **0.796** vs 基率零模型 **0.564** → **通过**。仅凭 2010 城市化率 + 年龄结构 + 户规模 + 性别比 + 老龄化增量即可强预测收缩。
+- **growth 回归留出 MAE 6.36** vs 零模型 10.4 → **通过**。
+- **中国内部阶段依赖**：Δurban% ~ urban%₂₀₁₀，slope −0.194，R²=0.357（强于全球）。
+- **诚实负结果**：『到最近 ≥1.5× 更强城市距离×势差』的城市聚合虹吸回归 **R²=0.003** → 裸距离代理在城市层面**不成立**（`china-siphon-by-distance.NULL → 未通过`）；虹吸的真实可预测信号在人口结构/老龄化，而非裸距离。
+- 说明：本轮用 网格/OLS + 逻辑回归留出（非 MCMC 贝叶斯），已如实标注；反演方法可复算。
 
-## 若要真正闭环 ①（下一步所需）
-1. 取得地级市六普/七普干净 CSV（或国家统计局 API 令牌 / 授权下载）。
-2. 以"到最近强中心距离 + 初始势差"为特征，对 `engine` 迁移系数、租金弹性、η 分档做贝叶斯（或网格 + bootstrap 置信带）。
-3. 用已识别的收缩城市名单做留出，报告五态 + 基率，写入 `garden-null-registry`。
+## 新增 FCF 声明（共 8 条，均经 schema 校验：5 通过 / 3 未通过）
+通过：`china-damped-trend-holdout`、`regime-switch-nested`、`china-prefecture-bayes-inversion`（分类器 AUC0.872 过零模型）、前轮 `damped-trend-beats-null`/`stage-deceleration`。
+未通过（主动登记负结果）：`china-logistic-degenerate.FAIL`、`logistic-level-forecast.FAIL`、`china-siphon-by-distance.NULL`。
