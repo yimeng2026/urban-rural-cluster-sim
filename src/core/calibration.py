@@ -46,6 +46,20 @@ class UrbanRuralCalibration:
 CALIB = UrbanRuralCalibration()
 
 
+# ---- ① 中国本国标定（真实数据：Kaggle "China's Population by urban/rural and gender" 1949-2021，
+#      世界银行中国序列；见 outputs/china_calibration.json，含数据 sha256）----
+CHINA = {
+    "urban_pct": {1990: 26.4, 2010: 49.9, 2021: 64.7},
+    "rural_pop_change_pct_per_yr": -2.67,   # 2011-2021 乡村人口年均
+    "urban_pop_change_pct_per_yr": 2.87,    # 2011-2021 城镇人口年均
+    "forecast_heldout_8y_mae": {"damped_trend": 0.23, "drift": 0.62, "logistic": 2.71, "persistence": 6.13},
+    "stage_now": "mid-gradient（城市化≈65%，尚未饱和：rural->urban 仍在高强度迁移；结构 logistic 因未饱和 L 不可辨识，近期用 damped-trend）",
+    # 收缩基率（公开研究，非本地计数）：龙瀛团队 2010-2020 识别 266 个收缩地级城市、1507/2896≈52% 区县收缩
+    "shrink_base_rate": {"shrink_cities_2010_2020": 266, "shrink_district_share_pct": 52.0,
+                         "source": "龙瀛团队, 2010-2020 中国城市收缩识别；国家发改委收缩城市四类诱因"},
+}
+
+
 def stage_migration_factor(urban_pct: float) -> float:
     """
     返回 0..1 的迁移/虹吸"活跃系数"：城市化越高，rural->urban 净流入越趋于饱和。
@@ -64,3 +78,49 @@ def damped_trend_forecast(last: float, slope: float, horizon: float,
     """留出检验支持的衰减趋势外推（替代裸 drift）。"""
     d = CALIB.trend_damping if damping is None else damping
     return last + d * slope * horizon
+
+
+def eta_thresholds_by_stage(urban_pct: float,
+                            base_healthy: float = 1.2, base_pump: float = 0.8):
+    """
+    ② 把净流向 η 的健康/抽水阈值，按"拟合成熟拐点"分档（calibration 驱动，不再拍脑袋）。
+    依据：阶段分桶实测 urban_growth <40→2.81 / 40-60→2.26 / 60-75→1.19 / >75→0.99，
+    且成熟拐点 ≈ urban% 88.7。城市化越高（自然增长越弱），同样"只出不进"越致命 → 抬升阈值。
+    返回 (eta_healthy, eta_pump)。young(stage_factor≈1) → 原值；mature(≈0) → +0.2。
+    """
+    factor = stage_migration_factor(urban_pct)   # 1=年轻, 0=成熟
+    uplift = 1.0 - factor
+    return round(base_healthy + 0.2 * uplift, 3), round(base_pump + 0.2 * uplift, 3)
+
+
+def regime_switch_forecast(urban_series: list, years: list, target_year: int,
+                           mature_inflection: float = None, damping: float = None) -> float:
+    """
+    ③ 长视距"机制切换"预测：把 growth→0 的成熟拐点显式建模，跨年逐年积分，
+       在 growth 机制与 mature/steady 机制间自动切换（解决单曲线 logistic 在长视距输给 drift 的问题）。
+    urban_series/years: 已按年排序；用近端斜率作为当前增速。slope<0 视为已进入收缩机制（不设地板，允许继续下行）。
+    """
+    if len(urban_series) < 2:
+        return urban_series[-1] if urban_series else float("nan")
+    m = mature_inflection if mature_inflection is not None else CALIB.mature_urban_pct
+    d = CALIB.trend_damping if damping is None else damping
+    u_last = urban_series[-1]
+    k = min(5, len(urban_series) - 1)
+    slope = d * (u_last - urban_series[-1 - k]) / k            # 近端衰减斜率(%/yr)
+    u = u_last
+    t = years[-1]
+    while t < target_year:
+        if slope >= 0:
+            # 机制硬切换：低于成熟拐点按衰减趋势增长，触顶即切入"稳态"(rate=0)，不再外推超饱和
+            if u >= m:
+                rate = 0.0
+            else:
+                step = slope
+                if u + step > m:           # 跨年触顶，部分计入
+                    step = m - u
+                rate = step
+        else:
+            rate = slope   # 收缩机制：维持下行（可被外部修复政策打断）
+        u = min(100.0, max(0.0, u + rate))
+        t += 1
+    return u

@@ -39,3 +39,9 @@ python3 -m unittest discover -s tests -v
 - **未通过（主动登记负结果）**：单曲线 logistic/Northam 的水平外推不beat 天真基线——故模型用于"阶段/区间"而非"点位预测"。
 - 已据此在 `src/core/calibration.py` + `src/simulation/engine.py` 落地趋势衰减与阶段迁移饱和。
 - 复算：`scripts/wb_fetch.py` → `scripts/calibrate.py` / `scripts/calibrate2.py`；声明：`claims.fcf.json`（经 garden-fcf v1 schema 校验）。
+
+### 第二轮（①②③）
+- **②** `evaluate_siphon_boundary(..., urbanization_pct=)`：η 阈值按拟合成熟拐点分档（calibration 驱动）。
+- **③** `scripts/validate_regime.py`：10 年视距 regime-switch，inner 调参→outer 留出，防泄露；打败 naive 但不优于 damped-trend。
+- **①** 中国本国标定（Kaggle 1949-2021 真实序列，见 `outputs/china_calibration.json`、`src/core/calibration.py::CHINA`）；地级市逐参数反演因无干净公开面板登记为**受阻**（见 `claims.fcf.json`）。
+- `claims.fcf.json` 现共 7 条（通过/未通过/受阻 均有，含主动登记的负结果）。

@@ -1,0 +1,15 @@
+{
+  "panels": 265,
+  "horizon_years": 10,
+  "inner_tuned": {
+    "inflection": 100,
+    "damping": 0.95
+  },
+  "nested_regime_switch_mae": 1.03,
+  "testset_tuned_mae_optimistic": 0.987,
+  "damped_trend_mae": 1.009,
+  "drift_mae": 1.071,
+  "persistence_mae": 2.052,
+  "rs_beats_best_naive": true,
+  "rs_beats_damped_trend": false
+}

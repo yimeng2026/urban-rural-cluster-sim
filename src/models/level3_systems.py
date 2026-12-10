@@ -113,6 +113,7 @@ def evaluate_siphon_boundary(
     initial_gap_ratio: float = 1.0,            # 中心/腹地初始人均经济差距(>=1)，差距越大越易虹吸
     school_consolidation_coeff: float = 0.0,   # 撤并系数=学校减幅/在校生减幅
     commute_hours_student_max: float = 0.0,    # 学生单程上学最长时间(h)
+    urbanization_pct: float = None,            # ② 该地区城市化率%，启用阶段分档阈值；None=沿用经验默认
 ) -> Dict[str, object]:
     """
     依据第06/09章、《可以.docx》第10段，并以 2026-12 全网文献实证校准：
@@ -131,6 +132,15 @@ def evaluate_siphon_boundary(
     prox_siphon = (nearest_metro_distance_km <= 150.0) and (initial_gap_ratio >= 2.0)
     eta_healthy = 1.35 if prox_siphon else 1.2
     eta_pump = 0.9 if prox_siphon else 0.8
+    # ② 阶段分档：提供城市化率时，按拟合成熟拐点抬升阈值（取势差/阶段两者较高 uplift，不重复计）
+    if urbanization_pct is not None:
+        try:
+            from ..core.calibration import eta_thresholds_by_stage
+            stage_healthy, stage_pump = eta_thresholds_by_stage(float(urbanization_pct))
+            eta_healthy = max(eta_healthy, stage_healthy)
+            eta_pump = max(eta_pump, stage_pump)
+        except Exception:
+            pass
 
     if eta >= eta_healthy:
         eta_state = "健康：净输出(血管)"

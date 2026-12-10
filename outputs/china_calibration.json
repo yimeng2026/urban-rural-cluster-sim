@@ -1,0 +1,25 @@
+{
+  "data_sha256": "d6a271bcf2d102b9b2f85cbcce5d162be9dc27c7af7fb531de3ecc0abcd5c213",
+  "china_urban_pct": {
+    "1990": 26.4,
+    "2010": 49.9,
+    "2021": 64.7
+  },
+  "logistic": {
+    "L": 9657788.9,
+    "mid_year": 2471.2,
+    "k": 0.0264,
+    "rmse": 2.39,
+    "r2": 0.977
+  },
+  "migration_rate_pct": {
+    "rural_annual": -2.67,
+    "urban_annual": 2.87
+  },
+  "heldout_8y_mae": {
+    "damped": 0.23,
+    "drift": 0.62,
+    "persistence": 6.13,
+    "logistic": 2.71
+  }
+}

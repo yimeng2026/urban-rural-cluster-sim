@@ -17,7 +17,7 @@
     "claim_id": "URCAL.logistic-level-forecast.FAIL.2026-12",
     "statement": "用单曲线时间 logistic 外推 urban% 的 5 年期水平，能在留出集上打败天真基线。",
     "main_metric": {"name": "heldout_MAE_urbanpct_5y", "direction": "lower_better", "threshold": "< 0.48 (drift)"},
-    "zero_model": {"type": "other", "definition": "drift 与 persistence 基线；logistic 实测 MAE=1.43。", "params": {"logistic_mae": 1.43, "drift_mae": 0.48}},
+    "zero_model": {"type": "other", "definition": "drift 与 persistence 基线；logistic 实测 MAE=1.43。", "params": {"logistic_mea": 1.43, "drift_mae": 0.48}},
     "stop_conditions": ["留出国家数 < 50"],
     "research_phase": "Exploratory",
     "verdict": "未通过",
@@ -37,5 +37,52 @@
       {"name": "calibration_stage.json", "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"},
       {"name": "urban_pct.json", "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"}
     ]
+  },
+  {
+    "claim_id": "URCAL.china-damped-trend-holdout.2026-12",
+    "statement": "用中国本国真实城乡序列(1949-2021, Kaggle)，train≤2013 预测 2014-2021 urban%，damped-trend 的 MAE 低于 drift 与 persistence。",
+    "main_metric": {"name": "china_heldout8y_MAE_urbanpct", "direction": "lower_better", "threshold": "< 0.62 (drift) 且 < 6.13 (persistence)"},
+    "zero_model": {"type": "other", "definition": "drift 与 persistence 天真基线，同口径 8 年留出。", "params": {"damped_trend_mae": 0.23, "drift_mae": 0.62, "persistence_mae": 6.13}},
+    "stop_conditions": ["留出年数 < 4", "MAE 不优于 drift"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "china_calibration.json", "sha256": "1483712c4d056be272ad3729710a7d7167cb37f49e2354e0dacf2b7086cb8259"},
+      {"name": "Chinas Population En.csv", "sha256": "d6a271bcf2d102b9b2f85cbcce5d162be9dc27c7af7fb531de3ecc0abcd5c213"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.china-logistic-degenerate.FAIL.2026-12",
+    "statement": "对中国未饱和的城市化用单曲线 logistic 做 8 年水平外推可打败天真基线。",
+    "main_metric": {"name": "china_heldout8y_MAE_urbanpct", "direction": "lower_better", "threshold": "< 0.62 (drift)"},
+    "zero_model": {"type": "other", "definition": "drift 基线；logistic 实测 MAE=2.71，且饱和上限 L 拟合为 9.6e6%（不可辨识）。", "params": {"logistic_mae": 2.71, "L_unidentifiable": true}},
+    "stop_conditions": ["L 参数落在 [0,100] 之外即判结构失效"],
+    "research_phase": "Exploratory",
+    "verdict": "未通过",
+    "evidence": [
+      {"name": "china_calibration.json", "sha256": "1483712c4d056be272ad3729710a7d7167cb37f49e2354e0dacf2b7086cb8259"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.regime-switch-nested.2026-12",
+    "statement": "265 国 10 年视距、内层调参→外层留出的机制切换(regime-switch)预测 urban%，MAE 低于最佳天真基线（但不优于 damped-trend）。",
+    "main_metric": {"name": "nested_heldout_MAE_urbanpct_10y", "direction": "lower_better", "threshold": "< 1.071 (drift)"},
+    "zero_model": {"type": "other", "definition": "drift 1.071 / persistence 2.052；damped_trend 1.009。调参在 inner(2007-11)，评估在 outer(2012-22)，防泄露。", "params": {"nested_mae": 1.030, "testset_tuned_optimistic": 0.987, "beats_damped_trend": false}},
+    "stop_conditions": ["内层网格最优在外层不优于 best naive"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "regime_validation.json", "sha256": "9d55634ae132da3a1535fd7deb66aaf51310bacdeaab67d1f19c26ebd4a063eb"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.china-prefecture-bayes-inversion.2026-12",
+    "statement": "用中国地级市七普/六普面板对迁移/租金弹性做逐参数贝叶斯反演并以收缩名单留出验证。",
+    "main_metric": {"name": "prefecture_param_posterior_shrinkage", "direction": "lower_better", "threshold": "N/A（未完成）"},
+    "zero_model": {"type": "other", "definition": "计划以收缩城市名单为留出集；因无干净公开面板而受阻。", "params": {}},
+    "stop_conditions": ["无稳定可批量调用的地级市六普/七普开放 CSV（Wikipedia 限流、Kaggle 仅全国、CSDN 付费）"],
+    "research_phase": "Exploratory",
+    "verdict": "受阻",
+    "evidence": []
   }
 ]

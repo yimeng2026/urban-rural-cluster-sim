@@ -43,3 +43,33 @@
 - **未做**：中国县市面板（七普/六普）逐县标定——无稳定可批量调用的开放接口；本轮用宏观跨国数据标定"阶段规律"，县市级作为**外部验证**（鹤岗 −17.35% 等已在上轮报告）。可后续接 `国家统计局 API/普查数据` 做反演。
 - **未做**：把 trend_damping 用于 >5 年视距（更长视距 logistic 失效，需 regime-switch）。
 - 建议下一步（若要"真训练"）：以本阶段规律为先验，对 `engine` 的迁移/租金弹性做贝叶斯/网格标定，用中国 266 收缩城市名单做留出验证，并把 `η` 动态阈值改为按拟合的"成熟拐点 urban%≈75–89"分档。
+
+---
+
+# 第二轮（②③① 全都要）
+
+## ② η 阈值改为拟合驱动的阶段分档
+`level3_systems.evaluate_siphon_boundary` 新增 `urbanization_pct` 参数，调用 `calibration.eta_thresholds_by_stage()`：城市化越高（自然增长越弱），健康/抽水阈值同步抬升（young→1.2/0.8，mature→+0.2）。实测：同一 η=1.25，urban% 35 → "健康"，urban% 82 → "观察期"。默认 None 时行为不变（5/5 测试通过）。
+
+## ③ 长视距 regime-switch（防泄露的嵌套验证）
+`scripts/validate_regime.py` 做 **inner(2007-11) 调参 → outer(2012-22) 评估**：
+- regime_switch nested MAE=**1.030**，打败 best naive（drift 1.071 / persistence 2.052）→ **通过**；
+- 但**不优于**已标定的 damped-trend（1.009）。若在测试集直接调参会得到乐观的 0.987——已显式披露以防泄露。
+- 结论：国家聚合层面 10 年内城市化近似"衰减线性趋势"，饱和切换不加技能；regime-switch 的价值在**模型内部的成熟节点/T9 触发**，非宏观点位预测。
+
+## ① 中国本国标定（真实数据，未饱和→诚实边界）
+数据：Kaggle `concyclics/chinas-population-by-gender-and-urbanrural`（1949-2021，sha256 `d6a271bc…d5c213`）。
+- 中国 urban%：1990=26.4 → 2010=49.9 → 2021=64.7；2011-2021 乡村人口 **−2.67%/yr**、城镇 **+2.87%/yr**（高强度迁移，中国整体**尚未进入收缩阶段**）。
+- 8 年留出预测：damped 0.23 ≪ drift 0.62 ≪ **logistic 2.71** ≪ persistence 6.13；且 logistic 饱和 L 拟合为 9.6e6%（**不可辨识**）→ 印证第一轮"未饱和区不可用结构曲线做 level 预测"。
+- 已写入 `src/core/calibration.py` 的 `CHINA` 块（含收缩基率 266 城 / 52% 区县，来源为公开研究而非本地计数）。
+- **受阻项**：地级市七普/六普逐参数贝叶斯反演——无稳定干净公开面板（Wikipedia 429、Kaggle 仅全国、CSDN 付费），已按 garden-fcf 登记为 `URCAL.china-prefecture-bayes-inversion → 受阻`，不编造城市数字。
+
+## 新增 FCF 声明（共 7 条，均经 schema 校验）
+通过：`china-damped-trend-holdout`、`regime-switch-nested`（+ 前轮 3 条中的 2 条）。
+未通过（主动登记负结果）：`china-logistic-degenerate.FAIL`、`logistic-level-forecast.FAIL`。
+受阻：`china-prefecture-bayes-inversion`。
+
+## 若要真正闭环 ①（下一步所需）
+1. 取得地级市六普/七普干净 CSV（或国家统计局 API 令牌 / 授权下载）。
+2. 以"到最近强中心距离 + 初始势差"为特征，对 `engine` 迁移系数、租金弹性、η 分档做贝叶斯（或网格 + bootstrap 置信带）。
+3. 用已识别的收缩城市名单做留出，报告五态 + 基率，写入 `garden-null-registry`。
