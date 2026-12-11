@@ -1,1 +1,2 @@
 city_code,city,year,resident_population_wan,hukou_population_wan,unit,indicator,geography_scope,data_status,interpolated,source_table,source_url,audit_note
+420100,武汉,2024,1380.91,956.94,万人,年末常住人口/户籍人口,全市,统计公报原表,0,《2024年武汉市国民经济和社会发展统计公报》,https://tjj.wuhan.gov.cn/tjfw/tjgb/202503/t20250327_2558447.shtml,公报真值;年鉴为扫描版需OCR
