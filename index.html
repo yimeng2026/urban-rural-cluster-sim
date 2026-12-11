@@ -5,27 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>城乡集群模拟 · 总入口</title>
 <style>
-:root{--ink:#1a1a2e;--sub:#666;--line:#e4e7ee;--blue:#1f5c8b;--bg:#f7f8fa}
+:root{--ink:#1a1a2e;--sub:#666;--line:#e4e7ee;--blue:#1f5c8b;--deep:#14273f;--bg:#f7f8fa;--gold:#c9a227}
 *{box-sizing:border-box}
 body{font-family:"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.8}
-.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
-header{background:linear-gradient(135deg,#14273f,#1f5c8b);color:#fff;padding:40px 32px;border-radius:0 0 18px 18px}
-header h1{margin:0;font-size:26px}
-header p{margin:8px 0 0;opacity:.85;font-size:14.5px;max-width:760px}
+.wrap{max-width:1020px;margin:0 auto;padding:22px 18px 60px}
+header{background:linear-gradient(160deg,#0f1f33,#1f5c8b 70%,#2a7ab0);color:#fff;padding:44px 34px 34px;border-radius:0 0 18px 18px;position:relative}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
+header .en{font-size:13px;opacity:.65;margin-top:2px}
+header p{margin:10px 0 0;opacity:.9;font-size:14.5px;max-width:800px}
+.langrow{font-size:13px;margin-top:10px}
+.langrow a{color:#ffd97a;text-decoration:none;margin-right:14px}
+.langrow a:hover{text-decoration:underline}
 .badges{margin-top:14px}
-.badge{display:inline-block;background:rgba(255,255,255,.15);border-radius:18px;padding:3px 13px;font-size:12.5px;margin:4px 6px 0 0}
-h2{font-size:20px;margin:36px 0 8px;border-left:5px solid var(--blue);padding-left:10px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:3px 13px;font-size:12.5px;margin:4px 6px 0 0}
+.layerbar{display:flex;gap:8px;margin:26px 0 4px}
+.layerbar button{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+.layerbar button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+h2{font-size:20px;margin:34px 0 8px;border-left:5px solid var(--blue);padding-left:10px}
 .lead{color:var(--sub);font-size:13.5px;margin:0 0 14px;padding-left:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.kpi b{font-size:24px;color:var(--blue)}
+.kpi span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.mapcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:12px 0}
+.mapwrap{display:flex;flex-wrap:wrap;gap:22px}
+.tilemap{flex:0 0 480px;max-width:100%}
+.tilemap svg{width:100%;height:auto}
+.tile{cursor:pointer;stroke:#fff;stroke-width:1.2}
+.tile:hover{stroke:#173a5e;stroke-width:2}
+.detail{flex:1;min-width:230px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px}
+.detail h3{margin:0 0 6px;font-size:17px;color:var(--blue)}
+.legendbar{display:flex;gap:4px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--sub)}
+.legendbar i{width:26px;height:12px;border-radius:3px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:block;color:inherit;text-decoration:none;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 6px 18px rgba(31,92,139,.14);transform:translateY(-2px)}
 .card .tag{display:inline-block;font-size:11.5px;border-radius:14px;padding:2px 10px;margin-bottom:8px;color:#fff}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;font-size:13.5px;color:var(--sub)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
-.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.kpi b{font-size:24px;color:var(--blue)}
-.kpi span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
 table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
 th{background:#D9E2F3;color:#1F3864;font-size:12.5px}
@@ -33,19 +50,49 @@ th{background:#D9E2F3;color:#1F3864;font-size:12.5px}
 ul.docs{list-style:none;padding:0;margin:10px 0}
 ul.docs li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0;font-size:14px}
 ul.docs a{color:var(--blue);font-weight:700;text-decoration:none}
+ul.docs a:hover{text-decoration:underline}
+#en h2{border-color:var(--gold)}
 footer{font-size:12px;color:#999;margin-top:44px;border-top:1px solid var(--line);padding-top:14px}
+section{scroll-margin-top:10px}
 </style>
 </head>
 <body>
 <header><div class="wrap" style="padding-bottom:0">
-<h1>城乡集群模拟 · 总入口</h1>
+<h1>城乡集群模拟</h1>
+<div class="en">Urban-Rural Cluster Simulation — an evidence-first study of population, housing prices and migration across China's province–city–county system</div>
+<div class="langrow"><a href="#top">简体中文</a><a href="#en">English</a></div>
 <p>中国城市人口—房价—迁移的实证系统：省—市—县三层闭环，可证伪纪律运行。定位一句话：<b>给城市分诊，给政策划禁区，给参数划边界</b>——不预言数字，做早期识别、禁忌拦截与政策沙盘。</p>
 <div class="badges">
-<span class="badge">369 城市普查</span><span class="badge">38 城房价-迁移面板</span><span class="badge">2594 县级单元扫描</span><span class="badge">33 条 FCF 声明</span><span class="badge">全部脚本可复算</span>
+<span class="badge">369 城市普查</span><span class="badge">2594 县级单元扫描</span><span class="badge">38 城房价-迁移面板</span><span class="badge">33 条 FCF 声明</span><span class="badge">全部脚本可复算</span>
 </div>
 </div></header>
-<div class="wrap">
+<div class="wrap" id="top">
 
+<div class="layerbar">
+<button class="on" onclick="go('map-sec')">🗺 数据图层</button>
+<button onclick="go('fn-sec')">⚙ 功能图层</button>
+<button onclick="go('doc-sec')">📖 文本图层</button>
+<button onclick="go('rule-sec')">⚖ 纪律图层</button>
+</div>
+
+<section id="map-sec">
+<h2>数据图层 · 514 个隐藏收缩县的省际分布</h2>
+<p class="lead">市域总人口在增长，县域人口却已下降——19.8% 的县被市域平均数掩盖。点击方块查看各省明细（颜色 = 隐藏收缩县数量）。方块布局近似地理方位。</p>
+<div class="mapcard">
+<div class="mapwrap">
+<div class="tilemap"><svg id="cmap" viewBox="0 0 560 420"></svg>
+<div class="legendbar">0 县 <i style="background:#eef1f6"></i><i style="background:#cfe0f2"></i><i style="background:#9cc0e6"></i><i style="background:#5f97d0"></i><i style="background:#2a6db0"></i><i style="background:#173a5e"></i> 66 县</div>
+</div>
+<div class="detail" id="provDetail">
+<h3>点击省份方块</h3>
+<p>地图按近似地理方位排布（不代表真实边界）。色深 = 该省\u201c市增县减\u201d隐藏收缩县数量；括号内为十年累计人口流失（万人）与其中重度县（降幅 ≤ −10%）数量。</p>
+<p style="color:#8a6d00">数据：六普→七普县级普查实数，区划跳变代理剔除（±60%）。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kpi-sec">
 <h2>核心数字</h2>
 <div class="kpi">
 <div><b>+23.40</b><span>市级净效应 β（t=4.44，IV 后仍成立）</span></div>
@@ -55,37 +102,44 @@ footer{font-size:12px;color:#999;margin-top:44px;border-top:1px solid var(--line
 <div><b>51.4%</b><span>格网方向一致率 = 不可用</span></div>
 <div><b>4 条</b><span>已拒收矛盾数据（全部留痕）</span></div>
 </div>
+</section>
 
-<h2>三大功能</h2>
+<section id="fn-sec">
+<h2>功能图层 · 三大功能</h2>
 <p class="lead">每个功能页顶部都有"能干什么 / 不能干什么"的边界声明——这是本项目的固定格式。</p>
 <div class="grid">
 <a class="card" href="T9_sandbox.html">
 <span class="tag" style="background:#1f5c8b">功能 3 · 政策沙盘</span>
 <h3>T9 四闸门政策沙盘</h3>
-<p>回放 60 个月真实推演：规范四闸门 vs 违背禁忌（逆势扩张）。时间轴逐月对照 + 全景分化图。适用：122 个重度县与齐齐哈尔型城市。启动前必读。</p>
+<p>回放 60 个月真实推演：规范四闸门 vs 违背禁忌（逆势扩张）。时间轴逐月对照 + 全景分化图。适用：122 个重度县与齐齐哈尔型城市。</p>
 </a>
 <a class="card" href="panel/hidden_shrinkers_ledger.csv">
 <span class="tag" style="background:#7a5fb5">功能 2 · 预警台账</span>
 <h3>514 县预警台账日历</h3>
-<p>逐县风险三级（重度 122 / 中度 247 / 轻度 145）+ 已验证锚点 + 缺口期 + 下一个决定性锚点（2030 八普）+ 逐县监测动作。不预测数值，只管"何时拿到什么数据、先核对什么"。</p>
+<p>逐县风险三级（重度 122 / 中度 247 / 轻度 145）+ 已验证锚点 + 缺口期 + 下一个决定性锚点（2030 八普）+ 逐县监测动作。</p>
 </a>
 <a class="card" href="scripts/county_diagnostic_feed.py">
 <span class="tag" style="background:#1e8e4e">功能 1 · 体检生成器</span>
 <h3>县级诊断回灌引擎</h3>
-<p>普查增速 → pop_trend 映射 → 诊断引擎（含否决一致性闸门）。514 县全部 E5 降级待现场核验；五维核验后按 county_intake 细化到 T9/T6 路径。</p>
+<p>普查增速 → pop_trend 映射 → 诊断引擎（含否决一致性闸门）。514 县全部 E5 降级待现场核验；五维核验后细化到 T9/T6 路径。</p>
 </a>
 </div>
+</section>
 
-<h2>研究文本（按阅读顺序）</h2>
+<section id="doc-sec">
+<h2>文本图层 · 研究文本（按阅读顺序）</h2>
 <ul class="docs">
 <li><a href="PAPER_netmigration_elasticity.md">主论文：房价与城市净迁移（正式版）</a> —— 弹性 v2 面板 + Bartik IV + 与 IMF 西班牙 / Fang Min / EMR / Nature 的文献对话。核心修订：β 是"净效应"（生产力拉力 ≫ 房价阻力），不是纯房价弹性。</li>
 <li><a href="PAPER_hidden_shrinkers.md">独立短文：被大城市掩盖的 514 个收缩县</a> —— 19.8% 市增县减、累计 −1781 万；省会外圈 + 大城市内城洗牌（滨海新区 −41.4 万、鼓楼 −33.1 万、东城 −21.0 万）。最有传播力的单篇。</li>
 <li><a href="CASE_qiqihar_t9.md">案例分析：齐齐哈尔 T9</a> —— 14 年常住 −30.5%、60+ 占 29.2%、固投 +8.5% 而房销 −22%（违背禁忌的现实版）；含两种流出轨迹分型与菏泽县区分解。</li>
 <li><a href="DATA_PROBLEM_REGISTER.docx">数据问题与口径警示总登记簿（Word）</a> —— 拒收 4 / 纠正 2 / 存疑与受阻全量登记；状态分级规则与漏登即违规条款。</li>
-<li><a href="outputs/literature_crosswalk.json">文献交叉对照表（JSON）</a> —— IMF / Fang Min / EMR / Nature 五篇关键文献与本项目的互证与分歧。</li>
+<li><a href="城乡三层报告_通俗版.html">通俗版图文报告（HTML）</a> —— 面向非技术读者的完整故事线。</li>
+<li><a href="outputs/literature_crosswalk.json">文献交叉对照表（JSON）</a> —— 五篇关键文献与本项目的互证与分歧。</li>
 </ul>
+</section>
 
-<h2>方法纪律（先于一切结论）</h2>
+<section id="rule-sec">
+<h2>纪律图层 · 方法规则（先于一切结论）</h2>
 <table>
 <tr><th style="width:30%">规则</th><th>实现</th></tr>
 <tr><td>FCF 可证伪声明</td><td>33 条注册声明，带零假设 / 停止条件 / 证据 sha256 / 五态判定</td></tr>
@@ -95,10 +149,52 @@ footer{font-size:12px;color:#999;margin-top:44px;border-top:1px solid var(--line
 <tr><td>数据拒收制度</td><td>4 条矛盾数据拒收留痕（户籍/常住混列是最高频陷阱）</td></tr>
 <tr><td>边界声明前置</td><td>每个功能页与每篇文本开头即声明"能 / 不能"</td></tr>
 </table>
-
 <div class="note"><b>给决策者的三句话：</b>① 高房价城市仍在净迁入——但那是生产力的功劳，不是房价的功劳；供给不扩，阻力终将反超。② 514 个县在被市域平均数掩盖中收缩——收缩名单必须按县发布。③ 流出市缺口不会自发修复（四市全深化）——按 T9 精明收缩规划，逆势扩张已被证伪。</div>
+</section>
 
-<footer>仓库：github.com/yimeng2026/urban-rural-cluster-sim · HEAD 3e4c13c · 方法纪律出处：《承诺何以可信——证据、权责与制度纠错的统一治理闭环》（2026-11）· 本页为总入口，相对链接在仓库目录内有效</footer>
+<section id="en" lang="en">
+<h2>English Summary</h2>
+<p style="font-size:14px">This project studies how housing prices relate to net migration across China's province–city–county hierarchy, using only official raw data (censuses, statistical bulletins, yearbooks) under a falsifiable-claim discipline (33 registered FCF claims with negative results publicly logged).</p>
+<p style="font-size:14px"><b>Key findings.</b> (1) Higher-price cities still attract net migrants (β = +23.4, t = 4.44; Bartik-style IV first-stage F = 73.8, 2SLS β = +29.9) — a <i>net effect</i>: productivity pull outweighs the housing-cost push, consistent with the IMF Spain IV finding that the pure causal price effect is negative. (2) A full county-level census cross-check reveals <b>514 "hidden shrinking counties"</b> (19.8%) whose population declined while their parent prefecture grew — a cumulative loss of ~17.8 million people — including 40 inner districts of growing megacities (Tianjin Binhai −414k, Nanjing Gulou −331k, Beijing Dongcheng −210k). (3) Gridded population datasets (WorldPop 2020) match census levels well (r = 0.957) but detect population-change <i>direction</i> at coin-flip accuracy (51.4%) and must not be used for county-level change inference.</p>
+<p style="font-size:14px"><b>Deliverables.</b> A county diagnostic engine fed back with the 514-county list (and a veto-consistency gate fixed in the process), a per-county early-warning ledger with a 2025–2030 data-anchor calendar, and an interactive T9 policy sandbox replaying a real 60-month engine simulation. Language: the site body is in Chinese; raw data CSVs and JSON outputs are international-friendly.</p>
+<p style="font-size:14px"><b>Honest limits.</b> Annual resident-population panels are mostly unavailable; the IV exclusion restriction is untested; outflow-side sample remains tiny (n = 3–4, indicative only). We claim direction, staging and risk lists — not numeric forecasts.</p>
+</section>
+
+<footer>仓库：github.com/yimeng2026/urban-rural-cluster-sim · 方法纪律出处：《承诺何以可信——证据、权责与制度纠错的统一治理闭环》（2026-11）· 本页为 GitHub Pages 总入口，相对链接站内全连通</footer>
 </div>
+
+<script>
+const DATA={"上海":[6,-39.9,1],"云南":[11,-19.6,2],"内蒙古":[21,-30.6,13],"北京":[6,-72.8,2],"吉林":[5,-104.6,5],"四川":[38,-122,8],"天津":[8,-86.8,3],"宁夏":[2,-2.7,0],"安徽":[10,-51.4,2],"山东":[60,-212.3,9],"山西":[9,-20.2,6],"广东":[28,-91.3,3],"广西":[33,-66.5,6],"江苏":[19,-141.7,5],"江西":[15,-54.6,3],"河北":[66,-180.6,16],"河南":[39,-128.8,5],"浙江":[8,-18.7,1],"湖北":[12,-42.5,6],"湖南":[19,-99.3,7],"甘肃":[5,-2.5,0],"福建":[16,-32,2],"西藏":[11,-1.7,2],"贵州":[24,-28.2,1],"辽宁":[13,-58.5,5],"重庆":[5,-25.4,1],"陕西":[19,-34.3,7],"青海":[6,-11.1,1]};
+/* 方块地理方位布局 [col,row] */
+const POS={"黑龙江":[10,0],"吉林":[10,1],"辽宁":[10,2],"新疆":[0,1],"甘肃":[4,2],"内蒙古":[6,1],"宁夏":[4,3],"青海":[3,2],"西藏":[1,3],"北京":[8,2],"天津":[9,2],"河北":[7,3],"山西":[6,3],"陕西":[5,3],"山东":[8,4],"河南":[7,4],"江苏":[9,4],"安徽":[8,5],"上海":[10,5],"浙江":[9,5],"湖北":[7,5],"重庆":[5,5],"四川":[4,4],"贵州":[5,6],"湖南":[7,6],"江西":[8,6],"云南":[4,6],"广西":[5,7],"广东":[8,7],"福建":[9,6],"海南":[7,8],"台湾":[11,6]};
+const TS=46,GAP=6,COLS=12,ROWS=9;
+function color(n){
+  if(!n) return '#eef1f6';
+  const s=[[1,'#cfe0f2'],[5,'#9cc0e6'],[12,'#5f97d0'],[25,'#2a6db0'],[40,'#173a5e']];
+  let c=s[0][1]; for(const[th,cc] of s){ if(n>=th) c=cc; } return c;
+}
+let svg='';
+for(const[p,xy] of Object.entries(POS)){
+  const x=xy[0]*(TS+GAP), y=xy[1]*(TS+GAP);
+  const d=DATA[p], n=d?d[0]:0;
+  const label=p.length>2?p.slice(0,2):p;
+  svg+=`<g class="tile" onclick="show('${p}')"><rect x="${x}" y="${y}" width="${TS}" height="${TS}" rx="7" fill="${color(n)}"/>`+
+   `<text x="${x+TS/2}" y="${y+TS/2-2}" text-anchor="middle" font-size="12" font-weight="700" fill="${n>=25?'#fff':'#173a5e'}" font-family="Microsoft YaHei">${label}</text>`+
+   (n?`<text x="${x+TS/2}" y="${y+TS/2+14}" text-anchor="middle" font-size="10.5" fill="${n>=25?'#dbe9f7':'#5b7aa2'}">${n}</text>`:'')+
+   `</g>`;
+}
+document.getElementById('cmap').innerHTML=svg;
+function show(p){
+  const d=DATA[p];
+  const el=document.getElementById('provDetail');
+  if(!d){ el.innerHTML=`<h3>${p}</h3><p>本省在本次扫描中无隐藏收缩县（或未纳入 18 省民生矩阵覆盖范围）。</p>`; return; }
+  el.innerHTML=`<h3>${p}</h3>
+  <p><b>隐藏收缩县：${d[0]} 个</b>（其中重度 ≤−10%：${d[2]} 个）</p>
+  <p>六普→七普累计人口变化：<b>${d[1]} 万</b></p>
+  <p>${d[0]>=40?'全国隐藏收缩最密集省份之一——省会/核心城市外圈层被虹吸的典型形态。':(d[2]>=5?'重度县占比高，建议优先启动 E5 底账核验。':'以中轻度为主，纳入台账常规监测。')}</p>
+  <p style="font-size:12.5px;color:#8a6d00">完整台账见<a href="panel/hidden_shrinkers_ledger.csv" style="color:#b8860b">panel/hidden_shrinkers_ledger.csv</a></p>`;
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+</script>
 </body>
 </html>
