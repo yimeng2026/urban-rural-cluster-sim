@@ -244,5 +244,15 @@
     "evidence": [
       {"name": "price_panel_FINAL.json", "sha256": "9e12b178ef81c37a6e691cfb32170e1f85c4abcb3a0d6102ccffe73c4446c981"}
     ]
+  },
+  {
+    "claim_id": "URCAL.netmigration-causal-awaiting-file.2026-12",
+    "statement": "净迁移(常住−户籍)对房价的因果弹性(双向FE+滞后+事件研究,城市聚类SE)已就绪并自检通过,待图灵数据/数研Lab原始版人口Excel上传即可运行。",
+    "main_metric": {"name": "pipeline_ready_and_original_only", "direction": "higher_better", "threshold": "仅用imputed=0原始观测、scope一致城市;缺文件则不产出数值(不编)"},
+    "zero_model": {"type": "other", "definition": "不适用(采集前置)。已验证:剔除imputed行/不一致scope、G=常住-户籍、双向FE聚类SE;合成自检通过。真实人口文件为登录付费,本机取不到。", "params": {"selftest_ok": true, "min_cities": 20, "min_years": 5}},
+    "stop_conditions": ["人口文件未交付则维持受阻,不臆造人口值"],
+    "research_phase": "Exploratory",
+    "verdict": "受阻",
+    "evidence": []
   }
 ]
