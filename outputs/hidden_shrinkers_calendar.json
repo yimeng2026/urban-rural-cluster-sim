@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "n_counties": 514,
+  "risk_tier_counts": {
+    "中度": 247,
+    "轻度": 145,
+    "重度": 122
+  },
+  "resource_city_counties": 21,
+  "provinces_top": {
+    "河北省": 66,
+    "山东省": 60,
+    "河南省": 39,
+    "四川省": 38,
+    "广西壮族自治区": 33,
+    "广东省": 28,
+    "贵州省": 24,
+    "内蒙古自治区": 21
+  },
+  "calendar": [
+    {
+      "year": "每年",
+      "event": "公安户籍(县级)",
+      "decisive": "低(仅户籍口径)",
+      "affected": 514,
+      "action": "混列防控:与最近普查锚点校验"
+    },
+    {
+      "year": "每年(部分省)",
+      "event": "省年鉴分县常住(辽宁/黑龙江/山东等)",
+      "decisive": "中",
+      "affected": 73,
+      "action": "更新gap期锚点,重算风险分级"
+    },
+    {
+      "year": "2025",
+      "event": "全国1%人口抽样调查(小普查)",
+      "decisive": "低-中(省级为主,分县大概率不公布)",
+      "affected": 514,
+      "action": "若获分县数据→全面复核514县方向;否则缺口延续"
+    },
+    {
+      "year": "2026-2029",
+      "event": "年度公报+省年鉴(零散)",
+      "decisive": "低",
+      "affected": 514,
+      "action": "仅对重度县逐县跟踪"
+    },
+    {
+      "year": "2030",
+      "event": "第八次全国人口普查",
+      "decisive": "决定性",
+      "affected": 514,
+      "action": "五县核对方向:延续收缩/企稳/反转——重分类全部514县"
+    }
+  ],
+  "design": "per-county ledger + aggregated anchor calendar; NO population forecasts",
+  "caveats": [
+    "2030八普为制度预期(普查条例每10年),实际以国务院公告为准",
+    "监测动作引用诊断引擎当前状态(E5降级)——现场核验后按configs/county_intake覆盖"
+  ]
+}
