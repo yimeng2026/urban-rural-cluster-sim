@@ -1029,5 +1029,36 @@
       }
     ],
     "caveats": "区划跳变仅以±60%增速为代理排除,未逐一核对边界调整;大城市内城区下降可能含人户分离统计效应;政策含义:收缩判据必须下沉到县级,与菏泽分解结论一致。"
+  },
+  {
+    "claim_id": "URENG.diagnostic-veto-consistency.2026-12",
+    "statement": "回灌回测发现引擎否决/推荐脱钩bug(红线3否决T4后画像匹配仍推荐T4);修复为否决一致性闸门(推荐命中已否决模型→降级E5底账)。修复后514隐藏收缩县在保守口径(pop_trend由普查增速推导,五维中性默认2.5,全部标记需现场核验)下:红线3触发514/514,推荐分布100%降级为E5底账治理,零县被错误推荐梯度型三级系统。",
+    "main_metric": {
+      "name": "inconsistent_rec_rate",
+      "direction": "lower_better",
+      "threshold": "修复后=0%"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "修复前不一致率100%(514/514推荐T4同时T4被否决);修复后为0",
+      "params": {
+        "before_inconsistent": 514,
+        "after_inconsistent": 0,
+        "redline3": 514
+      }
+    },
+    "stop_conditions": [
+      "引擎测试失败",
+      "诊断核心语义被改变(本修复仅拦截已否决推荐,不改变任何非冲突路径)"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {
+        "name": "hidden_shrinkers_diagnostic.json",
+        "sha256": "34c899438777a5d715d1c950d835a37744f575b1ea48965e4cfc9a3399c1aad5"
+      }
+    ],
+    "caveats": "五维(fiscal/org/property/connectivity/market)为中性默认2.5——分布为保守下限画像;县级现场核验后经configs/county_intake覆盖可细化到T9/T6路径;unittest 5/5通过。"
   }
 ]

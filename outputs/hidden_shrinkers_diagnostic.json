@@ -1,0 +1,10 @@
+{
+  "n_counties": 514,
+  "recommended_distribution": {
+    "暂不启动三级系统（原推荐 T4 已被否决，现场核验前只做E5底账治理）": 514
+  },
+  "share_T9_path_pct": 0.0,
+  "share_E5_only_pct": 100.0,
+  "redline3_count": 514,
+  "discipline": "fiscal/org/property/connectivity/market 五维为中性默认(2.5),全部行 needs_field_verification=True——结果为保守下限画像,非最终诊断"
+}

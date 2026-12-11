@@ -87,6 +87,14 @@ def run_local_diagnostic(inp: LocalDiagnosticInput) -> Dict[str, object]:
         rec_t = "T4"
         rec_l2 = ["B1", "B4", "D1"]
 
+    # 否决一致性闸门(2026-12-12 回灌回测发现):推荐结果若命中已被红线否决的模型,
+    # 降级为 E5 底账治理(现场核验前不再推荐任何三级系统),防止"否决+推荐"自相矛盾。
+    rec_models = [m.strip() for m in str(rec_t).replace("/", ",").split(",") if m.strip() in {"T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"}]
+    if rec_models and set(rec_models) & set(vetoed_models):
+        profile += "｜推荐与红线冲突→降级E5"
+        rec_t = "暂不启动三级系统（原推荐 %s 已被否决，现场核验前只做E5底账治理）" % rec_t
+        rec_l2 = ["E5"]
+
     return {
         "region_name": inp.region_name,
         "total_score_30": round(total_score, 1),
