@@ -923,5 +923,41 @@
       }
     ],
     "caveats": "价格年份混合(35城lnP2010+新三城lnP2024)使R²降至0.18;齐齐哈尔/阜新常住为第三方转录待核验;菏泽户籍为第三方转录待核验;菏泽价为克而瑞市区口径。"
+  },
+  {
+    "claim_id": "URGRID.wp2020-county-direction-null.2026-12",
+    "statement": "WorldPop 2020 1km(UNadj)县级聚合(2455县,唯一名匹配):截面精度高(corr=0.957,中位比值1.081,IQR[0.956,1.20])但对县级人口变化方向几乎随机——与普查六普→七普方向一致率仅51.4%(剔除区划跳变县,n=2286)。",
+    "main_metric": {
+      "name": "direction_agreement",
+      "direction": "higher_better",
+      "threshold": ">=0.65 判可用;否则不可用于变化推断"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "零假设:格网方向一致率<=抛硬币(0.5)——与Nature HSSC 2026对中国格网数据集39-53%不符率的结论一致",
+      "params": {
+        "agree_all": 0.518,
+        "agree_clean": 0.514,
+        "corr": 0.957,
+        "median_ratio": 1.081
+      }
+    },
+    "stop_conditions": [
+      "唯一名匹配<2000县",
+      "格网总量偏离全国普查>20%"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)",
+    "evidence": [
+      {
+        "name": "grid_density_validation.json",
+        "sha256": "6532d4251cc784b0c05a09bdf6658d9e21068c1e3f8fb2c6eee0258239eb5a00"
+      },
+      {
+        "name": "grid_county_matched.csv",
+        "sha256": "ba0c80b990f38e09f0e3469ee4dab6bdd3487b611244409e6277c7a414db66f9"
+      }
+    ],
+    "caveats": "shp为2010区划未逐一核对区划变动(仅以人口跳变>20%为代理剔除72县);方向一致率0.514的95%CI约±0.02,远低于0.65门槛;结论支撑本仓库坚持行政普查原表、拒绝格网变化推断的纪律。"
   }
 ]

@@ -1,0 +1,27 @@
+{
+  "raster": "chn_ppp_2020_1km_UNadj.tif",
+  "national_sum_M": 1439.3,
+  "n_polygons": 2866,
+  "n_matched_unique": 2455,
+  "n_matched_jump_flagged": 72,
+  "cross_section": {
+    "corr_wp2020_vs_census2020": 0.957,
+    "corr_clean": 0.957,
+    "median_ratio_wp_census": 1.081,
+    "iqr_ratio": [
+      0.956,
+      1.2
+    ]
+  },
+  "direction_check": {
+    "agree_all": 0.518,
+    "agree_clean_excl_boundary_jump": 0.514,
+    "n_clean": 2286,
+    "design": "sign(wp2020-shp_pop2010) vs sign(census2020-census2010),剔除2010人口比值跳变县(区划变动代理)"
+  },
+  "caveats": [
+    "shp 为2010区划,七普为2020区划——未逐一核对区划变动,跳变剔除仅为代理",
+    "同名县已按唯一名合并;名称歧义县(重名)显式丢弃不强行匹配",
+    "WorldPop 为1km约束版;此检验为截面精度与方向可靠性,非因果工具"
+  ]
+}
