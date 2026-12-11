@@ -109,9 +109,19 @@
 
 ---
 
-# 累计可证伪结论（FCF 13 条：9 通过 / 4 未通过；均经 schema 校验）
+# 累计可证伪结论（FCF 14 条：9 通过 / 5 未通过；均经 schema 校验）
 - 通过：damped-trend(全球/中国)、stage-deceleration、regime-switch、prefecture-classifier、aging-posterior、travel-time-direction、eco-comp H≤T、county-shrink-acceleration。
-- 未通过（主动登记的负结果）：logistic 水平预测、中国 logistic 退化、裸直线距离虹吸、logpop 预测房价、历史增长延续性。
+- 未通过（主动登记的负结果）：logistic 水平预测、中国 logistic 退化、裸直线距离虹吸、logpop 预测房价、历史增长延续性、租金挤出证据不足。
+
+## ① 租金/房价绝对值面板（本轮：先建可追溯面板骨架 + n=6 真实绝对租金试跑）
+- **只收真实、可追溯、带货币单位的绝对值**（元/㎡·月、元/㎡），拒绝指数/同比/倒推；严格分级 `data_quality`(original/estimated/interpolated) 与 `coverage`(all_city/core_area/district_sample)。见 `panel/rent_price_panel.csv`(空模板=你的 §5 结构) 与 `scripts/panel_build.py`(校验器+双向FE回归脚手架)。
+- 试跑数据源（唯一已到手真实绝对租金）：**中原集团 6 城核心区 2010–2013**（北京/上海/广州/深圳/天津/成都，元/㎡·月，见 `panel/rent_only_pilot.csv`）。n=6、核心區口径、且 6 城皆为强流入一线 → `corr(租金涨幅,人口增长)=−0.286`，**这不是"挤出"的有效检验**，仅示意；已诚实登记 `rent-absolute-exclusion-insufficient → 未通过`。
+- 脚手架会在面板达到 ≥30 城 × ≥6 年真实绝对值时**自动跑双向固定效应 + HC0 稳健标准误**（含滞后），届时才能定"租金↑是否挤出本地户籍人口"的弹性。
+
+### 待你提供/申请的两份关键绝对值数据（你文档 §2、§4，均需注册/购买，我下载不了）
+1. **国家地球系统科学数据中心**《中国大中城市住宅租赁月度数据集 2018–2021》：28 城、小区级、字段含"平米租金(元/㎡·月)+参考售价(元/㎡)+租售比"。→ 申请：gre.geodata.cn dataguid=10771208888195；010-64888143。
+2. **数研Lab**《地级市房屋价格 2002–2025》：294 城、**商品住宅销售价格=住宅销售额÷销售面积(元/㎡)**（只取"商品住宅"，非"商品房"；并保留原始销售额与面积）。
+3. 拿到后先建 **2018–2021 租金–住宅售价重叠面板**，再向前补 2010–2017（中原/地方年鉴原始值）。**务必保留 `data_quality` 与 `coverage`**——不同来源的绝对值不能无差别拼接。
 
 ## garden-null-registry 登记（NR v1 schema，全部 jsonschema 校验通过）
 `nullrecords/`：

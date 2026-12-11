@@ -160,5 +160,17 @@
     "evidence": [
       {"name": "county_panel.json", "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"}
     ]
+  },
+  {
+    "claim_id": "URCAL.rent-absolute-exclusion-insufficient.2026-12",
+    "statement": "用可追溯的真实绝对租金(中原6城核心区2010-2013,元/㎡·月)即可检验'租金↑挤出本地人口'。",
+    "main_metric": {"name": "usable_city_year_observations_for_FE_panel", "direction": "higher_better", "threshold": "≥30城×≥6年 才可跑双向FE下结论；现仅6城×4年且核心區口径"},
+    "zero_model": {"type": "other", "definition": "脚手架：面板就绪即自动跑两向FE+HC0；当前样本不足拒绝下因果结论。n=6 corr(租金涨,人口增)=-0.286 且6城皆强流入城市,非挤出检验。", "params": {"cities": 6, "years": 4, "coverage": "core_area", "corr": -0.286}},
+    "stop_conditions": ["城市<30 或 年<6 判证据不足，不外推"],
+    "research_phase": "Exploratory",
+    "verdict": "未通过",
+    "evidence": [
+      {"name": "rent_panel_pilot.json", "sha256": "3d0822fb8ad2786ed05531b1828d1b4bf96d97ec0a6fa76616cf507ef5c5bc68"}
+    ]
   }
 ]

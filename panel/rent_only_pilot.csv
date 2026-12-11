@@ -1,0 +1,25 @@
+city_code,city,year,month,rent_mean,rent_median,rent_sample_n,rent_type,residential_price,residential_sales,residential_area,data_source,data_quality,coverage
+1101,北京,2010,6,51.4,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1101,北京,2011,6,52.0,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1101,北京,2012,6,54.4,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1101,北京,2013,6,57.5,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+3101,上海,2010,6,48.7,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+3101,上海,2011,6,53.6,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+3101,上海,2012,6,54.9,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+3101,上海,2013,6,63.1,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4401,广州,2010,6,34.3,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4401,广州,2011,6,36.9,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4401,广州,2012,6,39.7,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4401,广州,2013,6,44.4,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4403,深圳,2010,6,43.3,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4403,深圳,2011,6,45.0,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4403,深圳,2012,6,44.7,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+4403,深圳,2013,6,46.8,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1201,天津,2010,6,26.1,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1201,天津,2011,6,28.1,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1201,天津,2012,6,28.9,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+1201,天津,2013,6,30.2,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+5101,成都,2010,6,24.8,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+5101,成都,2011,6,23.8,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+5101,成都,2012,6,24.8,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
+5101,成都,2013,6,25.1,,,监测,,, ,中原集团研究中心(新浪财经转载),original,core_area
