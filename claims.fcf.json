@@ -196,5 +196,17 @@
     "evidence": [
       {"name": "abs_price_pop.json", "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"}
     ]
+  },
+  {
+    "claim_id": "URCAL.price-elasticity-not-crowdout.2026-12",
+    "statement": "两期城市面板(35城×2期,官方年鉴绝对住宅价2004/2010 + 真实常住增长)：城市聚类SE 下 ln(滞后房价)对ln(1+人口增长)的弹性为正，不支持'高价挤出人口'。",
+    "main_metric": {"name": "beta_lnPrice_cityFE", "direction": "higher_better", "threshold": "挤出需 β<0；实测 CityFE +0.019、Two-way +0.023(均正,显著)"},
+    "zero_model": {"type": "other", "definition": "零模型=β=0(价与人口流动无关)；Pooled +0.026不显著, City/Two-way 显著为正→价与流入同向(需求拉动)。T=2短面板,非因果。", "params": {"pooled": 0.026, "cityFE": 0.019, "twoWay": 0.023, "twoWay_t": 8.64, "obs": 70, "clusters": 35}},
+    "stop_conditions": ["多年面板未就绪即不下因果结论", "SE因T=2被低估需标注"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "price_elasticity.json", "sha256": "6dacff89c8d0f87e5e7b0005046df049178d733db3ae56957818ea45da585392"}
+    ]
   }
 ]
