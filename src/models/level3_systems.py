@@ -1,6 +1,11 @@
+# -*- coding: utf-8 -*-
 """
 三级系统模型库 (T1-T12)、四组谱系、三重流校验、三种运行态与虹吸六道闸门
 依据《城乡发展模式层级组合体系研究报告》第05/06/09章与《可以.docx》构建。
+
+[PATCH metaphor-fix · level3] 把 evaluate_siphon_boundary 的全部阈值外提到 SiphonThresholds，
+默认值 = 原字面量 → 行为零改动。每个阈值标"出处:有依据/未标定"，让"哪些是政策引证、
+哪些是经验拍板"一目了然；并加取值域断言（η 健康>pump、比例∈[0,1] 等）防越界。
 """
 
 from dataclasses import dataclass, field
@@ -96,6 +101,45 @@ LEVEL3_SYSTEMS: Dict[str, Level3System] = {
 }
 
 
+# [PATCH] 虹吸闸门阈值集中管理；默认值 = 原字面量。provenance 标注来源。
+@dataclass(frozen=True)
+class SiphonThresholds:
+    # η = O/S 净流向阈值（模型定义，未由数据严格推得）
+    eta_healthy_far: float = 1.2         # 出处:未标定(经验基线)
+    eta_healthy_prox: float = 1.35       # 出处:未标定(prox 抬升)
+    eta_pump_far: float = 0.8            # 出处:未标定
+    eta_pump_prox: float = 0.9           # 出处:未标定
+    # ④半径闸 / prox 判定
+    prox_distance_km: float = 150.0      # 出处:参考"淮安高铁90min→留才率-17pct"反例,但150km为经验值,未严格推得
+    prox_gap_ratio: float = 2.0          # 出处:未标定
+    radius_hours: float = 2.0            # 出处:未标定(15/30分钟服务可达外扩到2h)
+    # ⑤回补闸
+    reflow_min_ratio: float = 0.15       # 出处:未标定
+    rights_holder_min_ratio: float = 0.60  # 出处:自然资源部2018 增减挂钩节余农民所得≥60%（有政策依据）
+    # 红线2
+    years_net_outflow_max: int = 20      # 出处:未标定(经验"一代人")
+    # 预警阈值
+    young_drop_warn_pct: float = 1.5     # 出处:未标定
+    school_drop_warn_pct: float = 50.0   # 出处:未标定
+    school_consolidation_coeff_warn: float = 2.0  # 出处:2000-2010 16省撤并系数均>2（有实证依据）
+    commute_hours_warn: float = 0.5      # 出处:国务院2012 小学走读标准（有政策依据）
+    fiscal_ratio_warn: float = 2.5       # 出处:未标定
+
+    def __post_init__(self):
+        if self.eta_healthy_far <= self.eta_pump_far:
+            raise ValueError("eta_healthy_far 必须 > eta_pump_far")
+        if self.eta_healthy_prox <= self.eta_pump_prox:
+            raise ValueError("eta_healthy_prox 必须 > eta_pump_prox")
+        for r in (self.reflow_min_ratio, self.rights_holder_min_ratio):
+            if not (0.0 <= r <= 1.0):
+                raise ValueError("比例阈值必须∈[0,1]: %s" % r)
+        if self.prox_distance_km <= 0 or self.radius_hours <= 0:
+            raise ValueError("距离/半径阈值必须为正")
+
+
+ST_DEFAULTS = SiphonThresholds()
+
+
 def evaluate_siphon_boundary(
     output_value_o: float,
     extracted_resource_s: float,
@@ -107,31 +151,30 @@ def evaluate_siphon_boundary(
     baseline_elements_intact: bool,
     years_net_outflow: int,
     hinterland_radius_hours: float,
-    # ---- 实证校准新增参数（见 VERIFICATION_REPORT.md）----
     rights_holder_reflow_ratio: float = 1.0,   # 权利人(农民/村集体)在挂钩/增值收益中实际所得占比
     nearest_metro_distance_km: float = 9999.0, # 腹地到更强一级中心城市的距离(km)
     initial_gap_ratio: float = 1.0,            # 中心/腹地初始人均经济差距(>=1)，差距越大越易虹吸
     school_consolidation_coeff: float = 0.0,   # 撤并系数=学校减幅/在校生减幅
     commute_hours_student_max: float = 0.0,    # 学生单程上学最长时间(h)
     urbanization_pct: float = None,            # ② 该地区城市化率%，启用阶段分档阈值；None=沿用经验默认
+    th: SiphonThresholds = ST_DEFAULTS,        # [PATCH] 阈值注入，默认=原字面量
 ) -> Dict[str, object]:
     """
     依据第06/09章、《可以.docx》第10段，并以 2026-12 全网文献实证校准：
     - 净流向系数 η = O / S：阈值随"空间距离×发展阶段×初始差距"动态化（缪尔达尔-赫希曼、
-      洪炜杰&罗必良2023：溢出随距离衰减、初期虹吸、成熟期对邻近转溢出、对边远仍虹吸；
-      黄少安2022：北方"资源堆"型=虹吸、南方"经济有机体"型=带动）。
-    - ⑤回补闸按 自然资源部2018"增减挂钩节余收益农民所得比例不低于60%" 设硬阈。
-    - ④半径闸按"距离更强一级中心是否过近"判净虹吸风险（淮安高铁90min→留才率-17pct 反例）。
-    - 教育预警改用"撤并系数>2"（2000-2010 16省撤并系数均>2）与学生上学时长（国务院2012：小学走读≤2km）。
+      洪炜杰&罗必良2023、黄少安2022）。
+    - ⑤回补闸按 自然资源部2018 设 60% 硬阈。
+    - ④半径闸按"距离更强一级中心是否过近"判净虹吸风险。
+    - 教育预警改用"撤并系数>2"与学生上学时长。
     """
     output_value_o = float(output_value_o)
     extracted_resource_s = float(extracted_resource_s)
     eta = output_value_o / max(1e-6, extracted_resource_s)
 
     # 动态阈值：距离越近且与更强中心差距越大，健康门槛越高（更易被判为抽水机）
-    prox_siphon = (nearest_metro_distance_km <= 150.0) and (initial_gap_ratio >= 2.0)
-    eta_healthy = 1.35 if prox_siphon else 1.2
-    eta_pump = 0.9 if prox_siphon else 0.8
+    prox_siphon = (nearest_metro_distance_km <= th.prox_distance_km) and (initial_gap_ratio >= th.prox_gap_ratio)
+    eta_healthy = th.eta_healthy_prox if prox_siphon else th.eta_healthy_far
+    eta_pump = th.eta_pump_prox if prox_siphon else th.eta_pump_far
     # ② 阶段分档：提供城市化率时，按拟合成熟拐点抬升阈值（取势差/阶段两者较高 uplift，不重复计）
     if urbanization_pct is not None:
         try:
@@ -154,39 +197,39 @@ def evaluate_siphon_boundary(
         "②期限闸": has_exit_deadline,
         "③比例闸": eta >= eta_pump,
         # 半径闸：绝对可达 + 相对"是否贴着更强中心被抽"双重判定
-        "④半径闸": (hinterland_radius_hours <= 2.0) and not prox_siphon,
-        "⑤回补闸": (reflow_ratio >= 0.15) and (rights_holder_reflow_ratio >= 0.60),
+        "④半径闸": (hinterland_radius_hours <= th.radius_hours) and not prox_siphon,
+        "⑤回补闸": (reflow_ratio >= th.reflow_min_ratio) and (rights_holder_reflow_ratio >= th.rights_holder_min_ratio),
         "⑥底线闸": baseline_elements_intact,
     }
 
     red_lines_violated = []
     if not baseline_elements_intact:
         red_lines_violated.append("红线1违反：抽走生存性要素(基础教育/基本医疗/饮水安全)")
-    if years_net_outflow > 20 and reflow_ratio < 0.15:
+    if years_net_outflow > th.years_net_outflow_max and reflow_ratio < th.reflow_min_ratio:
         red_lines_violated.append("红线2违反：同一地区只出不进超过20年且无制度回补")
     if eta < eta_pump and not has_exit_deadline:
         red_lines_violated.append("红线3违反：无期限抽水机掩盖效率问题")
     # 夕张/伊春反例：剥夺存量居民生存性服务的"紧缩式撤并"触发死亡螺旋，独立成红线
-    if rights_holder_reflow_ratio < 0.60 and not baseline_elements_intact:
+    if rights_holder_reflow_ratio < th.rights_holder_min_ratio and not baseline_elements_intact:
         red_lines_violated.append("红线4违反：精简即剥夺——权利人所得<60%且底线服务受损(夕张式财政-人口死亡螺旋)")
 
     warnings = []
     if eta < eta_pump:
         warnings.append(f"η={eta:.2f} < {eta_pump} (抽水机预警)")
-    if hinterland_young_pop_annual_drop_pct > 1.5:
+    if hinterland_young_pop_annual_drop_pct > th.young_drop_warn_pct:
         warnings.append(f"腹地20-39岁人口年降 {hinterland_young_pop_annual_drop_pct:.2f}% > 1.5pct")
     # 改用撤并系数与上学时长（比"在校生5年降幅>50%"更贴合政策致害）
-    if school_consolidation_coeff > 2.0:
+    if school_consolidation_coeff > th.school_consolidation_coeff_warn:
         warnings.append(f"撤并系数 {school_consolidation_coeff:.2f} > 2.0：撤校快于生源下降=政策过度撤并(2001-2011教训)")
-    if commute_hours_student_max > 0.5:
+    if commute_hours_student_max > th.commute_hours_warn:
         warnings.append(f"学生单程上学 {commute_hours_student_max:.2f}h > 0.5h(国务院2012走读标准)")
-    if hinterland_school_5yr_drop_pct > 50.0:
+    if hinterland_school_5yr_drop_pct > th.school_drop_warn_pct:
         warnings.append(f"腹地小学在校生5年降幅 {hinterland_school_5yr_drop_pct:.1f}% > 50%")
-    if center_hinterland_fiscal_ratio > 2.5:
+    if center_hinterland_fiscal_ratio > th.fiscal_ratio_warn:
         warnings.append(f"中心-腹地人均财政支出比 {center_hinterland_fiscal_ratio:.2f} > 2.5")
-    if reflow_ratio < 0.15:
+    if reflow_ratio < th.reflow_min_ratio:
         warnings.append(f"回补资金占抽取比重 {reflow_ratio*100:.1f}% < 15%")
-    if rights_holder_reflow_ratio < 0.60:
+    if rights_holder_reflow_ratio < th.rights_holder_min_ratio:
         warnings.append(f"权利人(农民/集体)所得占比 {rights_holder_reflow_ratio*100:.0f}% < 60%(自然资源部2018)")
 
     return {
