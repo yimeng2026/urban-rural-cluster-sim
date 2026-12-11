@@ -1,0 +1,35 @@
+{
+  "panel_cities": 24,
+  "panel_obs": 52,
+  "results": {
+    "pooled": {
+      "beta": 23.4,
+      "se": 5.27,
+      "t": 4.44,
+      "R2": 0.56,
+      "n": 22
+    },
+    "cityFE_contrast": {
+      "beta_inflow": 4.14,
+      "t_inflow": 797177344755515.6,
+      "beta_outflow_shift": -0.58,
+      "beta_outflow_slope": -4.81,
+      "R2": 1.0,
+      "n": 22,
+      "n_outflow": 1
+    },
+    "drop_bj_sh_cq": {
+      "beta": 23.71,
+      "t": 3.59,
+      "n": 19
+    },
+    "levels_G_wan": {
+      "beta": 510.1,
+      "t": 4.92
+    }
+  },
+  "outflow_cities": [
+    "重庆"
+  ],
+  "n_has_price": 22
+}

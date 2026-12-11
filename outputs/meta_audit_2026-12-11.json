@@ -13,7 +13,7 @@
     "null_record_schema_valid": true,
     "null_records": 4,
     "ledger_verdicts_in_five_state": true,
-    "garbage_files_pycache": 33,
+    "garbage_files_pycache": 0,
     "note": "结构核查针对 garden-* 布局；本仓为模型仓，README/CI 存在，缺 garden 专有 docs/模板属预期。"
   }
 }
