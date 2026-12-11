@@ -110,7 +110,7 @@ class SiphonThresholds:
     eta_pump_far: float = 0.8            # 出处:未标定
     eta_pump_prox: float = 0.9           # 出处:未标定
     # ④半径闸 / prox 判定
-    prox_distance_km: float = 150.0      # 出处:参考"淮安高铁90min→留才率-17pct"反例,但150km为经验值,未严格推得
+    prox_distance_km: float = 50.0       # 标定:据NBER WP33515附录逐县面板 + 阿里DataV县/市驻点坐标算"县→最近强中心"距离,P50≈52km(P25≈35,P75≈76);原150km把~96%县都框住→过宽,降到近城中位≈50km。注意:两种距离口径对"人口收缩"AUC≈0.50–0.54(≈无判别力),故prox仅作"空间相邻"必要条件,判别抽水机靠η=O/S与prox_gap_ratio,距离不作ROC点阈值(详见 threshold-calibration-evidence.md §近城)
     prox_gap_ratio: float = 2.0          # 出处:未标定
     radius_hours: float = 2.0            # 出处:未标定(15/30分钟服务可达外扩到2h)
     # ⑤回补闸
