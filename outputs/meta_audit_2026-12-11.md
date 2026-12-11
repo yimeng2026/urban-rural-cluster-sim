@@ -4,6 +4,6 @@
 - verdict 分布：{'通过': 17, '未通过': 6, '受阻': 2}
 - null-record 登记：4 条（均通过 NR v1 schema）
 - 台账 verdict 五态合规：True
-- 垃圾文件(__pycache__/.pyc)：0
+- 垃圾文件(__pycache__/.pyc)：33
 
 > 说明：官方 K4 调度器面向 garden-* 仓布局；本仓按同一规则做只读自查，公开报告不改仓。
