@@ -254,5 +254,17 @@
     "research_phase": "Exploratory",
     "verdict": "受阻",
     "evidence": []
+  },
+  {
+    "claim_id": "URCAL.netmigration-stock-gap-positive.2026-12",
+    "statement": "图灵数据原始sheet常住2010(普查)-户籍2010(原始)构成的净占位差G对ln(2010官方绝对价)回归为正,支持高房价城市吸引净迁入而非挤出。",
+    "main_metric": {"name": "corr_lnPrice_G2010", "direction": "higher_better", "threshold": "挤出需为负;实测+0.743(β=+373,t=4.98,R2=0.55)"},
+    "zero_model": {"type": "other", "definition": "零模型=价格与净占位差无关(corr0);全用原始/普查值(常住2010普查、户籍图灵原始),无插补。", "params": {"beta": 373.4, "t": 4.98, "R2": 0.55, "corr": 0.743, "n": 35}},
+    "stop_conditions": ["使用线性插值/ARIMA常住则作废", "n<15不下结论"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "netmigration_findings.json", "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"}
+    ]
   }
 ]
