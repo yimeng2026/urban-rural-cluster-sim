@@ -1,0 +1,213 @@
+{
+  "n_counties_evaluated": 2594,
+  "n_hidden_shrinkers": 514,
+  "hidden_share_pct": 19.8,
+  "n_double_decline": 932,
+  "n_rising_with_city": 917,
+  "hidden_by_city_top": [
+    {
+      "city": "长春市",
+      "n": 5,
+      "sum_chg_wan": -104.57
+    },
+    {
+      "city": "天津市",
+      "n": 8,
+      "sum_chg_wan": -86.77
+    },
+    {
+      "city": "北京市",
+      "n": 6,
+      "sum_chg_wan": -72.8
+    },
+    {
+      "city": "南京市",
+      "n": 3,
+      "sum_chg_wan": -71.2
+    },
+    {
+      "city": "上海市",
+      "n": 6,
+      "sum_chg_wan": -39.88
+    },
+    {
+      "city": "石家庄市",
+      "n": 14,
+      "sum_chg_wan": -38.9
+    },
+    {
+      "city": "株洲市",
+      "n": 5,
+      "sum_chg_wan": -37.29
+    },
+    {
+      "city": "沈阳市",
+      "n": 7,
+      "sum_chg_wan": -36.14
+    },
+    {
+      "city": "德州市",
+      "n": 8,
+      "sum_chg_wan": -32.94
+    },
+    {
+      "city": "湛江市",
+      "n": 5,
+      "sum_chg_wan": -31.81
+    },
+    {
+      "city": "保定市",
+      "n": 14,
+      "sum_chg_wan": -30.43
+    },
+    {
+      "city": "烟台市",
+      "n": 5,
+      "sum_chg_wan": -30.33
+    }
+  ],
+  "hidden_worst20": [
+    {
+      "city": "天津市",
+      "county": "滨海新区",
+      "chg": -41.42,
+      "g_pct": -16.69,
+      "cg_pct": 7.25
+    },
+    {
+      "city": "南京市",
+      "county": "鼓楼区",
+      "chg": -33.08,
+      "g_pct": -26.02,
+      "cg_pct": 16.38
+    },
+    {
+      "city": "长春市",
+      "county": "榆树市",
+      "chg": -32.45,
+      "g_pct": -27.96,
+      "cg_pct": 3.42
+    },
+    {
+      "city": "长春市",
+      "county": "九台区+德惠市+中韩（长春）国际合作示范区",
+      "chg": -28.64,
+      "g_pct": -18.15,
+      "cg_pct": 3.42
+    },
+    {
+      "city": "南京市",
+      "county": "秦淮区",
+      "chg": -26.71,
+      "g_pct": -26.5,
+      "cg_pct": 16.38
+    },
+    {
+      "city": "德阳市",
+      "county": "中江县",
+      "chg": -24.07,
+      "g_pct": -20.29,
+      "cg_pct": 2.17
+    },
+    {
+      "city": "长春市",
+      "county": "公主岭市",
+      "chg": -23.06,
+      "g_pct": -21.1,
+      "cg_pct": 3.42
+    },
+    {
+      "city": "北京市",
+      "county": "东城区",
+      "chg": -21.04,
+      "g_pct": -22.89,
+      "cg_pct": 11.63
+    },
+    {
+      "city": "娄底市",
+      "county": "双峰县",
+      "chg": -16.82,
+      "g_pct": -19.69,
+      "cg_pct": 1.12
+    },
+    {
+      "city": "青岛市",
+      "county": "平度市",
+      "chg": -16.61,
+      "g_pct": -12.23,
+      "cg_pct": 15.57
+    },
+    {
+      "city": "武汉市",
+      "county": "硚口区",
+      "chg": -16.3,
+      "g_pct": -19.65,
+      "cg_pct": 26.76
+    },
+    {
+      "city": "长春市",
+      "county": "农安县",
+      "chg": -16.21,
+      "g_pct": -15.75,
+      "cg_pct": 3.42
+    },
+    {
+      "city": "南昌市",
+      "county": "东湖区",
+      "chg": -15.38,
+      "g_pct": -26.72,
+      "cg_pct": 20.32
+    },
+    {
+      "city": "北京市",
+      "county": "海淀区",
+      "chg": -14.72,
+      "g_pct": -4.49,
+      "cg_pct": 11.63
+    },
+    {
+      "city": "天津市",
+      "county": "河北区",
+      "chg": -14.07,
+      "g_pct": -17.85,
+      "cg_pct": 7.25
+    },
+    {
+      "city": "北京市",
+      "county": "西城区",
+      "chg": -13.71,
+      "g_pct": -11.03,
+      "cg_pct": 11.63
+    },
+    {
+      "city": "娄底市",
+      "county": "涟源市",
+      "chg": -13.34,
+      "g_pct": -13.4,
+      "cg_pct": 1.12
+    },
+    {
+      "city": "信阳市",
+      "county": "息县",
+      "chg": -12.76,
+      "g_pct": -16.08,
+      "cg_pct": 2.05
+    },
+    {
+      "city": "温州市",
+      "county": "鹿城区",
+      "chg": -12.61,
+      "g_pct": -9.75,
+      "cg_pct": 4.94
+    },
+    {
+      "city": "株洲市",
+      "county": "渌口区",
+      "chg": -12.31,
+      "g_pct": -32.08,
+      "cg_pct": 1.18
+    }
+  ],
+  "median_hidden_decline_pct": -5.42,
+  "caveat": "区划跳变代理排除±60%;县级边界变动未逐一核对"
+}

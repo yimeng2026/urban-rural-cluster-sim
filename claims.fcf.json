@@ -992,5 +992,42 @@
       }
     ],
     "caveats": "G变化跨越普查口径调整,只作形态(深化/收窄)不做年度流量解读;户籍锚点来自图灵原始sheet(2010)+公报(2024);与主回归流入斜率互补——流出侧形态证据仍不支持缺口自发修复,T9精明收缩是现实路径。"
+  },
+  {
+    "claim_id": "URNET.hidden-shrinkers-scan.2026-12",
+    "statement": "2594个县级单元(六普→七普普查实数,剔除区划跳变±60%代理):514县(19.8%)在市域总人口增长的同时本县人口下降(中位降幅-5.42%);932县市县双降;917县市县同增。北京/上海/南京/天津/长春等大城市均有内城区列入隐藏收缩——大城市增长同样掩盖内部转移。",
+    "main_metric": {
+      "name": "hidden_shrinker_share",
+      "direction": "higher_better(作为发现规模)",
+      "threshold": "n>=200 判系统性现象"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "零假设:市域增长则县域普遍同增(隐藏收缩<5%)——被19.8%强烈否定",
+      "params": {
+        "hidden": 514,
+        "share_pct": 19.8,
+        "double": 932,
+        "rising": 917,
+        "median_hidden_decline_pct": -5.42
+      }
+    },
+    "stop_conditions": [
+      "区划跳变县未剔除",
+      "县级普查数含插补"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {
+        "name": "hidden_shrinkers_scan.json",
+        "sha256": "cfcc98542e41b4b75554b7f9a7959253382881f33ba1e831ba28689e01a56ca5"
+      },
+      {
+        "name": "hidden_shrinkers_full.csv",
+        "sha256": "0e18fca86d67826acd24b17900431b2fdaaf0dd9e58eb6982a4143665e0bf3d4"
+      }
+    ],
+    "caveats": "区划跳变仅以±60%增速为代理排除,未逐一核对边界调整;大城市内城区下降可能含人户分离统计效应;政策含义:收缩判据必须下沉到县级,与菏泽分解结论一致。"
   }
 ]
