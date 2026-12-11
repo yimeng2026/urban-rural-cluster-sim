@@ -278,5 +278,17 @@
     "evidence": [
       {"name": "huanggang_netmigration_test.json", "sha256": "17e519123155a3653634cfe77fe4778397f79de6052dab6dadf8595ab09bc5d2"}
     ]
+  },
+  {
+    "claim_id": "URCAL.huanggang-pdf-audit-extended.2026-12",
+    "statement": "对用户黄冈转录做官方PDF独立审计：发现2处转录误差(2013:625.19→官方624.19; 2015:629.10→627.60)，其余15年全吻合；并从PDF新增2000-2006七年→序列扩至2000-2023(24年)。",
+    "main_metric": {"name": "G_deepening_wan_2000_to_2022", "direction": "higher_better", "threshold": "劳务输出市应深负且扩大;实测-59.6→-142.7(深化83.1万,中位-104.5,最深2021 -146.4)"},
+    "zero_model": {"type": "matched_literature", "definition": "外部锚=黄冈劳务输出市;六普/七普基准调整造成台阶(2009 -71→2011 -125; 2019 -104.5→2020 -146.2),已标记不当作流量。", "params": {"user_errors": 2, "added_years": 7, "years_total": 24, "obs_panel": 22}},
+    "stop_conditions": ["转录必须与官方PDF逐值审计后方可入库"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "huanggang_audited.json", "sha256": "3fef44a61500a87c125752679bfd4dece0642b714a6e8ae19500a6931d87fa0d"}
+    ]
   }
 ]
