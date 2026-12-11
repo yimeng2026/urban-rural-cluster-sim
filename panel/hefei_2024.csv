@@ -1,0 +1,2 @@
+city_code,city,year,resident_population_wan,hukou_population_wan,unit,indicator,geography_scope,data_status,interpolated,source_table,source_url,audit_note
+340100,合肥,2024,1000.2,812.7,万人,年末常住人口/户籍人口,全市,官方公报+官方问答双源,0,安徽省2024人口公报(常住1000.2)+合肥市统计局问答页(户籍812.7),https://tjj.hefei.gov.cn/hdjl/dwzsk/15365645.html,G=+187.5万;双源官方
