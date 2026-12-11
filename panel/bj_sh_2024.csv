@@ -1,0 +1,3 @@
+city_code,city,year,resident_population_wan,hukou_population_wan,unit,indicator,geography_scope,data_status,interpolated,source_table,source_url,audit_note
+110000,北京,2024,2183.2,1431.2,万人,年末常住人口/户籍人口,全市,"官方公报(户籍为2023值,跨年)",0,《北京市2024年国民经济和社会发展统计公报》(常住)+2023公报(户籍),https://www.sohu.com/a/877232585_121400326/,"G≈+752万;北京主动调控人口,外来常住754.6万(2023)居高位;待2024户籍官方值核验"
+310000,上海,2024,2480.26,1496.77,万人,年末常住人口/户籍常住人口,全市,官方公报同年同口径,0,《2024年上海市国民经济和社会发展统计公报》,https://www.sohu.com/a/877232585_121400326/,G=外来常住983.49万(定义即常住-户籍常住);2024年减少23.79万→调控见顶信号
