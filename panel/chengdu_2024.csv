@@ -1,0 +1,2 @@
+city_code,city,year,resident_population_wan,hukou_population_wan,unit,indicator,geography_scope,data_status,interpolated,source_table,source_url,audit_note
+510100,成都,2024,2147.4,1623.6,万人,年末常住人口/户籍人口,全市,"官方公报值(第三方转录,待官方原文核验)",0,《2024年成都市国民经济和社会发展统计公报》+《成都统计年鉴2025》表3-4历年常住人口,https://www.hongheiku.com/lishishuju/20440.html,G=+523.8万;待cdstats官方原文核验
