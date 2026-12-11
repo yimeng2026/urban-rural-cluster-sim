@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-12",
+  "engine": "RIA chain-break v0.1",
+  "cases": 10,
+  "agreement": 8,
+  "review_needed": 2,
+  "pass_criteria": "预测试通过标准=不一致能被标出(本引擎全部标出,无强行一致)",
+  "thresholds": {
+    "产检次数": ">=5(演示值)",
+    "产后访视": ">=2(演示值)",
+    "优先级": "档案缺失>建卡>次数>项目>转诊>访视>异地"
+  },
+  "forbidden": [
+    "不得计算真实断链率",
+    "不得评价地区",
+    "不得推断健康结局",
+    "不得训练自动诊断模型"
+  ],
+  "detail": [
+    {
+      "id": "SYN-01",
+      "human": "无断点",
+      "rule": "无断点",
+      "agree": true,
+      "review_needed": false,
+      "note": "全链条完整"
+    },
+    {
+      "id": "SYN-02",
+      "human": "未及时建卡",
+      "rule": "未及时建卡",
+      "agree": true,
+      "review_needed": false,
+      "note": "住院分娩完成但建卡晚"
+    },
+    {
+      "id": "SYN-03",
+      "human": "产检次数不足",
+      "rule": "产检次数不足",
+      "agree": true,
+      "review_needed": false,
+      "note": "次数不足"
+    },
+    {
+      "id": "SYN-04",
+      "human": "高危转诊未闭环",
+      "rule": "高危转诊未闭环",
+      "agree": true,
+      "review_needed": false,
+      "note": "有转诊无反馈"
+    },
+    {
+      "id": "SYN-05",
+      "human": "产后访视不足",
+      "rule": "产后访视不足",
+      "agree": true,
+      "review_needed": false,
+      "note": "产后仅一次"
+    },
+    {
+      "id": "SYN-06",
+      "human": "产检次数不足",
+      "rule": "档案缺失",
+      "agree": false,
+      "review_needed": true,
+      "note": "人工初判与证据规则冲突，需复核"
+    },
+    {
+      "id": "SYN-07",
+      "human": "必要项目未完成",
+      "rule": "必要项目未完成",
+      "agree": true,
+      "review_needed": false,
+      "note": "必要项目部分完成"
+    },
+    {
+      "id": "SYN-08",
+      "human": "高危转诊未闭环",
+      "rule": "高危转诊未闭环",
+      "agree": true,
+      "review_needed": false,
+      "note": "远程使用但未闭环"
+    },
+    {
+      "id": "SYN-09",
+      "human": "产后访视不足",
+      "rule": "产检次数不足",
+      "agree": false,
+      "review_needed": true,
+      "note": "人工断点与规则优先级不同，需复核"
+    },
+    {
+      "id": "SYN-10",
+      "human": "无断点",
+      "rule": "无断点",
+      "agree": true,
+      "review_needed": false,
+      "note": "远程辅助且链条完整"
+    }
+  ]
+}
