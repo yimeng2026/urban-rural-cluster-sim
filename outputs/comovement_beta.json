@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-11",
+  "source": "官方《中国统计年鉴》HTML 35城 2006-2011 住宅均价(verified_official_html,不插值)",
+  "design": "beta/sigma price convergence + AR(1) of deviation from national mean + Bartik dynamic corroboration",
+  "result": {
+    "n_cities": 35,
+    "years": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+    ],
+    "beta_convergence": {
+      "beta": 0.0315,
+      "se": 0.0464,
+      "t": 0.68,
+      "R2": 0.01,
+      "n": 35,
+      "half_life_yrs": null
+    },
+    "sigma": {
+      "s2006": 0.4117,
+      "s2011": 0.4393,
+      "ratio": 1.067
+    },
+    "ar1_rho_deviation": {
+      "median": 0.18,
+      "iqr": [
+        -0.018,
+        0.37
+      ],
+      "n": 35
+    },
+    "bartik_dynamic": {
+      "g_on_s": {
+        "beta": -0.188,
+        "se": 0.091,
+        "t": -2.07,
+        "R2": 0.08,
+        "n": 35
+      },
+      "caveat": "s 为2010值与 g 的2006-2011窗口重叠,此为第一阶段动态佐证而非前定检验"
+    }
+  }
+}

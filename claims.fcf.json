@@ -859,5 +859,37 @@
       }
     ],
     "caveats": "恰识别;排除性约束未检验——份额可能同时捕捉城市吸引力本身,IV偏大更可能反映OLS对价格的测量误差衰减,而非因果放大。定性结论:即使按前定份额工具,房价-净迁移关联仍显著为正,不因工具化而消失。"
+  },
+  {
+    "claim_id": "URNET.price-comovement-converge-null.2026-12",
+    "statement": "35城官方住宅均价2006-2011:房价向全国趋势的β收敛系数<=0且不显著(t<2),或sigma发散(sigma2011/sigma2006>1)——EMR2025式联动/对冲通道在该窗口的中国35城不可检出。",
+    "main_metric": {
+      "name": "beta_convergence_t",
+      "direction": "higher_better",
+      "threshold": "|t|>=1.96且beta<0判联动;否则零结果"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "零结果判定:beta不显著为负或sigma比值>=1",
+      "params": {
+        "beta": 0.0315,
+        "t": 0.68,
+        "sigma_ratio": 1.067,
+        "ar1_rho_median": 0.18
+      }
+    },
+    "stop_conditions": [
+      "样本<30城",
+      "价格口径混入插补值"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "未通过(零结果,显式登记)",
+    "evidence": [
+      {
+        "name": "comovement_beta.json",
+        "sha256": "a9b6305817c6702ca120acabb05718f82d5cb2fa54eb1693385fe7cf9582a244"
+      }
+    ],
+    "caveats": "窗口仅6年且含四万亿刺激(2009-2010普涨)——普涨期联动趋近但截面离散未收缩;负向bartik动态(g_on_s=-0.188,t=-2.07)受2010份额与窗口重叠混杂,不作因果解读。EMR通道检验需更长周期与二阶矩协动数据,当前数据不支持该通道。"
   }
 ]
