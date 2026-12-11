@@ -77,6 +77,16 @@ CHINA_INVERSION = {
     "distance_siphon_proxy": {"R2": 0.003, "verdict": "未通过", "note": "裸距离×势差在城市聚合口径不成立"},
 }
 
+# ---- ④ 跨省流域横向生态补偿（公开协议条款；见 outputs/eco_comp.json, scripts/eco_comp.py）----
+#   经验标定：多数首轮协议年限 H≈3年，而跨界水质/面源修复期 T≈3-10年 → 普遍 H≤T（模型'将断'陷阱）
+ECO_COMP = {
+    "n_basins": 5, "median_first_round_years": 3, "share_first_round_le_3yr_pct": 80.0,
+    "share_with_auto_settle_pct": 20.0,
+    "calibrated_rule": "协议每轮年限 H 应 ≥ 修复期 T；经验落地：≥5年，或'3年+自动续期'条款（新安江2023轮已延到5年并加'基数+GDP增速'自动结算）。",
+    "evidence_link": "支持 level3_systems H<T 闸门 与 qi_ledger 护气优先级 延H>缩T>换根>加钱。",
+    "basins": ["新安江", "东江", "九洲江", "赤水河", "潮白河/密云"],
+}
+
 
 def stage_migration_factor(urban_pct: float) -> float:
     """

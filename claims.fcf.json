@@ -124,5 +124,17 @@
       {"name": "traffic_siphon.json", "sha256": "23c23fe49d53d50d47eaeac718401784ca58eca0e4c75e2f77535ac6dafdb7a3"},
       {"name": "time_cost_prefecture_pair_rail_pass.csv", "sha256": "a19a2be7f0db4e860a4799a4aa3d336861031ec86fe0cd08194c104e5a629d4d"}
     ]
+  },
+  {
+    "claim_id": "URCAL.eco-comp-H-le-T.2026-12",
+    "statement": "对 5 个跨省流域横向生态补偿公开协议结构化后可见：多数首轮协议年限 H≈3 年、普遍 ≤ 水质/面源修复期 T(约3-10年)，印证模型'H<T=结构性将断陷阱'；延长 H(新安江延到5年+自动结算)是成功样板。",
+    "main_metric": {"name": "share_first_round_le_3yr_pct", "direction": "higher_better", "threshold": "> 50%（实测 80% 首轮≤3年；仅 20% 有自动结算）"},
+    "zero_model": {"type": "matched_literature", "definition": "零模型=协议年限与修复期无关；实为 H≤T 普遍，仅新安江后续延长。", "params": {"median_first_round_yr": 3, "auto_settle_share_pct": 20.0, "basins": 5}},
+    "stop_conditions": ["首轮年限中位数 ≥ 修复期下限", "出资/年限口径互相矛盾无法结构化"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "eco_comp.json", "sha256": "3e6469f50e929119d61669a7e7ad0bcae57cbc7fb3f37c5dad362bb6d80b4c5d"}
+    ]
   }
 ]
