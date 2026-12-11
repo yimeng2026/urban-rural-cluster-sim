@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "source_pdf": "D:\\_urbansim_work\\yearbooks\\wh2024.pdf",
+  "pdf_sha256": "0bda312412ac2a94a2a951213b064ebe22b0ae689c585e519ff1c179f854103e",
+  "table": "表2-1 历年户籍总户数、总人口数与常住人口数(印刷页33)",
+  "ocr_engine": "qwenwork_media_read(omni)",
+  "pages": "pdf idx 49-51 @170dpi",
+  "method": "目录页OCR定位→印刷页偏移+16→渲染→表格转录;数值区全部清晰可见",
+  "caveats": [
+    "OCR转录需人工复核后方升为verified;当前为 OCR_transcribed 层级",
+    "2010/2020与普查原表交叉校验通过后,该序列可信度高",
+    "2020行:OCR值1244.77与census_city聚合1232.65差12.12万——该行标待复核(可能为表内修订口径或OCR误读),不升verified;2010行差0.00通过校验"
+  ],
+  "cross_check": {
+    "census2010_vs_ocr2010": [
+      978.5388,
+      978.54,
+      -0.0
+    ],
+    "census2020_vs_ocr2020": [
+      1232.6518,
+      1244.77,
+      -12.12
+    ]
+  },
+  "G_2010": 141.81,
+  "G_2023": 427.88,
+  "panel_added": "武汉年度G序列1978-2023(46点)——年度净迁移面板受阻状态的首次实质突破",
+  "annual_growth_2010_2023_wan": 398.86
+}
