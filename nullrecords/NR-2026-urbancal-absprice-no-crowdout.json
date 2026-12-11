@@ -1,0 +1,23 @@
+{
+  "record_id": "NR-2026-urbancal-absprice-no-crowdout",
+  "domain": "城乡发展模型 · 官方绝对房价 vs 人口(35城)",
+  "hypothesis": "2010年住宅绝对售价(元/㎡)越高，2010-2020人口增长越低（城市级'高价挤出人口'）。",
+  "zero_model": {
+    "definition": "零模型=绝对房价与后续人口增长无关(corr=0)",
+    "statistic": "Pearson corr + OLS R2 (n=35)",
+    "threshold": "挤出成立需 corr 显著为负；实测为正"
+  },
+  "judgment": {
+    "verdict": "未通过",
+    "prereg_commit": "urban-rural-cluster-sim claims.fcf.json:URCAL.official-absprice-no-crowdout",
+    "rule": "国家统计局年鉴2011表5-43真实绝对价(元/㎡) 对2010-20人口增长: corr=+0.204、R2≈0.04→不支持城市级挤出；高价多为强流入一/二线。单年横截面非因果,多年面板待续抓。"
+  },
+  "data_files": [
+    {
+      "name": "abs_price_pop.json",
+      "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36",
+      "note": "国家统计局·中国统计年鉴2011 表5-43(35大中城市)住宅均价+面积"
+    }
+  ],
+  "registered_at": "2026-12-11"
+}

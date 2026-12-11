@@ -172,5 +172,17 @@
     "evidence": [
       {"name": "rent_panel_pilot.json", "sha256": "3d0822fb8ad2786ed05531b1828d1b4bf96d97ec0a6fa76616cf507ef5c5bc68"}
     ]
+  },
+  {
+    "claim_id": "URCAL.official-absprice-no-crowdout.2026-12",
+    "statement": "用国家统计局《中国统计年鉴2011》表5-43的35个大中城市2010年住宅平均销售价格(真实绝对值,元/㎡)对2010-2020人口增长回归，验证'高房价挤出人口'。",
+    "main_metric": {"name": "corr_absprice_vs_popgrowth", "direction": "lower_better", "threshold": "若为'挤出'应显著为负；实测 corr=+0.204(正)、R2≈0.04 → 不支持城市级挤出"},
+    "zero_model": {"type": "matched_random", "definition": "零模型=价格与后续人口增长无关(corr=0)；实测+0.204,弱正,高价城市反而多为强流入。", "params": {"n": 35, "corr": 0.204, "R2_logprice": 0.023, "price_range_yuan": [3196,18954]}},
+    "stop_conditions": ["样本<30城", "价格非官方绝对值(用了指数/倒推)"],
+    "research_phase": "Exploratory",
+    "verdict": "未通过",
+    "evidence": [
+      {"name": "abs_price_pop.json", "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"}
+    ]
   }
 ]

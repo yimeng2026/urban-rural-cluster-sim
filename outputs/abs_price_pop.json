@@ -1,0 +1,38 @@
+{
+  "source": "国家统计局·中国统计年鉴2011 表5-43(35个大中城市) 住宅平均销售价格(元/㎡)",
+  "n": 35,
+  "price_min": 3196.0,
+  "price_max": 18954.0,
+  "price_median": 5502.0,
+  "corr_absprice_vs_popgrowth_2010_2020": 0.204,
+  "R2_price": 0.042,
+  "R2_logprice": 0.023,
+  "coef_logprice_on_growth": 5.076,
+  "ingest": {
+    "input": "stats_gov_2010_35city.csv",
+    "sha256": "30a51fb11ee70baa8793493490c7d73dbdb1e6bf76ea4a1856f052df8317aad1",
+    "rows": 35,
+    "detected_source": null,
+    "unit_basis": "auto_infer",
+    "cols_detected": {
+      "city": "城市",
+      "year": "年份",
+      "sales_area": "住宅销售面积",
+      "price": "住宅平均销售价格"
+    },
+    "price_basis": "official_absolute",
+    "missing_pct": {
+      "city": 0.0,
+      "year": 0.0,
+      "residential_area_raw": 0.0,
+      "rent_type": 0.0,
+      "residential_price_computed": 0.0
+    },
+    "interp_suspect_rows": 0,
+    "adcode_missing_rows": 0,
+    "clean_rows": 35,
+    "isolated_interp_rows": 0
+  },
+  "caveat": "单年(2010)横截面·全市35大中城市口径；价格与2010-2020人口增长的相关，非因果、非滞后面板。多年面板需按同一表逐年抓(已证可达)。",
+  "sha_src": "30a51fb11ee70baa8793493490c7d73dbdb1e6bf76ea4a1856f052df8317aad1"
+}

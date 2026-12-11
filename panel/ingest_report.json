@@ -1,0 +1,25 @@
+{
+  "input": "stats_gov_2010_35city.csv",
+  "sha256": "30a51fb11ee70baa8793493490c7d73dbdb1e6bf76ea4a1856f052df8317aad1",
+  "rows": 35,
+  "detected_source": null,
+  "unit_basis": "auto_infer",
+  "cols_detected": {
+    "city": "城市",
+    "year": "年份",
+    "sales_area": "住宅销售面积",
+    "price": "住宅平均销售价格"
+  },
+  "price_basis": "official_absolute",
+  "missing_pct": {
+    "city": 0.0,
+    "year": 0.0,
+    "residential_area_raw": 0.0,
+    "rent_type": 0.0,
+    "residential_price_computed": 0.0
+  },
+  "interp_suspect_rows": 0,
+  "adcode_missing_rows": 0,
+  "clean_rows": 35,
+  "isolated_interp_rows": 0
+}

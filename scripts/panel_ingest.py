@@ -20,6 +20,7 @@ COLMAP = {
  'rent_sample_n':['样本量','rent_sample_n'],
  'ref_sale_price': ['参考售价','rent_ref_price'],
  'rent_to_sale': ['租售比','rent_to_sale'],
+ 'price':        ['住宅平均销售价格','商品房住宅平均销售价格','住宅销售价格','商品住宅销售价格','residential_price','平均销售价格'],
  'income':      ['城镇居民人均可支配收入','UrbanIncome','人均可支配收入'],
  'rent_type':   ['租金类型','挂牌成交','rent_type'],
  'data_source': ['数据来源','source','data_source','贡献方'],
@@ -101,9 +102,12 @@ def ingest(path, outdir):
     if c.get('rent_type'):   out['rent_type']=df[c['rent_type']]
     else: out['rent_type']='unknown'   # 挂牌/成交/参考 需人工按来源标注，缺失记 unknown(不臆断)
     unit=UNIT_PRESETS.get(src) if src else None
-    if c.get('sales_value') and c.get('sales_area'):
+    if c.get('price') is not None:
+        out['residential_price_computed']=pd.to_numeric(df[c['price']],errors='coerce')  # 官方年鉴直接给的绝对价(元/㎡)
+        rep['price_basis']='official_absolute'
+    elif c.get('sales_value') and c.get('sales_area'):
         P,scales=to_yuan_per_sqm(df[c['sales_value']],df[c['sales_area']], unit=unit if (unit and 'sales_value' in unit) else None)
-        out['residential_price_computed']=P; rep['unit_inference']=scales
+        out['residential_price_computed']=P; rep['unit_inference']=scales; rep['price_basis']='recomputed_from_value_area'
     if 'data_source' in c and c['data_source'] is not None:
         out['data_source']=df[c['data_source']]
     rep['missing_pct']={col:round(float(out[col].isna().mean()*100),1) for col in out.columns if out[col].dtype!=object}
