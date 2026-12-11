@@ -142,33 +142,47 @@ ST_DEFAULTS = SiphonThresholds()
 
 
 # [PATCH prox-year] prox_distance_km 随“所模拟网络年份”取值。
-# 锚点：Davis, Qian & Zeng (2025) NBER WP 33515 —— 到最近高速公路出入口的“全国平均距离”
-#   1993 = 302 km；2020 = 15 km（摘要 L43 / 正文 L87 / L451，见 nber_docs/w33515_paper.txt）。
-# 只有这两端点为论文正文可引用值；逐年真值在附录 Database.rar(1.2GB, 本机不可得)。
-# 因此本函数默认在两锚点间做 *线性* 插值（透明可复现），并提供对数插值(geometric)作敏感性备选。
-# 两种形状都是“假设”，非逐县实测；对外须标“区间假设”，不得当成点阈值真值。
-PROX_ANCHOR_YEAR0 = 1993
-PROX_ANCHOR_KM0 = 302.0
-PROX_ANCHOR_YEAR1 = 2020
-PROX_ANCHOR_KM1 = 15.0
+# 数据来源：Davis, Qian & Zeng (2025) NBER WP 33515 附录 “County Panel Transport Quality.xlsx”
+#   —— 逐县·年“县质心到最近高速出入口/铁路站直线距离(accessexit1_geo, 米)”，全 2,819 县，1993–2020。
+#   已实际下载并核对（非论文正文摘要值）；下列为经验分位数(km)。
+# 关键事实：150km 内县占比 1993=32.9% → 2000=93.7% → 2020=98.4%，故 150km 仅在早期网络有区分度。
+#   注意：单靠“到最近 access 距离”对人口收缩几乎无判别力（真实 ROC：Youden J≈0.08，AUC≈0.54），
+#   故本表用于“按年份设 prox 的可达半径量级”，不主张它是收缩的点阈值（需“到更强中心距离”另算）。
+PROX_MEDIAN_KM = {  # 县质心→最近 access 距离，中位数(km)
+    1993: 256.9, 1994: 179.5, 1995: 18.6, 1996: 16.8, 1997: 16.1, 1998: 15.0, 1999: 14.2,
+    2000: 13.4, 2001: 13.4, 2002: 13.1, 2003: 13.1, 2004: 12.2, 2005: 11.8, 2006: 10.9,
+    2007: 10.3, 2008: 9.9, 2009: 9.5, 2010: 9.2, 2011: 9.1, 2012: 9.0, 2013: 8.0, 2014: 7.5,
+    2015: 7.2, 2016: 7.1, 2017: 6.8, 2018: 6.7, 2019: 6.5, 2020: 6.3,
+}
+PROX_P75_KM = {  # 同上，P75(km)（“较便捷”分界）
+    1993: 461.7, 1994: 288.6, 1995: 51.5, 1996: 47.6, 1997: 46.1, 1998: 43.6, 1999: 42.3,
+    2000: 40.8, 2001: 40.5, 2002: 39.8, 2003: 39.7, 2004: 37.5, 2005: 35.9, 2006: 33.5,
+    2007: 31.2, 2008: 30.2, 2009: 28.6, 2010: 26.6, 2011: 25.8, 2012: 25.2, 2013: 20.1,
+    2014: 17.0, 2015: 15.6, 2016: 15.1, 2017: 14.0, 2018: 13.5, 2019: 12.8, 2020: 12.3,
+}
+PROX_YEARS = sorted(PROX_MEDIAN_KM)
 
 
-def prox_km_for_year(network_year, mode="linear"):
-    """返回给定“网络年份”对应的全国平均到最近高速出入口距离(km)，用于 prox 半径闸。
-    mode='linear'   : 两端点线性内插（默认，最透明）。
-    mode='geometric': 两端点对数内插（可达性近似几何改善时的敏感性形状）。
-    年份越界则钳到端点值。返回恒 >0。"""
+def prox_km_for_year(network_year, mode="median"):
+    """给定“网络年份”→ 县质心到最近交通 access 的经验距离(km)，用于 prox 半径闸。
+    mode='median' : 当年中位距离（默认）。
+    mode='p75'    : 当年 P75（更宽“便捷”带）。
+    年份在表内取整值；表外钳到最近端点；缺失整年则在相邻有值年线性内插。恒 >0。"""
+    table = PROX_P75_KM if str(mode).lower() == "p75" else PROX_MEDIAN_KM
+    ys = PROX_YEARS
     y = float(network_year)
-    if y <= PROX_ANCHOR_YEAR0:
-        return PROX_ANCHOR_KM0
-    if y >= PROX_ANCHOR_YEAR1:
-        return PROX_ANCHOR_KM1
-    t = (y - PROX_ANCHOR_YEAR0) / float(PROX_ANCHOR_YEAR1 - PROX_ANCHOR_YEAR0)
-    if mode == "geometric":
-        v = math.exp(math.log(PROX_ANCHOR_KM0) + (math.log(PROX_ANCHOR_KM1) - math.log(PROX_ANCHOR_KM0)) * t)
-    else:  # linear
-        v = PROX_ANCHOR_KM0 + (PROX_ANCHOR_KM1 - PROX_ANCHOR_KM0) * t
-    return max(1e-6, v)
+    if y <= ys[0]:
+        return table[ys[0]]
+    if y >= ys[-1]:
+        return table[ys[-1]]
+    if y in table and float(int(y)) == y:
+        return table[int(y)]
+    # linear interpolate between bracketing known integer years
+    y0 = max(yy for yy in ys if yy <= y); y1 = min(yy for yy in ys if yy >= y)
+    if y0 == y1:
+        return table[y0]
+    t = (y - y0) / float(y1 - y0)
+    return max(1e-6, table[y0] + (table[y1] - table[y0]) * t)
 
 
 def evaluate_siphon_boundary(
@@ -189,7 +203,7 @@ def evaluate_siphon_boundary(
     commute_hours_student_max: float = 0.0,    # 学生单程上学最长时间(h)
     urbanization_pct: float = None,            # ② 该地区城市化率%，启用阶段分档阈值；None=沿用经验默认
     network_year: int = None,                  # [PATCH prox-year] 所模拟的网络年份；None=用 th.prox_distance_km 固定值(向后兼容)
-    prox_interp_mode: str = "linear",          # [PATCH prox-year] 年度 prox 插值形状 linear/geometric（仅当 network_year 给定）
+    prox_interp_mode: str = "median",        # [PATCH prox-year] 年度 prox 分位 median/p75（仅当 network_year 给定）
     th: SiphonThresholds = ST_DEFAULTS,        # [PATCH] 阈值注入，默认=原字面量
 ) -> Dict[str, object]:
     """
