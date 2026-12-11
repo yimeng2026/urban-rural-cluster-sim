@@ -1,0 +1,2 @@
+﻿district,facility,facility_type,local_delivery,annual_births,annual_card,card_rate,card_timely_rate,referral_hospital,referral_criteria,annual_referral_up,referral_feedback_rate,highrisk_case_rate,postpartum_visit,cross_district_recognition,info_system,source_a,source_b,consistency,data_year,status,notes
+示例:北京市东城区,,医院(区妇幼+二妇幼),有,(卫健委年报),(妇幼年报),自动,自动,区属综合医院/市妇产,五色,(转诊登记),★内城核心,自动,自动,待采,待采,,,自动,2024,pending,示例行仅示结构

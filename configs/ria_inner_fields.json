@@ -1,0 +1,151 @@
+{
+  "version": "v1.0",
+  "date": "2026-12-12",
+  "unit": "建卡→转诊→反馈闭环(内城区无/弱分娩能力,审计单元从本地分娩改为跨机构闭环)",
+  "fields": [
+    {
+      "name": "district",
+      "label": "区(县)",
+      "class": "必填",
+      "def": "行政区代码+名称"
+    },
+    {
+      "name": "facility",
+      "label": "机构名称",
+      "class": "必填",
+      "def": "妇幼保健所/中心/医院全称,含别名(如东四妇产医院)"
+    },
+    {
+      "name": "facility_type",
+      "label": "机构类型",
+      "class": "必填",
+      "def": "所/中心/医院——决定本地有无分娩能力"
+    },
+    {
+      "name": "local_delivery",
+      "label": "本地分娩能力",
+      "class": "必填",
+      "def": "有/无/极少(年分娩<100)"
+    },
+    {
+      "name": "annual_births",
+      "label": "年活产数",
+      "class": "核心",
+      "def": "出生人口或分娩量,注明口径(出生/入院分娩)"
+    },
+    {
+      "name": "annual_card",
+      "label": "年建卡数",
+      "class": "核心",
+      "def": "早孕建卡数(孕13周前建册)"
+    },
+    {
+      "name": "card_rate",
+      "label": "建卡率",
+      "class": "派生",
+      "def": "=年建卡÷年活产,分母分子须同年"
+    },
+    {
+      "name": "card_timely_rate",
+      "label": "及时建卡率",
+      "class": "核心",
+      "def": "孕13周前建卡÷建卡数;无值标缺"
+    },
+    {
+      "name": "referral_hospital",
+      "label": "协议转诊医院",
+      "class": "必填",
+      "def": "上级链名单+距离(车程分钟)"
+    },
+    {
+      "name": "referral_criteria",
+      "label": "转诊指征清单",
+      "class": "选填",
+      "def": "高危五色分级/专科指征"
+    },
+    {
+      "name": "annual_referral_up",
+      "label": "年上行转诊数",
+      "class": "核心",
+      "def": "含转诊单"
+    },
+    {
+      "name": "referral_feedback_rate",
+      "label": "转诊反馈返回率",
+      "class": "核心",
+      "def": "下级收到上级处置反馈的比例——断链审计关键指标"
+    },
+    {
+      "name": "highrisk_case_rate",
+      "label": "高危专案管理率",
+      "class": "核心",
+      "def": "橙色+红色专案÷高危孕产妇"
+    },
+    {
+      "name": "postpartum_visit",
+      "label": "产后访视数/率",
+      "class": "核心",
+      "def": "访视人次÷活产"
+    },
+    {
+      "name": "cross_district_recognition",
+      "label": "异地建卡认可",
+      "class": "选填",
+      "def": "跨区居住者建卡是否互认(人户分离场景)"
+    },
+    {
+      "name": "info_system",
+      "label": "信息系统互认",
+      "class": "选填",
+      "def": "区级平台/市级平台/纸质——断链根因字段"
+    },
+    {
+      "name": "source_a",
+      "label": "来源A",
+      "class": "必填",
+      "def": "URL+文号+日期"
+    },
+    {
+      "name": "source_b",
+      "label": "来源B(独立)",
+      "class": "校验",
+      "def": "双源规则:核心字段必须有B或标单源"
+    },
+    {
+      "name": "consistency",
+      "label": "双源一致性",
+      "class": "校验",
+      "def": "一致/矛盾(矛盾标需复核,不裁决)"
+    },
+    {
+      "name": "data_year",
+      "label": "数据年份",
+      "class": "必填",
+      "def": "逐字段年份,禁止混年计算"
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "class": "必填",
+      "def": "verified_pub/third_party/conflict/pending/blocked"
+    },
+    {
+      "name": "notes",
+      "label": "口径标注",
+      "class": "必填",
+      "def": "编制vs在岗/出生vs分娩/服务人口vs常住等"
+    }
+  ],
+  "derivation_rules": {
+    "card_rate": "年建卡÷年活产(同年)",
+    "referral_chain_break": "annual_referral_up>0 且 referral_feedback_rate<80% → 判“转诊未闭环”"
+  },
+  "dual_source_rule": "核心字段(年活产/建卡/转诊/反馈/高危/访视)须双源或标单源;矛盾一律需复核不裁决",
+  "forbidden": [
+    "不得计算真实断链率对外发布(样本内试点阶段)",
+    "不得用服务人口替代常住分母",
+    "不得跨年份混算派生率",
+    "机构类型“所”不得按“医院”的床位标准评价"
+  ],
+  "pilot_basis": "源自10县试点结构发现:秦淮21职工80床反常/鼓楼63职工无床/东城开放率44.3%——内城妇幼=建卡+转诊枢纽,非分娩终点"
+}
