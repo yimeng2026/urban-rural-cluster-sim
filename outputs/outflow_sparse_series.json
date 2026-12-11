@@ -12,6 +12,11 @@
         "census/tuling"
       ],
       [
+        2020,
+        -140.57,
+        "third_party/third_party"
+      ],
+      [
         2023,
         -157.35,
         "third_party/third_party"
@@ -51,6 +56,11 @@
         "census/tuling"
       ],
       [
+        2020,
+        -115.35,
+        "census/verified_pub"
+      ],
+      [
         2024,
         -132.7,
         "third_party/verified_pub"
@@ -58,7 +68,7 @@
     ]
   },
   "data_quality": {
-    "verified点数": 14,
-    "third_party点数": 12
+    "verified点数": 19,
+    "third_party点数": 13
   }
 }
