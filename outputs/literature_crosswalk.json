@@ -1,0 +1,53 @@
+{
+  "search_date": "2026-12-11",
+  "key_papers": [
+    {
+      "source": "IMF WP 2026/065",
+      "title": "The Impact of House Prices on Internal Migration: Case of Spain",
+      "method": "Bartik IV (foreign migrant inflow × land constraint)",
+      "result": "dest price +10% → inflow -4.0%; origin price +10% → outflow +2.8%",
+      "implication": "PURE causal effect of house prices on migration is NEGATIVE. Our positive OLS = productivity pull >> housing cost push. Need IV to separate.",
+      "relevance": "CRITICAL - challenges our interpretation"
+    },
+    {
+      "source": "CUHK / Fang Min",
+      "title": "Migration, Housing Constraints and Inequality in China",
+      "method": "Structural gravity model, 233 cities, 2005-2010 census",
+      "result": "Migration elasticity ε=1.90 (city level); migration costs dropped 35% 2005-2010",
+      "implication": "Benchmark for our elasticity. Our β=+23.4 is a REDUCED-FORM net effect, NOT the structural ε. Need bilateral flows to estimate ε.",
+      "relevance": "HIGH - benchmark calibration"
+    },
+    {
+      "source": "Emerging Markets Review 2025",
+      "title": "House price co-movement and labor migration: Evidence from China",
+      "method": "Shift-share IV (banking integration × national co-movement)",
+      "result": "House price CO-MOVEMENT facilitates migration (hedging channel); 1SD increase → +8pp in top-500 routes",
+      "implication": "Second-moment (co-movement) matters beyond first-moment (level). We only tested level. Can add co-movement as a regressor.",
+      "relevance": "MEDIUM - new regressor idea"
+    },
+    {
+      "source": "Nature Humanities & Social Sciences Communications 2026",
+      "title": "Cross-sectional accuracy does not imply reliability of population change in gridded population datasets of China",
+      "method": "Evaluation of 6 gridded population datasets vs township census 2010/2020",
+      "result": "Gridded data CANNOT reliably capture population change direction (39-53% disagree with census) or magnitude (r≤0.27)",
+      "implication": "Validates our choice of administrative census data over gridded data. Do NOT use WorldPop/LandScan for migration estimation.",
+      "relevance": "HIGH - validates our data choice"
+    },
+    {
+      "source": "BeijingCityLab (龙瀛)",
+      "title": "Population China + urban growth scenarios",
+      "method": "Township-level census + LandScan + RF predictions + SSP scenarios",
+      "result": "Township-level population grids 2000-2010, growth scenarios to 2050",
+      "implication": "Can provide spatially explicit population for our 35城 at finer scale. Open data at BeijingCityLab.",
+      "relevance": "MEDIUM - complementary data source"
+    }
+  ],
+  "critical_insight": "Our β=+23.4 is a NET EFFECT (productivity pull + housing cost push combined). The IMF Spain paper shows the PURE housing cost effect is negative (-4.0). Our positive OLS means productivity dominates in China 2010s. This does NOT mean high房价 helps migration - it means the productivity/opportunity advantage of high-price cities overwhelms the housing cost barrier. Policy implication: house price is NOT a good tool to attract migration (the attraction comes from jobs), but high房价 WILL eventually become a barrier (as in Spain).",
+  "action_items": [
+    "1. Reclassify β=+23.4 as NET EFFECT (not pure price elasticity) in paper",
+    "2. Reference IMF Spain paper for IV strategy: land constraint × national demand shock as instrument",
+    "3. Reference Fang Min ε=1.90 as structural benchmark",
+    "4. Add house price co-movement (2nd moment) as future regressor",
+    "5. Cite Nature paper to validate our census-based approach over gridded data"
+  ]
+}
