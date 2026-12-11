@@ -266,5 +266,17 @@
     "evidence": [
       {"name": "netmigration_findings.json", "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"}
     ]
+  },
+  {
+    "claim_id": "URCAL.huanggang-annual-netmigration.2026-12",
+    "statement": "以黄冈统计年鉴2023/2024原表常住(2007-2023,用户提供)+图灵原始户籍构建年度净迁移存量差G=常住-户籍：G由2007年-64.3万深化至2021年-146.2万(净流出加深81.9万),验证管线并产出真实单城年度净迁移序列。",
+    "main_metric": {"name": "G_deepening_wan_2007_to_2021", "direction": "higher_better", "threshold": "劳务输出城市应为深度负且扩大;实测-64.3→-146.2(中位-115,约-18%常住)"},
+    "zero_model": {"type": "matched_literature", "definition": "外部锚=黄冈为典型劳务输出市,净差应深负;实测一致。普查基准跳变年(2010/2020)标记census_base_jump=1不作流量解读。", "params": {"median_G": -115.0, "years": 15, "census_jumps": [2010, 2020]}},
+    "stop_conditions": ["单城不可用于35城弹性", "常住序列必须年鉴原表转录(非插补)"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "huanggang_netmigration_test.json", "sha256": "17e519123155a3653634cfe77fe4778397f79de6052dab6dadf8595ab09bc5d2"}
+    ]
   }
 ]

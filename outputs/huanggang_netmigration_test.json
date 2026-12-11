@@ -1,0 +1,15 @@
+{
+  "city": "黄冈",
+  "years": 15,
+  "source": "黄冈统计年鉴2023/2024(常住)+图灵原始数据(户籍)",
+  "median_G_wan": -115.0,
+  "G_2007": -64.28,
+  "G_2021": -146.18,
+  "census_jump_years": [
+    2010,
+    2020
+  ],
+  "pipeline_compat": "pop_netmigration_pipeline.build() 可直接消费该CSV(字段 city_code/city/year/resident_pop/imputed=0/scope)",
+  "caveat": "单城样本不可用于35城弹性;常住序列须逐城从各省统计年鉴PDF原表转录(如黄冈例);普查基准年跳变须标记。",
+  "sha_src": "e0a73f2df0989ffe274cd6a9e12f6cbb2d2127eab7d5c2d5e3fd56854a57ac73"
+}
