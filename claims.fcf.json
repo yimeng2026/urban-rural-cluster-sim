@@ -302,5 +302,17 @@
     "evidence": [
       {"name": "typed_elasticity_prelim.json", "sha256": "02d5de7bfc18611c334032bca7a61fdcf06e9e3642e564bce228f1f2c846cef5"}
     ]
+  },
+  {
+    "claim_id": "URCAL.formal-elasticity-positive.2026-12",
+    "statement": "12城横截面(11流入+1流出)HC0稳健估计:净迁移率对ln(2010官方绝对价)弹性β=+32.76(t=3.36),剔除京沪后+38.05(t=3.67),水平值+590.6万(t=4.30)——四种设定方向一致为正且显著。",
+    "main_metric": {"name": "beta_Grate_on_lnP_full_sample", "direction": "higher_better", "threshold": "挤出需为负;实测+32.76(t=3.36),剔京沪+38.05(t=3.67),水平值+590.6(t=4.30)全部为正"},
+    "zero_model": {"type": "other", "definition": "β=0;HC0城市聚类式SE;黄冈价格=2022商品房销售额/面积(5085元/㎡,增幅自洽校验-18.3%/-20.0%通过);流出单观测仅识别水平哑灵(-0.56pp),斜率对比待扩流出样本。", "params": {"pooled": 32.76, "inflow_only": 24.01, "drop_bj_sh": 38.05, "levels_wan": 590.6, "n": 12}},
+    "stop_conditions": ["四种设定方向不一致时不采信", "n<10不称正式版"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "formal_elasticity.json", "sha256": "501804ca3ddccd96a090c316793959644a37bab195cd0fe53c980551030a4d47"}
+    ]
   }
 ]
