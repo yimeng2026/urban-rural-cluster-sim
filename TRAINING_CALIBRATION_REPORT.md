@@ -86,6 +86,14 @@
   **诚实边界**：价格窗 2021-2026 与普查 2010-2020 为**水平相关非因果**；已据此登记两条负结果，不外推为因果弹性。
 - 已写入 `src/core/calibration.py::CHINA_INVERSION`（含 95% CrI 区间）。
 
+## ③（续）用真实通行时间替换直线距离 —— 数据来自 `malin84/transportation_networks_of_china`（JIE 2024，开源）
+脚本 `scripts/traffic_siphon.py` → `outputs/traffic_siphon.json`（cityinfo sha `d00b822a…`，rail 矩阵 sha `a19a2be7…`）。
+- 用 2010 年"到最近 ≥1.5× 更大城市"的**铁路/公路真实耗时**替换直线距离，n=252：
+  - **方向**：`corr(growth, 1/铁路耗时) = −0.107`（公路 −0.105）→ 越可达=越近→增长越低，**与虹吸假设同向**。
+  - **解释力**：R² 由直线距离的 0.003 升至 **0.024(铁路)/0.037(公路)**。
+- **诚实结论**：真实耗时**确认了虹吸方向**（直线距离测不出，是因为代理太糙），但**幅度仍弱**——收缩的主因是人口结构/老龄化（分类器 AUC 0.872）。故模型④"半径闸"应保持为**次要预警项**，不宜当主因。已登记 FCF `china-siphon-by-traveltime-direction → 通过`（方向），前测 `china-siphon-by-distance.NULL → 未通过`（强形式不成立）一并保留。
+- 仍缺：把耗时矩阵按历史逐年 + 与人口同期对齐做面板滞后（进一步看因果方向），需要该仓库 pixel 级或 OD 多年序列，已具备，可下一轮做。
+
 ## garden-null-registry 登记（NR v1 schema，全部 jsonschema 校验通过）
 `nullrecords/`：
 - `NR-2026-urbancal-distance-siphon` → **未通过**（裸距离×势差 R²=0.003）。

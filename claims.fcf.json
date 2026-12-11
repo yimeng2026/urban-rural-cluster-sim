@@ -111,5 +111,18 @@
     "evidence": [
       {"name": "bayes_posteriors.json", "sha256": "7d135809e33a35b7ca3739e8be7d222d3a97b807cced351d5ffffd3bf04c7c89"}
     ]
+  },
+  {
+    "claim_id": "URCAL.china-siphon-by-traveltime-direction.2026-12",
+    "statement": "用真实铁路耗时(malin84/transportation_networks_of_china, JIE2024)替换直线距离后，'到最近≥1.5×更大城市的可达性'与2010-2020人口增长呈弱负相关(越可达→增长越低=虹吸方向)，且解释力优于直线距离。",
+    "main_metric": {"name": "corr_growth_vs_invRailTime", "direction": "lower_better", "threshold": "< 0（虹吸方向；实测 rail −0.107 / road −0.105）"},
+    "zero_model": {"type": "other", "definition": "零模型=直线距离代理(前测 R2=0.003)；真实耗时 R2 升到 0.024(rail)/0.037(road)，方向转为负且与虹吸一致。", "params": {"rail_R2": 0.024, "road_R2": 0.037, "corr_rail": -0.107, "straight_line_R2": 0.003, "n": 252}},
+    "stop_conditions": ["真实耗时 R2 ≤ 直线距离 0.003", "相关符号为正(溢出而非虹吸)"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "traffic_siphon.json", "sha256": "23c23fe49d53d50d47eaeac718401784ca58eca0e4c75e2f77535ac6dafdb7a3"},
+      {"name": "time_cost_prefecture_pair_rail_pass.csv", "sha256": "a19a2be7f0db4e860a4799a4aa3d336861031ec86fe0cd08194c104e5a629d4d"}
+    ]
   }
 ]

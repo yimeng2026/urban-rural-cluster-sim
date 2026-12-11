@@ -3,9 +3,9 @@
   "target": "yimeng2026/urban-rural-cluster-sim",
   "checks": {
     "fcf_schema_valid": true,
-    "fcf_claim_count": 9,
+    "fcf_claim_count": 10,
     "fcf_verdict_dist": {
-      "通过": 6,
+      "通过": 7,
       "未通过": 3
     },
     "fcf_all_evidence_sha256_64hex": true,

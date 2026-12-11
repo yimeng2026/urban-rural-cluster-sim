@@ -1,0 +1,24 @@
+{
+  "rail": {
+    "n": 252,
+    "median_time_h": 3.97,
+    "R2_time": 0.024,
+    "R2_invt": 0.011,
+    "R2_int": 0.014,
+    "coef_invt": -1.599,
+    "coef_invt_gap": -1.993,
+    "corr_growth_invt": -0.107
+  },
+  "road": {
+    "n": 252,
+    "median_time_h": 4.52,
+    "R2_time": 0.037,
+    "R2_invt": 0.011,
+    "R2_int": 0.011,
+    "coef_invt": -5.329,
+    "coef_invt_gap": -0.389,
+    "corr_growth_invt": -0.105
+  },
+  "baseline_straight_line_R2": 0.003,
+  "source_sha256_rail": "a19a2be7f0db4e860a4799a4aa3d336861031ec86fe0cd08194c104e5a629d4d"
+}
