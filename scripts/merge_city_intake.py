@@ -39,7 +39,9 @@ def gather(src):
         df['resident_population_wan']=pd.to_numeric(df['resident_population_wan'],errors='coerce')
         df['year']=pd.to_numeric(df['year'],errors='coerce')
         df['city']=df['city'].astype(str).str.replace('市','',regex=False).str.strip()
-        frames.append(df[['city_code','city','year','resident_population_wan','source_table','source_url']].dropna(subset=['resident_population_wan','year']))
+        cols=['city_code','city','year','resident_population_wan','source_table','source_url']
+        if 'hukou_population_wan' in df.columns: cols.append('hukou_population_wan')
+        frames.append(df[cols].dropna(subset=['resident_population_wan','year']))
         print('并入:',os.path.basename(fp),'→',df['city'].nunique(),'城',len(df),'行')
     if not frames: return pd.DataFrame(columns=['city','year','resident'])
     return pd.concat(frames,ignore_index=True).drop_duplicates(subset=['city','year'])
@@ -49,12 +51,14 @@ def main(src, outdir):
     huk=load_hukou()
     rows=[]; jumps=0
     for r in res.itertuples():
-        yr=int(r.year); hk=huk.get(r.city,{}).get(yr)
+        yr=int(r.year); rs=float(r.resident_population_wan)
+        hk=getattr(r,'hukou_population_wan',None)   # 年鉴自带户籍(口径与常住一致)优先
+        hk = float(hk) if (hk not in (None,'','nan') and hk==hk) else huk.get(r.city,{}).get(yr)
         if hk is None: continue
         jump=1 if (yr==2010 or yr==2020) else 0; jumps+=jump
-        rows.append(dict(city=r.city,year=yr,resident=round(float(r.resident_population_wan),2),
-                         hukou=round(hk,2),G=round(float(r.resident_population_wan)-hk,2),
-                         G_rate=round((float(r.resident_population_wan)-hk)/float(r.resident_population_wan)*100,2),
+        rows.append(dict(city=r.city,year=yr,resident=round(rs,2),
+                         hukou=round(hk,2),G=round(rs-hk,2),
+                         G_rate=round((rs-hk)/rs*100,2),
                          census_base_jump=jump,
                          source=str(r.source_table)[:40],source_url=str(r.source_url)[:80]))
     panel=pd.DataFrame(rows).sort_values(['city','year'])

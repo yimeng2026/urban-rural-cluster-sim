@@ -1,0 +1,7 @@
+city_code,city,year,resident_population_wan,hukou_population_wan,unit,indicator,geography_scope,data_status,interpolated,source_table,source_url,audit_note
+440300,深圳,2010,1037.20,251.03,万人,年末常住人口/户籍人口,全市（2017年起含深汕特别合作区）,官方统计年鉴PDF原表,0,《深圳统计年鉴2024》p70 主要指标(中英对照),https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf,直接抽取
+440300,深圳,2019,1710.40,494.78,万人,年末常住人口/户籍人口,全市,官方统计年鉴PDF原表,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf,直接抽取
+440300,深圳,2020,1763.38,514.10,万人,年末常住人口/户籍人口,全市,官方统计年鉴PDF原表,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf,七普基准
+440300,深圳,2021,1768.16,556.39,万人,年末常住人口/户籍人口,全市,官方统计年鉴PDF原表,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf,直接抽取
+440300,深圳,2022,1766.18,583.47,万人,年末常住人口/户籍人口,全市,官方统计年鉴PDF原表,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf,直接抽取
+440300,深圳,2023,1779.01,606.14,万人,年末常住人口/户籍人口,全市,官方统计年鉴PDF原表,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf,直接抽取

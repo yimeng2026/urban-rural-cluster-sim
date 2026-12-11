@@ -1,7 +1,13 @@
 city,year,resident,hukou,G,G_rate,census_base_jump,source,source_url
-黄冈,2000,663.15,726.7,-63.55,-9.58,0,《黄冈统计年鉴2023》p72 2000-2022年国民经济表,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+深圳,2010,1037.2,251.03,786.17,75.8,1,《深圳统计年鉴2024》p70 主要指标(中英对照),https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
+深圳,2019,1710.4,494.78,1215.62,71.07,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
+深圳,2020,1763.38,514.1,1249.28,70.85,1,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
+深圳,2021,1768.16,556.39,1211.77,68.53,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
+深圳,2022,1766.18,583.47,1182.71,66.96,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
+深圳,2023,1779.01,606.14,1172.87,65.93,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
+黄冈,2000,663.15,722.74,-59.59,-8.99,0,《黄冈统计年鉴2023》p72 2000-2022年国民经济表,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2001,665.28,722.73,-57.45,-8.64,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2002,667.15,724.0,-56.85,-8.52,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2002,667.15,723.95,-56.8,-8.51,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2003,668.93,724.7,-55.77,-8.34,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2004,671.13,726.34,-55.21,-8.23,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2005,673.4,726.3,-52.9,-7.86,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
@@ -10,14 +16,15 @@ city,year,resident,hukou,G,G_rate,census_base_jump,source,source_url
 黄冈,2008,667.5,735.14,-67.64,-10.13,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2009,668.64,739.61,-70.97,-10.61,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2010,616.21,742.41,-126.2,-20.48,1,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2011,621.04,746.3,-125.26,-20.17,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2012,623.19,748.2,-125.01,-20.06,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2013,624.19,750.2,-126.01,-20.19,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2014,626.25,741.4,-115.15,-18.39,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2011,621.04,746.25,-125.21,-20.16,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2012,623.19,748.18,-124.99,-20.06,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2013,624.19,750.15,-125.96,-20.18,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2014,626.25,741.43,-115.18,-18.39,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
 黄冈,2015,627.6,744.42,-116.82,-18.61,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2016,632.1,747.0,-114.9,-18.18,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2017,634.1,740.0,-105.9,-16.7,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2018,633.0,741.0,-108.0,-17.06,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2019,633.3,738.0,-104.7,-16.53,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2021,578.82,725.0,-146.18,-25.25,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
-黄冈,2022,579.02,722.0,-142.98,-24.69,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2016,632.1,746.87,-114.77,-18.16,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2017,634.1,740.31,-106.21,-16.75,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2018,633.0,740.64,-107.64,-17.0,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2019,633.3,737.81,-104.51,-16.5,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2020,588.27,734.46,-146.19,-24.85,1,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2021,578.82,725.27,-146.45,-25.3,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668
+黄冈,2022,579.02,721.68,-142.66,-24.64,0,《黄冈统计年鉴2023》p72,https://tjj.hubei.gov.cn/tjsj/sjkscx/tjnj/gsztj/hgs/202403/P02024031347267168668

@@ -1,10 +1,11 @@
 {
   "cities_with_annual_netmigration": [
+    "深圳",
     "黄冈"
   ],
-  "n_cities": 1,
-  "obs": 22,
-  "census_jump_rows": 1,
+  "n_cities": 2,
+  "obs": 29,
+  "census_jump_rows": 4,
   "missing_of_35": [
     "北京",
     "天津",
@@ -29,7 +30,6 @@
     "武汉",
     "长沙",
     "广州",
-    "深圳",
     "南宁",
     "海口",
     "重庆",
@@ -42,5 +42,5 @@
     "银川",
     "乌鲁木齐"
   ],
-  "missing_count": 35
+  "missing_count": 34
 }
