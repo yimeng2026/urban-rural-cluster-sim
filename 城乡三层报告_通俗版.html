@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国城市为什么"越贵越吸引人"？——省·市·县三层人口与房价调查（通俗版）</title>
+<style>
+:root{--ink:#1a1a2e;--sub:#555;--bg:#fafafa;--card:#fff;--acc:#c0392b;--pos:#27ae60;--line:#e3e3e3;--hl:#fff3cd}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.85}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+header{background:linear-gradient(135deg,#1a1a2e,#2c3e69);color:#fff;padding:48px 32px;border-radius:0 0 20px 20px}
+header h1{margin:0 0 12px;font-size:27px;line-height:1.5}
+header p{margin:4px 0;opacity:.85;font-size:14.5px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 12px;font-size:12.5px;margin-right:6px;margin-top:8px}
+h2{font-size:21px;margin:44px 0 6px;padding-left:12px;border-left:5px solid var(--acc)}
+h3{font-size:16.5px;margin:22px 0 6px}
+.lead{color:var(--sub);font-size:14px;margin:0 0 16px;padding-left:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:14px 0}
+.big{font-size:34px;font-weight:800;color:var(--acc);margin:2px 0}
+.cap{color:var(--sub);font-size:12.5px;margin-top:6px}
+.bar{background:#eef1f5;border-radius:8px;height:22px;position:relative;margin:7px 0 3px}
+.bar>span{position:absolute;left:0;top:0;bottom:0;border-radius:8px;display:block}
+.bar>b{position:absolute;right:8px;top:0;font-size:12.5px;line-height:22px;color:var(--ink)}
+.pos .bar>span{background:#27ae60aa}.neg .bar>span{background:#c0392baa}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{color:var(--sub);font-weight:600;font-size:13px}
+tr.total td{font-weight:800;border-bottom:none}
+.note{background:var(--hl);border-radius:10px;padding:12px 16px;font-size:13.5px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.kpi b{font-size:22px;color:var(--acc)}
+.kpi div{font-size:12.5px;color:var(--sub);margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:13.5px}
+.flow .step{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:10px 14px;flex:1;min-width:150px}
+.flow .step h4{margin:0 0 4px;font-size:14px;color:var(--acc)}
+.flow .arrow{font-size:20px;color:var(--sub)}
+footer{color:var(--sub);font-size:12.5px;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
+.small{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<h1>中国城市为什么"越贵越吸引人"？<br>——省 · 市 · 县三层人口与房价调查（通俗版）</h1>
+<p>基于 2010–2024 年官方普查、统计公报与统计年鉴原始数据 ｜ 全部结论可证伪、可复算</p>
+<span class="badge">369 城市普查</span><span class="badge">38 城房价-迁移面板</span><span class="badge">2388 县面板</span><span class="badge">18 省民生矩阵</span><span class="badge">31 条可证伪声明</span>
+</div></header>
+<div class="wrap">
+
+<h2>一句话结论</h2>
+<div class="card">
+<div class="big">高房价城市仍在吸引人——但这不是房价的功劳</div>
+<p>我们发现：房价越高的城市，净迁入越多。这<b>不是</b>说"涨房价能留人"，而是说高房价城市恰恰是产业机会、收入和公共服务最强的城市——<b>"拉力"远远盖过了"高房价的推力"</b>。国际因果研究（IMF，西班牙）证明：单看房价本身的因果效应其实是<b>负</b>的——如果供给不扩，阻力终将反超。</p>
+</div>
+
+<h2>证据是怎么搭起来的：三层闭环</h2>
+<p class="lead">每一层都只用官方原始数据：普查实数、统计公报、统计年鉴。缺失留空，绝不插值；每个结论登记成"可证伪声明"，错了就公开认错。</p>
+<div class="flow">
+<div class="step"><h4>省级（18 省）</h4>民生矩阵 + 普查份额：不存在"均质流出的中西部"，流出是分型的</div><div class="arrow">→</div>
+<div class="step"><h4>市级（38 城）</h4>房价每高 1%，净迁移率约高 0.2 个百分点；用历史迁入份额做工具变量后依然成立</div><div class="arrow">→</div>
+<div class="step"><h4>县级（2388 县）</h4>收缩县占比 41%→57%； WorldPop 格网判方向如抛硬币，故弃用</div>
+</div>
+
+<h2>发现一：钱和人的方向——谁在流入</h2>
+<div class="card">
+<table>
+<tr><th>城市</th><th>净迁入 G（常住−户籍，万人）</th></tr>
+<tr><td>上海</td><td>983</td></tr>
+<tr><td>北京</td><td>752</td></tr>
+<tr><td>深圳</td><td>约 1173</td></tr>
+<tr><td>成都 / 合肥 / 长沙</td><td>新一线成为承接主力</td></tr>
+<tr class="total"><td>对照：重庆（唯一流出市）</td><td>−214（但在收窄）</td></tr>
+</table>
+<p class="cap">2024 年前后公报/年鉴快照，38 城 52 个观测。</p>
+</div>
+
+<h2>发现二：流出市不会自己好起来</h2>
+<div class="card">
+<p>把四个典型流出市 2010 → 2024 的"人户缺口"排在一起：</p>
+<div class="neg"><div class="bar"><span style="width:96%"></span><b>齐齐哈尔 −31 → −133 万（翻两番）</b></div></div>
+<div class="neg"><div class="bar"><span style="width:35%"></span><b>菏泽 −130 → −167 万</b></div></div>
+<div class="neg"><div class="bar"><span style="width:16%"></span><b>黄冈 −126 → −143 万</b></div></div>
+<div class="neg"><div class="bar"><span style="width:11%"></span><b>阜新 −10 → −21 万</b></div></div>
+<div class="pos"><div class="bar"><span style="width:100%"></span><b>重庆（对照）−419 → −214 万，唯一收窄 +205 万</b></div></div>
+<p class="cap">常住锚点全部来自普查与公报；口径警示：跨越普查调整，只读形态不读年度流量。</p>
+<div class="note"><b>齐齐哈尔有多典型？</b>14 年常住减少 163 万（−30.5%）；60 岁以上户籍占 29.2%；商品房均价 5432 元/㎡仍净流出——"便宜"从来不是吸引力。更扎心的是：2024 年固定资产投资 +8.5%，房子销售却 −22%——投资在加码、人在离开，正是模拟实验里"逆势扩张"禁忌路线的现实版。</div>
+</div>
+
+<h2>发现三：河南悖论——流出 1165 万人，人口份额却几乎没动</h2>
+<div class="card">
+<div class="grid">
+<div class="kpi"><b>1165 万</b><div>河南户籍净流出存量（2020，文献估计）</div></div>
+<div class="kpi"><b>−0.01pp</b><div>但六普→七普常住人口份额变化几乎为零</div></div>
+</div>
+<p>这说明<b>"户籍存量差"≠"当年人口流动"</b>。湖南存量 869 万、份额却跌得最深（−0.22pp）。政策如果只盯户籍，会看错地图。</p>
+</div>
+
+<h2>发现四：我们对格网数据做了一次"体检"，它不合格</h2>
+<div class="card">
+<p>把 WorldPop 2020 人口栅格按 2455 个县切开，跟七普对照：</p>
+<div class="grid">
+<div class="kpi"><b>0.957</b><div>截面相关度（水平上很准）</div></div>
+<div class="kpi"><b>51.4%</b><div>但"人口是增是减"的方向判断——<b>等于抛硬币</b></div></div>
+</div>
+<p>这实证了 Nature 2026 的结论，也解释了我们为什么死守普查原表：格网图好看，但<b>不能用它判断哪个县在收缩</b>。</p>
+</div>
+
+<h2>诚实清单（我们错了/做不到的）</h2>
+<div class="card small">
+<ul style="margin:8px 0;padding-left:18px">
+<li>31 条可证伪声明中，房价"联动对冲"通道等 <b>2 条零结果</b>、若干受阻——负结果照登记；</li>
+<li>流出侧样本仍只有 3-4 个市，斜率只能看方向不能做推断；</li>
+<li>年度"常住"序列多数城市不公布，年度因果面板受阻（缺料，不是偷懒）；</li>
+<li>工具变量的排他性未检验——我们的 IV 是"路线第一步"，不是最终因果答案。</li>
+</ul>
+</div>
+
+<h2>政策含义（三句话）</h2>
+<div class="card">
+<p><b>1. 对流入城市</b>：治高房价靠扩供给，不靠压需求；租金闸门保护的是存量居民，不是阻止外来者。</p>
+<p><b>2. 对流出城市</b>：缺口不会自发修复（四市全深化）。按"精明收缩"规划——服务跟着人走、冻结增量供地、考核从"机构数量"改为"老人是否被照护到"。</p>
+<p><b>3. 对区域政策</b>：目标从"把人留下来"改为"<b>降低流动代价</b>"——流入地把随迁教育医疗纳入常住预算，流出地保留照护与返乡服务，两地共担一本账。</p>
+</div>
+
+<footer>
+数据与方法：GitHub <b>yimeng2026/urban-rural-cluster-sim</b>（130 文件，全部脚本可复算，31 条 FCF 声明带证据哈希）。<br>
+方法纪律出处：《承诺何以可信——证据、权责与制度纠错的统一治理闭环》（2026-11）。<br>
+本报告为通俗版；技术细节见仓库内《PAPER_netmigration_elasticity.md》与齐齐哈尔 T9 案例。
+</footer>
+</div>
+</body>
+</html>
