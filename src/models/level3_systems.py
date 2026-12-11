@@ -10,6 +10,7 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
+import math
 from typing import Dict, List
 
 
@@ -140,6 +141,36 @@ class SiphonThresholds:
 ST_DEFAULTS = SiphonThresholds()
 
 
+# [PATCH prox-year] prox_distance_km 随“所模拟网络年份”取值。
+# 锚点：Davis, Qian & Zeng (2025) NBER WP 33515 —— 到最近高速公路出入口的“全国平均距离”
+#   1993 = 302 km；2020 = 15 km（摘要 L43 / 正文 L87 / L451，见 nber_docs/w33515_paper.txt）。
+# 只有这两端点为论文正文可引用值；逐年真值在附录 Database.rar(1.2GB, 本机不可得)。
+# 因此本函数默认在两锚点间做 *线性* 插值（透明可复现），并提供对数插值(geometric)作敏感性备选。
+# 两种形状都是“假设”，非逐县实测；对外须标“区间假设”，不得当成点阈值真值。
+PROX_ANCHOR_YEAR0 = 1993
+PROX_ANCHOR_KM0 = 302.0
+PROX_ANCHOR_YEAR1 = 2020
+PROX_ANCHOR_KM1 = 15.0
+
+
+def prox_km_for_year(network_year, mode="linear"):
+    """返回给定“网络年份”对应的全国平均到最近高速出入口距离(km)，用于 prox 半径闸。
+    mode='linear'   : 两端点线性内插（默认，最透明）。
+    mode='geometric': 两端点对数内插（可达性近似几何改善时的敏感性形状）。
+    年份越界则钳到端点值。返回恒 >0。"""
+    y = float(network_year)
+    if y <= PROX_ANCHOR_YEAR0:
+        return PROX_ANCHOR_KM0
+    if y >= PROX_ANCHOR_YEAR1:
+        return PROX_ANCHOR_KM1
+    t = (y - PROX_ANCHOR_YEAR0) / float(PROX_ANCHOR_YEAR1 - PROX_ANCHOR_YEAR0)
+    if mode == "geometric":
+        v = math.exp(math.log(PROX_ANCHOR_KM0) + (math.log(PROX_ANCHOR_KM1) - math.log(PROX_ANCHOR_KM0)) * t)
+    else:  # linear
+        v = PROX_ANCHOR_KM0 + (PROX_ANCHOR_KM1 - PROX_ANCHOR_KM0) * t
+    return max(1e-6, v)
+
+
 def evaluate_siphon_boundary(
     output_value_o: float,
     extracted_resource_s: float,
@@ -157,6 +188,8 @@ def evaluate_siphon_boundary(
     school_consolidation_coeff: float = 0.0,   # 撤并系数=学校减幅/在校生减幅
     commute_hours_student_max: float = 0.0,    # 学生单程上学最长时间(h)
     urbanization_pct: float = None,            # ② 该地区城市化率%，启用阶段分档阈值；None=沿用经验默认
+    network_year: int = None,                  # [PATCH prox-year] 所模拟的网络年份；None=用 th.prox_distance_km 固定值(向后兼容)
+    prox_interp_mode: str = "linear",          # [PATCH prox-year] 年度 prox 插值形状 linear/geometric（仅当 network_year 给定）
     th: SiphonThresholds = ST_DEFAULTS,        # [PATCH] 阈值注入，默认=原字面量
 ) -> Dict[str, object]:
     """
@@ -172,7 +205,9 @@ def evaluate_siphon_boundary(
     eta = output_value_o / max(1e-6, extracted_resource_s)
 
     # 动态阈值：距离越近且与更强中心差距越大，健康门槛越高（更易被判为抽水机）
-    prox_siphon = (nearest_metro_distance_km <= th.prox_distance_km) and (initial_gap_ratio >= th.prox_gap_ratio)
+    # prox 半径参考值：给了 network_year → 按 NBER 锚点逐年取值；否则沿用 th 固定值(向后兼容)
+    prox_ref_km = prox_km_for_year(network_year, prox_interp_mode) if network_year is not None else th.prox_distance_km
+    prox_siphon = (nearest_metro_distance_km <= prox_ref_km) and (initial_gap_ratio >= th.prox_gap_ratio)
     eta_healthy = th.eta_healthy_prox if prox_siphon else th.eta_healthy_far
     eta_pump = th.eta_pump_prox if prox_siphon else th.eta_pump_far
     # ② 阶段分档：提供城市化率时，按拟合成熟拐点抬升阈值（取势差/阶段两者较高 uplift，不重复计）
@@ -232,7 +267,7 @@ def evaluate_siphon_boundary(
     if rights_holder_reflow_ratio < th.rights_holder_min_ratio:
         warnings.append(f"权利人(农民/集体)所得占比 {rights_holder_reflow_ratio*100:.0f}% < 60%(自然资源部2018)")
 
-    return {
+    result = {
         "eta": round(eta, 3),
         "eta_state": eta_state,
         "eta_thresholds": {"healthy": eta_healthy, "pump": eta_pump, "prox_siphon": prox_siphon},
@@ -241,3 +276,8 @@ def evaluate_siphon_boundary(
         "red_lines_violated": red_lines_violated,
         "warnings": warnings,
     }
+    # 仅当按年份取 prox 时回吐所用参考值(默认固定路径不新增字段→与已合入行为逐字节兼容)
+    if network_year is not None:
+        result["prox_ref_km"] = round(prox_ref_km, 2)
+        result["prox_network_year"] = int(network_year)
+    return result
