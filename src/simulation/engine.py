@@ -1,12 +1,8 @@
+# -*- coding: utf-8 -*-
 """
 城市群动态仿真引擎 (Stock-Flow System Dynamics + Multi-Node Network ABM)
-工程架构借鉴 GitHub 开源城市模型：
-1. KNOWING-integrated-SD-model (配置驱动的多区域 Stock-Flow 动力学 + 行为/政策响应杠杆)
-2. UDST/urbansim & Mesa (多节点空间交互、人口迁移、可达性、租金/土地市场反馈与调度步进)
-
-严格实现《可以.docx》动态平衡方程：
-    X_{t+1} = X_t + sum(I_i) - sum(O_j) + F(X_t, R_t) + epsilon_t
-包含：正反馈造血环 + 负反馈调节环(四类阀门+观察期延迟) + 三种回流断裂模拟 + 虹吸净流向 η_t 实时监测。
+[PATCH metaphor-fix · engine] 把全部裸动力学系数外提到 EngineParams，默认值 = 原字面量，
+行为零改动（用固定种子回归测试证明）。每个参数标 出处:未标定 + 建议敏感区间，供敏感性分析。
 """
 
 from __future__ import annotations
@@ -16,6 +12,99 @@ import numpy as np
 import pandas as pd
 
 from ..core.calibration import CALIB, stage_migration_factor
+
+
+@dataclass(frozen=True)
+class EngineParams:
+    """全部动力学调参系数。默认值严格等于原 engine.py 字面量 → 行为不变。
+    出处均为"未标定(工程直觉)"，建议后续各自标定或给敏感区间。"""
+    # 结构性失效 / 半衰期衰减 (L99)
+    h_decay_factor: float = 0.65              # H<T 时容量乘数   敏感[0.5,0.9]
+    # 随机噪声 (L127)
+    noise_sigma: float = 0.002                # 人口扰动标准差  敏感[0,0.01]
+    # 核心城 core (L131-138)
+    core_siphon_gain: float = 1.2             # 虹吸流入增益
+    core_rent_trigger_index: float = 115.0    # 租金压力起算指数
+    core_rent_coef: float = 0.002             # 租金挤出系数
+    core_stage_floor: float = 0.10            # 阶段因子下限
+    core_pop_floor: float = 1000.0            # 人口下限
+    core_fiscal_siphon_share: float = 0.8     # 虹吸转财政比例
+    core_fiscal_input_cost: float = 15.0      # 投入阀门财政成本系数
+    core_extract_gain: float = 1.5            # 核心抽取计入 S 的增益
+    # 中间镇 middle_town (L144-155)
+    mid_rent_base_growth: float = 0.015
+    mid_rent_suppress_cap: float = 0.95
+    mid_rent_valve_coef: float = 0.8
+    mid_rent_floor: float = 80.0
+    mid_rent_extract_index: float = 125.0
+    mid_rent_extract_coef: float = 0.004
+    mid_rentgate_threshold: float = 0.6
+    mid_attract_w_access: float = 0.6
+    mid_attract_w_cap: float = 0.4
+    mid_attract_unit_gain: float = 18.0
+    mid_pop_floor: float = 500.0
+    access_max: float = 0.98
+    access_min: float = 0.25
+    access_gain: float = 0.006
+    access_cap_offset: float = 0.8
+    vac_max: float = 0.60
+    vac_min: float = 0.03
+    vac_input_gain: float = 0.005
+    vac_cap_coef: float = 0.004
+    mid_output_gain: float = 1.1
+    # 腹地/上游 hinterland,upstream (L164-188)
+    hinter_drain_gain: float = 0.9
+    spiral_reflow_floor: float = 0.2
+    spiral_drain_mult: float = 2.2
+    spiral_school_floor: float = 5.0
+    spiral_school_decay: float = 0.97
+    spiral_org_floor: float = 0.05
+    spiral_org_decay: float = 0.96
+    school_base_floor: float = 20.0
+    school_decline: float = 0.003
+    school_reflow_coef: float = 0.002
+    percap_fiscal_rate: float = 12.0          # 按人头拨款成本率
+    percap_norm_pop: float = 5000.0           # 归一化人口基数
+    perf_reflow_share: float = 0.5            # 按绩效拨款回流系数
+    perf_fixed_cost: float = 5.5              # 绩效制固定成本
+    hinter_reflow_pop_coef: float = 0.4
+    hinter_drain_pop_coef: float = 0.85
+    hinter_pop_floor: float = 100.0
+    young_max: float = 0.45
+    young_min: float = 0.05
+    young_gain_if_reflow: float = 0.0005
+    young_loss_if_drain: float = -0.0018
+    eco_max: float = 200.0
+    eco_min: float = 10.0
+    eco_gain: float = 0.6
+    eco_reflow_threshold: float = 15.0
+    eco_loss: float = -0.4
+
+    # [PATCH] 取值域护栏：敏感性扫描发现 spiral_org_decay 当 ≥1 会指数发散(UNSTABLE)。
+    # 对结构上有界的系数强制取值域，越界直接报错，杜绝“可调但调大就炸”的 footgun。
+    _DOMAINS = {
+        "h_decay_factor": (0.0, 1.0, "(0,1]"),
+        "spiral_school_decay": (0.0, 1.0, "(0,1)"),
+        "spiral_org_decay": (0.0, 1.0, "(0,1)"),
+        "noise_sigma": (0.0, 10.0, "[0,∞)"),
+        "mid_attract_w_access": (0.0, 1.0, "[0,1]"),
+        "mid_attract_w_cap": (0.0, 1.0, "[0,1]"),
+        "young_min": (0.0, 1.0, "[0,1]"),
+        "young_max": (0.0, 1.0, "[0,1]"),
+    }
+
+    def __post_init__(self):
+        for name, (lo, hi, spec) in self._DOMAINS.items():
+            v = getattr(self, name)
+            if name in ("h_decay_factor", "spiral_school_decay", "spiral_org_decay"):
+                # 衰减/存续分数：下界开、(部分)上界开，等于 1 会“永不衰减/发散”
+                if not (lo < v <= hi if name == "h_decay_factor" else lo < v < hi):
+                    raise ValueError("EngineParams.%s=%s 越出取值域 %s" % (name, v, spec))
+            elif v < lo or v > hi:
+                raise ValueError("EngineParams.%s=%s 越出取值域 %s" % (name, v, spec))
+        if self.young_min > self.young_max:
+            raise ValueError("young_min>young_max")
+
 
 
 @dataclass
@@ -68,7 +157,7 @@ class ClusterEdgeFlow:
 class UrbanRuralClusterSimulator:
     """城市群多节点 Stock-Flow 仿真器"""
 
-    def __init__(self, scenario_name: str, seed: int = 42):
+    def __init__(self, scenario_name: str, seed: int = 42, params: Optional[EngineParams] = None):
         self.scenario_name = scenario_name
         self.rng = np.random.default_rng(seed)
         self.nodes: Dict[str, ClusterNodeState] = {}
@@ -76,6 +165,7 @@ class UrbanRuralClusterSimulator:
         self.valves = ValveRegulators()
         self.history: List[Dict[str, object]] = []
         self.events_log: List[str] = []
+        self.p = params or EngineParams()   # [PATCH] 注入参数，默认=原值
 
     def add_node(self, node: ClusterNodeState) -> None:
         self.nodes[node.node_id] = node
@@ -96,7 +186,7 @@ class UrbanRuralClusterSimulator:
             # 检查 H < T 结构性失效：协议到期未续且修复缓慢
             if edge.half_life_h < edge.recovery_t and month > 0 and month % int(max(1, edge.half_life_h)) == 0:
                 # 周期性陷入"将断状态"，通道有效率暴跌
-                edge.capacity_c *= 0.65
+                edge.capacity_c *= self.p.h_decay_factor          # [PATCH] 0.65
                 self.events_log.append(
                     f"M{month:02d}: 通道 {edge.edge_id} 触发 H({edge.half_life_h}m)<T({edge.recovery_t}m) 协议到期衰减，容量降至 {edge.capacity_c:.1f}"
                 )
@@ -124,35 +214,35 @@ class UrbanRuralClusterSimulator:
             out_edges = [e for e in self.edges if e.source_id == nid and e.is_active and not e.is_broken]
 
             # 2. 人口与经济动态 (X_{t+1} = X_t + I - O + F(X,R) + eps)
-            eps = float(self.rng.normal(0.0, 0.002))
+            eps = float(self.rng.normal(0.0, self.p.noise_sigma))   # [PATCH] 0.002
 
             if node.role == "core":
                 # 核心城：从腹地/中间镇虹吸劳动力，若无回补则加速失衡
-                siphon_in = sum(e.capacity_c * 1.2 for e in in_edges if e.e_unit_id in ("E2", "E1"))
-                rent_pressure = max(0.0, (node.rent_index - 115.0) * 0.002)
+                siphon_in = sum(e.capacity_c * self.p.core_siphon_gain for e in in_edges if e.e_unit_id in ("E2", "E1"))
+                rent_pressure = max(0.0, (node.rent_index - self.p.core_rent_trigger_index) * self.p.core_rent_coef)
                 # 数据标定：成熟区(高城市化/可达)迁移趋于饱和 + 趋势须衰减，防过冲
-                stage = max(0.10, stage_migration_factor(node.service_access_rate * 100.0))
+                stage = max(self.p.core_stage_floor, stage_migration_factor(node.service_access_rate * 100.0))
                 pop_delta = siphon_in * CALIB.trend_damping * stage - node.population * rent_pressure + node.population * eps
-                node.population = max(1000.0, node.population + pop_delta)
-                node.fiscal_balance += siphon_in * 0.8 - self.valves.input_valve * 15.0
-                total_extract_s += siphon_in * 1.5
+                node.population = max(self.p.core_pop_floor, node.population + pop_delta)
+                node.fiscal_balance += siphon_in * self.p.core_fiscal_siphon_share - self.valves.input_valve * self.p.core_fiscal_input_cost
+                total_extract_s += siphon_in * self.p.core_extract_gain
 
             elif node.role == "middle_town":
                 # 中间镇：T2 的"接"或 T9 的"中心镇"
                 cap_factor = self.valves.capacity_valve
                 # 若无租金闸门 (price_valve < 0.5)，人口集中立刻推高租金挤出原住民
-                rent_growth = 0.015 * (1.0 - min(0.95, self.valves.price_valve * 0.8))
-                node.rent_index = max(80.0, node.rent_index * (1.0 + rent_growth))
-                squeeze_out = max(0.0, (node.rent_index - 125.0) * 0.004) if self.valves.price_valve < 0.6 else 0.0
+                rent_growth = self.p.mid_rent_base_growth * (1.0 - min(self.p.mid_rent_suppress_cap, self.valves.price_valve * self.p.mid_rent_valve_coef))
+                node.rent_index = max(self.p.mid_rent_floor, node.rent_index * (1.0 + rent_growth))
+                squeeze_out = max(0.0, (node.rent_index - self.p.mid_rent_extract_index) * self.p.mid_rent_extract_coef) if self.valves.price_valve < self.p.mid_rentgate_threshold else 0.0
 
                 # 可达性与服务吸引
-                attract = (node.service_access_rate * 0.6 + cap_factor * 0.4) * len(in_edges) * 18.0
+                attract = (node.service_access_rate * self.p.mid_attract_w_access + cap_factor * self.p.mid_attract_w_cap) * len(in_edges) * self.p.mid_attract_unit_gain
                 # 反过冲：人口增量按留出标定的衰减系数推进（流量口径 total_output_o 保持原值，不影响 η 判定）
-                node.population = max(500.0, node.population + attract * CALIB.trend_damping - node.population * squeeze_out + node.population * eps)
-                node.service_access_rate = min(0.98, max(0.25, node.service_access_rate + 0.006 * (cap_factor - 0.8)))
+                node.population = max(self.p.mid_pop_floor, node.population + attract * CALIB.trend_damping - node.population * squeeze_out + node.population * eps)
+                node.service_access_rate = min(self.p.access_max, max(self.p.access_min, node.service_access_rate + self.p.access_gain * (cap_factor - self.p.access_cap_offset)))
                 # 负反馈调节环：空置率上升时投入阀门收紧则回落
-                node.vacancy_rate = min(0.60, max(0.03, node.vacancy_rate + 0.005 * (self.valves.input_valve - 1.0) - 0.004 * cap_factor))
-                total_output_o += attract * 1.1
+                node.vacancy_rate = min(self.p.vac_max, max(self.p.vac_min, node.vacancy_rate + self.p.vac_input_gain * (self.valves.input_valve - 1.0) - self.p.vac_cap_coef * cap_factor))
+                total_output_o += attract * self.p.mid_output_gain
 
             elif node.role in ("hinterland", "upstream"):
                 # 腹地/边缘村/上游水源地
@@ -161,31 +251,31 @@ class UrbanRuralClusterSimulator:
                     for e in in_edges
                     if e.e_unit_id in ("E5", "E1", "E4")
                 )
-                drain = sum(e.capacity_c * 0.9 for e in out_edges if e.e_unit_id in ("E2", "E1"))
+                drain = sum(e.capacity_c * self.p.hinter_drain_gain for e in out_edges if e.e_unit_id in ("E2", "E1"))
 
                 # 夕张/伊春实证教训：编码"人少→税少→服务差→人更少"死亡螺旋。
                 # 生存性要素一旦受损，本地留存与组织能力下降，回补效力随之被自我削弱（负反馈放大）。
                 if not node.baseline_intact:
-                    reflow_benefit *= max(0.2, node.org_capacity)
+                    reflow_benefit *= max(self.p.spiral_reflow_floor, node.org_capacity)
                 if not node.baseline_intact:
-                    drain *= 2.2
-                    node.school_enrollment = max(5.0, node.school_enrollment * 0.97)
-                    node.org_capacity = max(0.05, node.org_capacity * 0.96)
+                    drain *= self.p.spiral_drain_mult
+                    node.school_enrollment = max(self.p.spiral_school_floor, node.school_enrollment * self.p.spiral_school_decay)
+                    node.org_capacity = max(self.p.spiral_org_floor, node.org_capacity * self.p.spiral_org_decay)
                 else:
-                    node.school_enrollment = max(20.0, node.school_enrollment * (1.0 - 0.003 + 0.002 * (reflow_benefit / max(1.0, drain))))
+                    node.school_enrollment = max(self.p.school_base_floor, node.school_enrollment * (1.0 - self.p.school_decline + self.p.school_reflow_coef * (reflow_benefit / max(1.0, drain))))
 
                 # 按人头拨款 vs 按服务绩效拨款 (T9 阶段四核心难点)
                 if not self.valves.rule_valve_perf_pay and node.role == "hinterland":
                     # 按人头拨款：村级虚报人口、阻挠集中，财政维持低效高成本
-                    node.fiscal_balance -= 12.0 * (node.population / 5000.0)
+                    node.fiscal_balance -= self.p.percap_fiscal_rate * (node.population / self.p.percap_norm_pop)
                 else:
                     # 按服务绩效拨款 + 腾退复垦收益回流
-                    node.fiscal_balance += reflow_benefit * 0.5 - 5.5
+                    node.fiscal_balance += reflow_benefit * self.p.perf_reflow_share - self.p.perf_fixed_cost
 
-                pop_net = (reflow_benefit * 0.4 - drain * 0.85) + node.population * eps
-                node.population = max(100.0, node.population + pop_net)
-                node.young_pop_share = min(0.45, max(0.05, node.young_pop_share + (0.0005 if reflow_benefit > drain else -0.0018)))
-                node.eco_asset = min(200.0, max(10.0, node.eco_asset + (0.6 if reflow_benefit >= 15.0 else -0.4)))
+                pop_net = (reflow_benefit * self.p.hinter_reflow_pop_coef - drain * self.p.hinter_drain_pop_coef) + node.population * eps
+                node.population = max(self.p.hinter_pop_floor, node.population + pop_net)
+                node.young_pop_share = min(self.p.young_max, max(self.p.young_min, node.young_pop_share + (self.p.young_gain_if_reflow if reflow_benefit > drain else self.p.young_loss_if_drain)))
+                node.eco_asset = min(self.p.eco_max, max(self.p.eco_min, node.eco_asset + (self.p.eco_gain if reflow_benefit >= self.p.eco_reflow_threshold else self.p.eco_loss)))
                 total_output_o += reflow_benefit
                 total_extract_s += drain
 
