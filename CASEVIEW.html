@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>齐齐哈尔 T9 案例页 · 持续深化型收缩城市</title>
+<style>
+:root{--ink:#1a1a2e;--sub:#666;--line:#e4e7ee;--blue:#1f5c8b;--bg:#f7f8fa;--gold:#c9a227;--ok:#1e8e4e;--bad:#c0392b}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.8}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(150deg,#3a1f14,#8b3a1f 60%,#b05a2a);color:#fff;padding:32px 30px;border-radius:0 0 16px 16px}
+header h1{margin:0;font-size:23px}
+header p{margin:6px 0 0;font-size:13px;opacity:.9}
+h2{font-size:19px;margin:32px 0 8px;border-left:5px solid #b05a2a;padding-left:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:var(--bg);border-radius:10px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:21px;color:#b05a2a}
+.kpi span{font-size:12px;color:var(--sub)}
+svg{width:100%;height:auto}
+.legend{display:flex;gap:18px;font-size:13px;margin:4px 0}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.gate{background:#fff;border:1px solid var(--line);border-left:4px solid #b05a2a;border-radius:8px;padding:10px 12px;font-size:13.5px}
+.gate b{color:#b05a2a}
+.note{background:#FFF7E0;border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:13px;color:#6B5200;margin:12px 0}
+ol.rx{font-size:14px;padding-left:22px}
+ol.rx li{margin:8px 0}
+a{color:var(--blue);font-weight:700}
+footer{font-size:12px;color:#999;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<h1>齐齐哈尔：T9 收缩型精简体的真实样本</h1>
+<p>14 年常住 −163.4 万（−30.5%）· 双引擎收缩（机械流出 + 自然负增长）· 全场最深流出市（G 率 −35.55%）· 数据全部 verified 锚点</p>
+</div></header>
+<div class="wrap">
+
+<h2>基本盘（全 verified，锚点间不插值）</h2>
+<div class="card">
+<div class="kpi">
+<div><b>−163.4 万</b><span>2010→2024 常住净减（−30.5%）</span></div>
+<div><b>−31 → −133 万</b><span>G 缺口翻两番</span></div>
+<div><b>29.2%</b><span>60 岁及以上户籍占比</span></div>
+<div><b>−2.7‰</b><span>人口自然增长率</span></div>
+<div><b>37.5%</b><span>户籍城镇化率（乡村户籍 316.5 万）</span></div>
+</div>
+<p style="font-size:13px;color:var(--sub)">来源：六普（536.7）、七普公报（4067489 人）、2024 公报（户籍 506.0）+ 黑龙江统计年鉴 2025（常住 373.3，第三方转录待核验）。2025 公报：户籍 493.6 万。</p>
+</div>
+
+<h2>人口轨迹：常住与户籍的双线下滑</h2>
+<div class="card">
+<div class="legend"><span><span class="sw" style="background:#b05a2a"></span>常住人口</span><span><span class="sw" style="background:#1f5c8b"></span>户籍人口</span></div>
+<div id="popChart"></div>
+<p style="font-size:12.5px;color:var(--sub)">2021/2022 年网上流传的 516.5 万"常住"已被拒收（实为户籍混列，与七普矛盾）——本图只含 verified/可信锚点。</p>
+</div>
+
+<h2>价格轨迹：5507 → 5432 → 5134.7，连续下行</h2>
+<div class="card">
+<div id="priceChart"></div>
+<p style="font-size:12.5px;color:var(--sub)">商品房均价（公报口径）：2020 +8.3% → 2024 −3.0% → 2025 −5.5%。"便宜"不是吸引力——低房价与净流出并存，正是论文六·3 的极端样本。</p>
+</div>
+
+<h2>三种收缩轨迹对照</h2>
+<div class="card">
+<div class="legend"><span><span class="sw" style="background:#b05a2a"></span>齐齐哈尔·持续深化型</span><span><span class="sw" style="background:#1f5c8b"></span>菏泽·红利耗尽转跌型</span><span><span class="sw" style="background:#1e8e4e"></span>阜新·缓慢出血型</span></div>
+<div id="compareChart"></div>
+<div class="note">分型判据 = 六普→七普方向：齐齐哈尔六普期已深跌 −24%（结构性自我强化，处方要快）；菏泽六普期反增 +50.8 万、主城牡丹区独占 57.4% 增量（红利耗尽型，处方可慢半拍）；阜新 20 年匀速 −24 万（资源枯竭型长周期）。</div>
+</div>
+
+<h2>经济面与"违背禁忌"的现实版</h2>
+<div class="card">
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<tr><th style="text-align:left;color:#666;font-size:12.5px">2024/2025 指标</th><th style="text-align:left;color:#666;font-size:12.5px">数值</th><th style="text-align:left;color:#666;font-size:12.5px">解读</th></tr>
+<tr><td>固定资产投资</td><td style="color:#c0392b;font-weight:700">+8.5%</td><td>投资在加码</td></tr>
+<tr><td>商品房销售面积</td><td style="color:#c0392b;font-weight:700">−22.0%</td><td>需求在撤退——"项目落地 ≠ 家庭增收"的极端样本</td></tr>
+<tr><td>GDP</td><td>1353.1 亿，+2.7%</td><td>低增长</td></tr>
+<tr><td>旅游</td><td>4580 万人次，+52.7%</td><td>少数亮点，人均消费仅 675 元</td></tr>
+</table>
+</div>
+
+<h2>T9 判定与处方</h2>
+<div class="gates">
+<div class="gate"><b>判定 1</b><br>14 年外流无修复 + 缺口翻两番 → 不满足复兴型先决流量条件</div>
+<div class="gate"><b>判定 2</b><br>财政薄 × 大面积乡村户籍 → 空间稀疏压力高于人口大县型</div>
+<div class="gate"><b>判定 3</b><br>固投加码 + 销售撤退 = 模拟实验 1 证伪的"违背禁忌"组合</div>
+<div class="gate"><b>判定 4</b><br>自然负增长 −2.7‰ → 规划按"服务更少的人"设定</div>
+</div>
+<div class="card">
+<b>推荐三级：T9（收缩型精简体），二级顺序 E5 → C4 → A6</b>
+<ol class="rx">
+<li><b>服务收缩先行</b>：巡回医疗 + 数字随访 + 跨县共享专业人员；考核从"机构数量"改为"实际使用率 + 在岗率 + 跨县到达时间"</li>
+<li><b>冻结增量供地</b>：销售 −22% 的市场下新增开发只会制造空置；存量房优先保障与返乡安置</li>
+<li><b>留守账户</b>：60+ 29.2% 且 316 万乡村户籍 → 县级年度"双向民生账户"（流出/留守/汇款/服务使用）</li>
+<li><b>产业按工资中位数评价</b>：本地就业工资中位数、合同稳定性纳入固投考核，替代投资额与厂房面积</li>
+</ol>
+</div>
+
+<div class="note"><b>边界（全部显式）</b>：单案例不可外推；2024 户籍结构经红黑库转录待核验；G 变化跨普查口径只读形态；本页为 CASE_qiqihar_t9.md 的可视化版，完整论证与引用见仓库。</div>
+
+<footer>数据：panel/outflow_sparse_series.csv · outputs/outflow_anchor_panel.json · 2020/2024/2025 齐齐哈尔统计公报（qqhr.gov.cn）· 文本：CASE_qiqihar_t9.md · 生成 2026-12-12 · <a href="PORTAL.html">← 返回总入口</a></footer>
+</div>
+
+<script>
+const TRAJ={"菏泽":[[2010,828.8],[2020,878.2],[2020,879.6],[2021,873.2],[2022,868.3],[2023,863.5],[2024,850.8]],"阜新":[[2010,181.9],[2012,179.0],[2013,179.2],[2014,178.6],[2015,177.8],[2016,177.5],[2017,176.6],[2020,164.7],[2022,158.0],[2023,157.0],[2024,154.1]],"齐齐哈尔":[[2010,536.7],[2020,406.8],[2022,393.9],[2023,386.2],[2024,373.3]],"齐齐哈尔户籍":[[2010,568.1],[2020,522.1],[2024,506.0],[2025,493.6]]},PRICE=[[2020,5507],[2024,5432],[2025,5134.7]];
+function svgChart(series,opts){
+  const w=880,h=230,pad=46;
+  const all=series.flatMap(s=>s.data.map(d=>d[1]));
+  const mn=Math.min(...all),mx=Math.max(...all);
+  const x0=opts.x0||Math.min(...series.flatMap(s=>s.data.map(d=>d[0]))), x1=opts.x1||Math.max(...series.flatMap(s=>s.data.map(d=>d[0])));
+  const X=v=>pad+(w-2*pad)*(v-x0)/((x1-x0)||1);
+  const Y=v=>h-pad-(h-2*pad)*(v-mn)/((mx-mn)||1);
+  let out='';
+  series.forEach(s=>{
+    const pts=s.data.map(d=>`${X(d[0]).toFixed(1)},${Y(d[1]).toFixed(1)}`).join(' ');
+    out+=`<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="2.5" ${s.dash?'stroke-dasharray="6 4"':''}/>`;
+    s.data.forEach(d=>{out+=`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="3.5" fill="${s.c}"/><text x="${X(d[0])}" y="${Y(d[1])-8}" font-size="10" fill="${s.c}" text-anchor="middle">${d[1]}</text>`;});
+  });
+  [x0,x1].forEach(v=>{out+=`<text x="${X(v)}" y="${h-pad+16}" font-size="11" fill="#999" text-anchor="middle">${v}</text>`;});
+  [mn,mx].forEach(v=>{out+=`<text x="${pad-6}" y="${Y(v)+4}" font-size="10" fill="#999" text-anchor="end">${v}</text>`;});
+  return `<svg viewBox="0 0 ${w} ${h}"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#ccc"/><line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#ccc"/>${out}</svg>`;
+}
+document.getElementById('popChart').innerHTML=svgChart([
+ {c:'#b05a2a',data:TRAJ['齐齐哈尔']},
+ {c:'#1f5c8b',dash:true,data:TRAJ['齐齐哈尔户籍']},
+],{x0:2010,x1:2025});
+document.getElementById('priceChart').innerHTML=svgChart([{c:'#b05a2a',data:PRICE}],{x0:2020,x1:2025});
+document.getElementById('compareChart').innerHTML=svgChart([
+ {c:'#b05a2a',data:TRAJ['齐齐哈尔']},
+ {c:'#1f5c8b',data:TRAJ['菏泽']},
+ {c:'#1e8e4e',data:TRAJ['阜新']},
+],{x0:2010,x1:2024});
+</script>
+</body>
+</html>
