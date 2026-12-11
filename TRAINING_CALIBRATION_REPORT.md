@@ -72,6 +72,29 @@
 - **诚实负结果**：『到最近 ≥1.5× 更强城市距离×势差』的城市聚合虹吸回归 **R²=0.003** → 裸距离代理在城市层面**不成立**（`china-siphon-by-distance.NULL → 未通过`）；虹吸的真实可预测信号在人口结构/老龄化，而非裸距离。
 - 说明：本轮用 网格/OLS + 逻辑回归留出（非 MCMC 贝叶斯），已如实标注；反演方法可复算。
 
+---
+
+# 第三轮（真贝叶斯 emcee + 房价弹性 + null-registry + 元审计）
+
+## 真贝叶斯（emcee MCMC，95% 可信区间）
+脚本 `scripts/bayes_fit.py` → `outputs/bayes_posteriors.json`：
+- **M2 增长回归（n=334）**：`z_urban2010 → growth +7.36 [6.45, 8.29]`；`z_agingΔ → growth −10.91 [−11.83, −9.99]`。
+  → **老龄化增量是收缩最强驱动**（后验区间远离 0），与分类器 AUC 0.872 一致。
+- **M1 房价对基本面（n=68，国家统计局70城指数，近12月新盘 YoY）**：
+  `z_logpop −0.09 [−0.62, 0.45]`（**跨0**：人口规模不预测近期房价）；`z_popgrowth −0.60 [−1.17, −0.02]`、`z_tier −0.81 [−1.60, 0.00]`（均为负）。
+  → 租金/房价弹性更取决于**城市层级 + 先期供给/超增长**，而非当期人口基本面。
+  **诚实边界**：价格窗 2021-2026 与普查 2010-2020 为**水平相关非因果**；已据此登记两条负结果，不外推为因果弹性。
+- 已写入 `src/core/calibration.py::CHINA_INVERSION`（含 95% CrI 区间）。
+
+## garden-null-registry 登记（NR v1 schema，全部 jsonschema 校验通过）
+`nullrecords/`：
+- `NR-2026-urbancal-distance-siphon` → **未通过**（裸距离×势差 R²=0.003）。
+- `NR-2026-urbancal-logpop-price-null` → **未通过**（z_logpop CrI 跨 0）。
+台账 `ledger/ledger.csv` 追加 2 行，verdict 取五态枚举。
+
+## garden-meta-audit（K4）式只读自查
+`outputs/meta_audit_2026-12-11.{json,md}`：FCF 8 条全过 schema、证据 sha256 均 64hex、verdict 分布 {通过5/未通过3}、null-record 2 条过 schema、台账五态合规、无 __pycache__ 垃圾文件。
+
 ## 新增 FCF 声明（共 8 条，均经 schema 校验：5 通过 / 3 未通过）
 通过：`china-damped-trend-holdout`、`regime-switch-nested`、`china-prefecture-bayes-inversion`（分类器 AUC0.872 过零模型）、前轮 `damped-trend-beats-null`/`stage-deceleration`。
 未通过（主动登记负结果）：`china-logistic-degenerate.FAIL`、`logistic-level-forecast.FAIL`、`china-siphon-by-distance.NULL`。

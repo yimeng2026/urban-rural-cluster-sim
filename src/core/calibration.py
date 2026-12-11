@@ -59,6 +59,24 @@ CHINA = {
                          "source": "龙瀛团队, 2010-2020 中国城市收缩识别；国家发改委收缩城市四类诱因"},
 }
 
+# ---- ① 地级市反演（leiii/census, MIT；emcee 后验，95% CrI）见 outputs/bayes_posteriors.json ----
+#  真实可证：老龄化增量是收缩最强驱动；裸"到更强城市距离"在城市聚合口径不成立。
+CHINA_INVERSION = {
+    "city_panel": {"N_cities": 358, "shrink_base_rate_pct": 43.6, "source": "leiii/census MIT (七普/六普)"},
+    "shrink_classifier_holdout": {"auc": 0.872, "acc": 0.796, "base_rate_acc": 0.564, "beats_null": True},
+    "growth_posterior_std_coef": {   # emcee 后验(标准化)，95% CrI
+        "z_urban2010": [7.358, 6.449, 8.288],     # 2010 城市化越高→人口增长越高( urban 拉力)
+        "z_aging_delta": [-10.909, -11.827, -9.990],  # 老龄化增量→人口增长显著下降(收缩主因)
+    },
+    "price_vs_fundamentals_std_coef": {  # 近12月新盘YoY房价；窗2021-26 vs 普查2010-20=水平相关非因果
+        "z_logpop":    [-0.090, -0.621, 0.445],   # 跨0：人口规模不预测近期房价
+        "z_urban":     [0.369, -0.364, 1.105],
+        "z_popgrowth": [-0.599, -1.168, -0.021],  # 负：先期高增长(过剩)城市房价跌更多
+        "z_tier":      [-0.805, -1.599, -0.002],  # 负：低线(小)城市房价跌幅更大
+    },
+    "distance_siphon_proxy": {"R2": 0.003, "verdict": "未通过", "note": "裸距离×势差在城市聚合口径不成立"},
+}
+
 
 def stage_migration_factor(urban_pct: float) -> float:
     """

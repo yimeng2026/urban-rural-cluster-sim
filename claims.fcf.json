@@ -99,5 +99,17 @@
     "evidence": [
       {"name": "china_prefecture_inversion.json", "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"}
     ]
+  },
+  {
+    "claim_id": "URCAL.china-aging-growth-posterior.2026-12",
+    "statement": "以 emcee MCMC 后验估计中国地级市 2010-2020 人口增长对『老龄化增量』的标准化回归系数，其后验 95% CrI 排除 0 且为负。",
+    "main_metric": {"name": "z_aging_delta_posterior_upper", "direction": "lower_better", "threshold": "95% CrI 上界 < 0（实测上界 −9.99）"},
+    "zero_model": {"type": "other", "definition": "零模型=系数为 0（老龄化不影响人口增长）；后验均值 −10.91，CrI [−11.83, −9.99] 不含 0。", "params": {"posterior_mean": -10.909, "ci95": [-11.827, -9.99], "N": 334}},
+    "stop_conditions": ["后验 CrI 覆盖 0", "MCMC 未收敛(采样<500)"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "bayes_posteriors.json", "sha256": "7d135809e33a35b7ca3739e8be7d222d3a97b807cced351d5ffffd3bf04c7c89"}
+    ]
   }
 ]

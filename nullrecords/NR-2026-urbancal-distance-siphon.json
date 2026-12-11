@@ -1,0 +1,23 @@
+{
+  "record_id": "NR-2026-urbancal-distance-siphon",
+  "domain": "城乡发展模型 · 中国地级市虹吸标定",
+  "hypothesis": "地级市人口增长可由『到最近≥1.5×更强城市的距离×势差』在城市聚合口径线性解释（模型④半径闸的强形式）。",
+  "zero_model": {
+    "definition": "零模型=无距离信号（仅截距项）的常数预测，不含到更强城市的距离",
+    "statistic": "OLS 拟合 R^2 决定系数",
+    "threshold": "当 R^2<0.05 即判距离代理在该口径下不成立"
+  },
+  "judgment": {
+    "verdict": "未通过",
+    "prereg_commit": "urban-rural-cluster-sim claims.fcf.json:URCAL.china-siphon-by-distance.NULL",
+    "rule": "实测 R^2=0.003(N=355)：裸距离×势差不能预测城市层面人口增长；真实信号在人口结构/老龄化(分类器AUC0.872)。禁止把它当已验证虹吸指标。"
+  },
+  "data_files": [
+    {
+      "name": "census_city_2010-2020_v1.csv (leiii/census, MIT)",
+      "sha256": "cef8ba063a7cda6f6eed99cd71cfa18aeed2ef09bc517a514810df874e99913a",
+      "note": "358 地级市；coord 质心算距离"
+    }
+  ],
+  "registered_at": "2026-12-11"
+}

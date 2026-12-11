@@ -1,0 +1,23 @@
+{
+  "record_id": "NR-2026-urbancal-logpop-price-null",
+  "domain": "城乡发展模型 · 房价-基本面弹性(70城)",
+  "hypothesis": "城市人口规模(logpop)可预测近期新盘房价YoY（即人口越多房价越涨）。",
+  "zero_model": {
+    "definition": "贝叶斯后验 CrI 是否覆盖 0（标准化系数）",
+    "statistic": "emcee 95% CrI",
+    "threshold": "CrI 跨 0 即判无稳定效应"
+  },
+  "judgment": {
+    "verdict": "未通过",
+    "prereg_commit": "urban-rural-cluster-sim outputs/bayes_posteriors.json:M1",
+    "rule": "z_logpop=-0.09 [-0.62,0.45] 跨0；人口规模不预测近12月房价涨跌。显著的是 z_tier 与 z_popgrowth(负)。窗2021-26 vs 普查2010-20为水平相关非因果。"
+  },
+  "data_files": [
+    {
+      "name": "china_70_city_home_prices.csv (国家统计局70城, Kaggle mirror)",
+      "sha256": "db82940467391d4034ff457e11ab870a0a82c17aebbc855ce5f54b9a00937440",
+      "note": "70城 2021-11~2026-09 新盘YoY"
+    }
+  ],
+  "registered_at": "2026-12-11"
+}
