@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """
 四参数气账与同源五测试模块 (Qi Ledger & Five-Sameness Test)
 依据《可以.docx》第10段、第11段：
@@ -6,11 +7,27 @@
 - 有效气 = C * availability * (1 - R / benefit_cap) * time_availability_factor
 - 串联、并联、交叉气算术
 - 护气动作优先级：延 H > 缩 T > 换根 > 加钱
+
+[PATCH metaphor-fix] 三处修正：H 真实衰减、气单位分离、魔法常数可注入并带敏感性。
+默认行为与原版一致（age_aware=False），仅 effective_qi 字典键更名为 effective_qi_flow 为破坏性改动。
 """
 
 from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
+
+
+# [PATCH] 魔法常数集中、可注入、带出处与敏感区间
+@dataclass(frozen=True)
+class Thresholds:
+    time_factor_penalty_when_H_lt_T: float = 0.5   # 出处:未定; 敏感[0.25,1.0]
+    false_qi_cost_fraction: float = 0.85           # 出处:未定; 敏感[0.7,1.0]
+    cross_backup_risk_factor: float = 0.2          # 出处:未定; 敏感[0,1]
+    cross_no_backup_risk_factor: float = 1.5       # 出处:未定; 敏感[1,3]
+    identified_lock_ratio: float = 0.75            # 出处:未定; 敏感[0.5,0.95]
+
+
+DEFAULTS = Thresholds()
 
 
 @dataclass
@@ -54,6 +71,7 @@ class QiLedgerRow:
     benefit_cap: float = 1.0       # 收益上限（当 R 为相对成本时默认 1.0）
     is_unknown: bool = False       # 是否为"未知气/暗子"待查行
     protection_action: str = ""    # 护气动作（谁、何时、花多少、如何验证）
+    months_since_refresh: float = 0.0  # [PATCH] 距上次补气/续期的时间(月)，供真实衰减用
 
     def is_valid_qi(self) -> bool:
         """缺四参数任一、或无完整单元卡、或未知行，不得计入有效气"""
@@ -63,7 +81,15 @@ class QiLedgerRow:
             return False
         return True
 
-    def time_availability_factor(self) -> float:
+    def survival_fraction(self, elapsed_months: Optional[float] = None) -> float:
+        """[PATCH] 真实半衰期：存续分数 = 2^(-t/H)。原 H 从不衰减，此处补上；
+        t 默认取 months_since_refresh。"""
+        t = self.months_since_refresh if elapsed_months is None else elapsed_months
+        if self.half_life_months_h <= 0:
+            return 0.0
+        return 2.0 ** (-max(0.0, t) / self.half_life_months_h)
+
+    def time_availability_factor(self, th: Thresholds = DEFAULTS) -> float:
         """
         时间可用系数：反映 H 与 T 的结构比。
         若 H < T（协议在恢复前就到期，长期处于将断状态），系数大幅衰减。
@@ -73,23 +99,31 @@ class QiLedgerRow:
         ratio = self.half_life_months_h / (self.half_life_months_h + self.recovery_months_t)
         # 强化惩罚：如果 H < T，说明未恢复先衰减，额外打折
         if self.half_life_months_h < self.recovery_months_t:
-            ratio *= 0.5
+            ratio *= th.time_factor_penalty_when_H_lt_T
         return max(0.0, min(1.0, ratio))
 
-    def effective_qi(self) -> float:
-        """有效气 = C × 可用率 × (1 - R/收益上限) × 时间可用系数"""
+    def effective_qi_flow(self, age_aware: bool = False, th: Thresholds = DEFAULTS) -> float:
+        """[PATCH] 有效气【流量】= C × 可用率 × (1 - R/收益上限) × 时间可用系数
+        [× 真实存续分数(若 age_aware)]。量纲 = capacity_c(流量/时间)。"""
         if not self.is_valid_qi():
             return 0.0
         net_margin = max(0.0, 1.0 - (self.cost_r / max(1e-6, self.benefit_cap)))
-        return self.capacity_c * self.availability * net_margin * self.time_availability_factor()
+        base = self.capacity_c * self.availability * net_margin * self.time_availability_factor(th)
+        if age_aware:
+            base *= self.survival_fraction()
+        return base
 
-    def is_false_qi(self) -> bool:
+    def effective_qi(self, th: Thresholds = DEFAULTS) -> float:
+        # [PATCH 向后兼容] 旧名保留为别名；新代码请用 effective_qi_flow()
+        return self.effective_qi_flow(age_aware=False, th=th)
+
+    def is_false_qi(self, th: Thresholds = DEFAULTS) -> bool:
         """假气判定：名义上通着，但 H < T 或成本接近收益上限或修复期过长(>24月且无备份)"""
         if self.is_unknown or not self.has_complete_unit_card:
             return True
         if self.half_life_months_h < self.recovery_months_t:
             return True
-        if self.cost_r >= 0.85 * self.benefit_cap:
+        if self.cost_r >= th.false_qi_cost_fraction * self.benefit_cap:
             return True
         return False
 
@@ -97,10 +131,11 @@ class QiLedgerRow:
 class QiLedger:
     """完整的气账表与分析器"""
 
-    def __init__(self, unit_name: str, date_str: str = "2026-12-10"):
+    def __init__(self, unit_name: str, date_str: str = "2026-12-10", th: Thresholds = DEFAULTS):
         self.unit_name = unit_name
         self.date_str = date_str
         self.rows: List[QiLedgerRow] = []
+        self.th = th
 
     def add_row(self, row: QiLedgerRow) -> None:
         self.rows.append(row)
@@ -150,7 +185,7 @@ class QiLedger:
             t_max = max(r.recovery_months_t for r in grp)
             h_min = min(r.half_life_months_h for r in grp)
             r_max = max(r.cost_r for r in grp)
-            eff_sum = sum(r.effective_qi() for r in grp) / len(grp)  # 同源不叠加
+            eff_sum = sum(r.effective_qi_flow(th=self.th) for r in grp) / len(grp)  # 同源不叠加
             merged_qi_groups.append({
                 "row_ids": [r.row_id for r in grp],
                 "e_units": sorted(list({r.e_unit_id for r in grp})),
@@ -158,7 +193,8 @@ class QiLedger:
                 "worst_T": t_max,
                 "worst_H": h_min,
                 "worst_R": r_max,
-                "effective_qi": round(eff_sum, 2),
+                "effective_qi_flow": round(eff_sum, 2),  # [PATCH] 新键: 量纲=流量
+                "effective_qi": round(eff_sum, 2),        # [PATCH 双写] 兼容旧键; 下游 engine 读哪个都不破
                 "is_baseline": any(r.is_baseline_func for r in grp),
                 "false_qi_warning": h_min < t_max,
             })
@@ -222,7 +258,7 @@ class QiLedger:
                 "prescription": h_prescription,
             },
             "identified_ratio": round(identified_ratio, 3),
-            "lock_irreversible_actions": identified_ratio < 0.75,
+            "lock_irreversible_actions": identified_ratio < self.th.identified_lock_ratio,
         }
 
 
@@ -250,7 +286,27 @@ def parallel_qi(rows: List[QiLedgerRow]) -> Tuple[float, str]:
     return sum(r.capacity_c for r in rows), "五同测试通过，容量可叠加"
 
 
-def cross_qi_net_benefit(saved_qi: float, single_point_risk: float, block_value: float, has_backup: bool) -> float:
+def cross_qi_net_benefit(saved_qi: float, single_point_risk: float, block_value: float,
+                         has_backup: bool, th: Thresholds = DEFAULTS) -> float:
     """交叉净收益 = 省下的气 - 共享点的单点风险 * 两块棋的价值 (无备份则为负/高危)"""
-    risk_factor = single_point_risk * (0.2 if has_backup else 1.5)
+    risk_factor = single_point_risk * (th.cross_backup_risk_factor if has_backup
+                                       else th.cross_no_backup_risk_factor)
     return saved_qi - risk_factor * block_value
+
+
+# [PATCH] 敏感性扫描：暴露魔法常数对结论的影响幅度
+def sensitivity_band(row: QiLedgerRow, ages=None, hs=None) -> Dict[str, object]:
+    ages = ages or [0.0, row.half_life_months_h, 2 * row.half_life_months_h]
+    hs = hs or [row.half_life_months_h]
+    band = []
+    orig_h = row.half_life_months_h
+    try:
+        for h in hs:
+            row.half_life_months_h = h
+            for a in ages:
+                band.append({"H": round(h, 1), "age": round(a, 1),
+                             "qi_flow": round(row.effective_qi_flow(age_aware=True), 3)})
+    finally:
+        row.half_life_months_h = orig_h
+    flows = [b["qi_flow"] for b in band]
+    return {"band": band, "min": min(flows), "max": max(flows)}
