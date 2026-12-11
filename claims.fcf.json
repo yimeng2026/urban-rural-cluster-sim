@@ -232,5 +232,17 @@
     "evidence": [
       {"name": "price_multiyear_gated.json", "sha256": "f25c16319be42824db2ce03e43ee52e535694b7dc8fd5d0a095c408346002573"}
     ]
+  },
+  {
+    "claim_id": "URCAL.final-absprice-panel-positive.2026-12",
+    "statement": "程序化解析官方年鉴HTML(2006-2011)住宅均价+2004,配真实常住人口,城市聚类FE弹性为正,否定高价挤出人口。",
+    "main_metric": {"name": "beta_lnPrice_twoWayFE", "direction": "higher_better", "threshold": "挤出需β<0;实测twoWay+0.0288(t=22.0)、cityFE+0.0274(t=15.2)为正"},
+    "zero_model": {"type": "other", "definition": "β=0;解析值与用户CNRDS北京样本逐年完全吻合(7375/10661/11648/13224/17151/15518)。237观测/7年/35城,区间+跳变门禁剔8可疑单元。常住十年Y(无户籍→非净迁移流量),关联非因果。", "params": {"pooled": 0.0524, "cityFE": 0.0274, "twoWay": 0.0288, "obs": 237, "years": 7}},
+    "stop_conditions": ["解析与已知样本不符", "单元格越界/跳变置空"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "price_panel_FINAL.json", "sha256": "9e12b178ef81c37a6e691cfb32170e1f85c4abcb3a0d6102ccffe73c4446c981"}
+    ]
   }
 ]
