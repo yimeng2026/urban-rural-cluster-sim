@@ -220,5 +220,17 @@
     "evidence": [
       {"name": "price_panel_filled_results.json", "sha256": "429b4b7a09141e060646d9f8ec7b6d46a85e6d8440448d8f8d117e0ed35a7988"}
     ]
+  },
+  {
+    "claim_id": "URCAL.multiyear-absprice-indicative.2026-12",
+    "statement": "35城多年官方年鉴绝对住宅价(2004,2006-2011,经区间+同比跳变门禁,242观测)对真实人口增长弹性为正,与两期一致,指示性否定高价挤出。",
+    "main_metric": {"name": "beta_lnPrice_twoWayFE", "direction": "higher_better", "threshold": "挤出需β<0;实测+0.029(t=21.7)为正"},
+    "zero_model": {"type": "other", "definition": "零模型β=0; Pooled+0.055/CityFE+0.027/Two-way+0.029,FE显著为正。HTML行读取有错位风险,门禁剔除可疑单元格,仍属指示性。", "params": {"pooled": 0.0546, "cityFE": 0.0273, "twoWay": 0.0288, "obs": 242, "cities": 35}},
+    "stop_conditions": ["单元格越界/跳变即置空", "定性结论与两期相反时不采信"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "price_multiyear_gated.json", "sha256": "f25c16319be42824db2ce03e43ee52e535694b7dc8fd5d0a095c408346002573"}
+    ]
   }
 ]
