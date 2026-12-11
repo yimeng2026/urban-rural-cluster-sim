@@ -10,6 +10,7 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
+import math
 from typing import Dict, List
 
 
@@ -140,6 +141,50 @@ class SiphonThresholds:
 ST_DEFAULTS = SiphonThresholds()
 
 
+# [PATCH prox-year] prox_distance_km 随“所模拟网络年份”取值。
+# 数据来源：Davis, Qian & Zeng (2025) NBER WP 33515 附录 “County Panel Transport Quality.xlsx”
+#   —— 逐县·年“县质心到最近高速出入口/铁路站直线距离(accessexit1_geo, 米)”，全 2,819 县，1993–2020。
+#   已实际下载并核对（非论文正文摘要值）；下列为经验分位数(km)。
+# 关键事实：150km 内县占比 1993=32.9% → 2000=93.7% → 2020=98.4%，故 150km 仅在早期网络有区分度。
+#   注意：单靠“到最近 access 距离”对人口收缩几乎无判别力（真实 ROC：Youden J≈0.08，AUC≈0.54），
+#   故本表用于“按年份设 prox 的可达半径量级”，不主张它是收缩的点阈值（需“到更强中心距离”另算）。
+PROX_MEDIAN_KM = {  # 县质心→最近 access 距离，中位数(km)
+    1993: 256.9, 1994: 179.5, 1995: 18.6, 1996: 16.8, 1997: 16.1, 1998: 15.0, 1999: 14.2,
+    2000: 13.4, 2001: 13.4, 2002: 13.1, 2003: 13.1, 2004: 12.2, 2005: 11.8, 2006: 10.9,
+    2007: 10.3, 2008: 9.9, 2009: 9.5, 2010: 9.2, 2011: 9.1, 2012: 9.0, 2013: 8.0, 2014: 7.5,
+    2015: 7.2, 2016: 7.1, 2017: 6.8, 2018: 6.7, 2019: 6.5, 2020: 6.3,
+}
+PROX_P75_KM = {  # 同上，P75(km)（“较便捷”分界）
+    1993: 461.7, 1994: 288.6, 1995: 51.5, 1996: 47.6, 1997: 46.1, 1998: 43.6, 1999: 42.3,
+    2000: 40.8, 2001: 40.5, 2002: 39.8, 2003: 39.7, 2004: 37.5, 2005: 35.9, 2006: 33.5,
+    2007: 31.2, 2008: 30.2, 2009: 28.6, 2010: 26.6, 2011: 25.8, 2012: 25.2, 2013: 20.1,
+    2014: 17.0, 2015: 15.6, 2016: 15.1, 2017: 14.0, 2018: 13.5, 2019: 12.8, 2020: 12.3,
+}
+PROX_YEARS = sorted(PROX_MEDIAN_KM)
+
+
+def prox_km_for_year(network_year, mode="median"):
+    """给定“网络年份”→ 县质心到最近交通 access 的经验距离(km)，用于 prox 半径闸。
+    mode='median' : 当年中位距离（默认）。
+    mode='p75'    : 当年 P75（更宽“便捷”带）。
+    年份在表内取整值；表外钳到最近端点；缺失整年则在相邻有值年线性内插。恒 >0。"""
+    table = PROX_P75_KM if str(mode).lower() == "p75" else PROX_MEDIAN_KM
+    ys = PROX_YEARS
+    y = float(network_year)
+    if y <= ys[0]:
+        return table[ys[0]]
+    if y >= ys[-1]:
+        return table[ys[-1]]
+    if y in table and float(int(y)) == y:
+        return table[int(y)]
+    # linear interpolate between bracketing known integer years
+    y0 = max(yy for yy in ys if yy <= y); y1 = min(yy for yy in ys if yy >= y)
+    if y0 == y1:
+        return table[y0]
+    t = (y - y0) / float(y1 - y0)
+    return max(1e-6, table[y0] + (table[y1] - table[y0]) * t)
+
+
 def evaluate_siphon_boundary(
     output_value_o: float,
     extracted_resource_s: float,
@@ -157,6 +202,8 @@ def evaluate_siphon_boundary(
     school_consolidation_coeff: float = 0.0,   # 撤并系数=学校减幅/在校生减幅
     commute_hours_student_max: float = 0.0,    # 学生单程上学最长时间(h)
     urbanization_pct: float = None,            # ② 该地区城市化率%，启用阶段分档阈值；None=沿用经验默认
+    network_year: int = None,                  # [PATCH prox-year] 所模拟的网络年份；None=用 th.prox_distance_km 固定值(向后兼容)
+    prox_interp_mode: str = "median",        # [PATCH prox-year] 年度 prox 分位 median/p75（仅当 network_year 给定）
     th: SiphonThresholds = ST_DEFAULTS,        # [PATCH] 阈值注入，默认=原字面量
 ) -> Dict[str, object]:
     """
@@ -172,7 +219,9 @@ def evaluate_siphon_boundary(
     eta = output_value_o / max(1e-6, extracted_resource_s)
 
     # 动态阈值：距离越近且与更强中心差距越大，健康门槛越高（更易被判为抽水机）
-    prox_siphon = (nearest_metro_distance_km <= th.prox_distance_km) and (initial_gap_ratio >= th.prox_gap_ratio)
+    # prox 半径参考值：给了 network_year → 按 NBER 锚点逐年取值；否则沿用 th 固定值(向后兼容)
+    prox_ref_km = prox_km_for_year(network_year, prox_interp_mode) if network_year is not None else th.prox_distance_km
+    prox_siphon = (nearest_metro_distance_km <= prox_ref_km) and (initial_gap_ratio >= th.prox_gap_ratio)
     eta_healthy = th.eta_healthy_prox if prox_siphon else th.eta_healthy_far
     eta_pump = th.eta_pump_prox if prox_siphon else th.eta_pump_far
     # ② 阶段分档：提供城市化率时，按拟合成熟拐点抬升阈值（取势差/阶段两者较高 uplift，不重复计）
@@ -232,7 +281,7 @@ def evaluate_siphon_boundary(
     if rights_holder_reflow_ratio < th.rights_holder_min_ratio:
         warnings.append(f"权利人(农民/集体)所得占比 {rights_holder_reflow_ratio*100:.0f}% < 60%(自然资源部2018)")
 
-    return {
+    result = {
         "eta": round(eta, 3),
         "eta_state": eta_state,
         "eta_thresholds": {"healthy": eta_healthy, "pump": eta_pump, "prox_siphon": prox_siphon},
@@ -241,3 +290,8 @@ def evaluate_siphon_boundary(
         "red_lines_violated": red_lines_violated,
         "warnings": warnings,
     }
+    # 仅当按年份取 prox 时回吐所用参考值(默认固定路径不新增字段→与已合入行为逐字节兼容)
+    if network_year is not None:
+        result["prox_ref_km"] = round(prox_ref_km, 2)
+        result["prox_network_year"] = int(network_year)
+    return result
