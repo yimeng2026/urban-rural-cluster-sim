@@ -290,5 +290,17 @@
     "evidence": [
       {"name": "huanggang_audited.json", "sha256": "3fef44a61500a87c125752679bfd4dece0642b714a6e8ae19500a6931d87fa0d"}
     ]
+  },
+  {
+    "claim_id": "URCAL.inflow-tier-elasticity-prelim.2026-12",
+    "statement": "流入型城市(n=7)内部:净迁移率对ln(2010官方绝对价)弹性为正且显著,G_rate(%)~lnP β=+34.34(t=4.82,R2=0.74,corr=+0.72)。",
+    "main_metric": {"name": "beta_Grate_on_lnP", "direction": "higher_better", "threshold": "挤出需为负;实测+34.34(房价高1%→净迁入率高约0.34pp)"},
+    "zero_model": {"type": "other", "definition": "β=0;城市聚类HC0-式稳健SE。n=7小样本,Exploratory;黄冈(流出型)不在35城房价表内未含,分型对比斜率待补。", "params": {"beta": 34.34, "t": 4.82, "R2": 0.74, "n": 7, "cities": ["深圳","广州","武汉","成都","宁波","南京","哈尔滨"]}},
+    "stop_conditions": ["n<6不下结论", "与35城普查口径方向相反时需复核"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "typed_elasticity_prelim.json", "sha256": "02d5de7bfc18611c334032bca7a61fdcf06e9e3642e564bce228f1f2c846cef5"}
+    ]
   }
 ]
