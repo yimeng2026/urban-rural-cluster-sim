@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "design": "v3: 3 outflow cities added (Fuxin/Qiqihar/Heze 2024), mixed price-year robustness + outflow-side slope",
+  "price_sources": {
+    "阜新": "公报住宅销售额/面积=4200(官方自算)",
+    "齐齐哈尔": "公报商品房均价5432(官方)",
+    "菏泽": "克而瑞市区88.5亿/124.36万㎡=7115(第三方)"
+  },
+  "result": {
+    "n_mixed": 38,
+    "n_official_p10": 35,
+    "n_new_p24": 3,
+    "outflow_side": {
+      "重庆": {
+        "G_rate": -6.72,
+        "price": 4040.0,
+        "price_year": 2010
+      },
+      "齐齐哈尔": {
+        "G_rate": -35.55,
+        "price": 5432.0,
+        "price_year": 2024
+      },
+      "阜新": {
+        "G_rate": -13.82,
+        "price": 4200.0,
+        "price_year": 2024
+      },
+      "菏泽": {
+        "G_rate": -19.68,
+        "price": 7115.0,
+        "price_year": 2024
+      }
+    },
+    "pooled_mixed": {
+      "beta": 16.79,
+      "se": 5.24,
+      "t": 3.2,
+      "R2": 0.18,
+      "n": 38
+    },
+    "pooled_mixed_drop_bjsh": {
+      "beta": 15.49,
+      "t": 2.3,
+      "n": 35
+    },
+    "outflow3_slope": {
+      "beta": -10.54,
+      "t": -0.62,
+      "n": 3,
+      "caveat": "n=3,菏泽价口径为克而瑞市区——仅指示性,不做推断"
+    }
+  },
+  "verdict": "Pooled 混合口径与 v2 主回归同向为正;流出侧新三城全部大幅净流出且价格低——与\"低房价+净流出\"形态一致"
+}

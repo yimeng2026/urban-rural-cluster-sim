@@ -1,4 +1,4 @@
-city,year,resident,hukou,G,G_rate,census_base_jump,source,source_url
+﻿city,year,resident,hukou,G,G_rate,census_base_jump,source,source_url
 上海,2024,2480.26,1496.77,983.49,39.65,0,《2024年上海市国民经济和社会发展统计公报》,https://www.sohu.com/a/877232585_121400326/
 北京,2024,2183.2,1431.2,752.0,34.44,0,《北京市2024年国民经济和社会发展统计公报》(常住)+2023公报(户籍),https://www.sohu.com/a/877232585_121400326/
 南京,2024,957.7,745.45,212.25,22.16,0,南京市卫健委《2024-2025年全市人口与卫生有关统计指标(一)》,https://wjw.nanjing.gov.cn/njswshjhsywyh/202607/t20260727_5883557.html
@@ -64,3 +64,6 @@ city,year,resident,hukou,G,G_rate,census_base_jump,source,source_url
 西宁,2024,247.69,214.0,33.69,13.6,0,图灵户籍+公报常住2024(跨年),https://www.toutiao.com/article/7521946334463541794/
 银川,2024,291.47,215.0,76.47,26.24,0,图灵户籍+公报常住2024(跨年),https://www.toutiao.com/article/7521946334463541794/
 乌鲁木齐,2024,412.84,239.0,173.84,42.11,0,图灵户籍+公报常住2024(跨年),https://www.toutiao.com/article/7521946334463541794/
+阜新,2024,154.1,175.4,-21.30000000000001,-13.82,0,"阜新公报2024(户籍175.4,官方)+红黑人口库转引公报/省年鉴(常住154.1,第三方转录待核验)",https://maptable.com/tjgb/2024/辽宁省/阜新市/ + https://www.hongheiku.com/lishishuju/22295.html
+齐齐哈尔,2024,373.3,506.0,-132.7,-35.55,0,"齐齐哈尔公报2024(户籍506.0,官方)+红黑库转引公报/黑龙江统计年鉴2025(常住373.3,第三方转录)",https://qqhr.gov.cn/qqhe/c100657/202504/c02_546073.shtml + https://www.hongheiku.com/lishishuju/21547.html
+菏泽,2024,850.82,1018.24,-167.41999999999996,-19.68,0,"菏泽市统计局公报2024(常住850.82,verified)+第三方转录(户籍1018.24,待核验)",https://www.toutiao.com/article/7501525877453373964/ (菏泽日报/市统计局)

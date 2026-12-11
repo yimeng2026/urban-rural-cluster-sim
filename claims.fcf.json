@@ -891,5 +891,37 @@
       }
     ],
     "caveats": "窗口仅6年且含四万亿刺激(2009-2010普涨)——普涨期联动趋近但截面离散未收缩;负向bartik动态(g_on_s=-0.188,t=-2.07)受2010份额与窗口重叠混杂,不作因果解读。EMR通道检验需更长周期与二阶矩协动数据,当前数据不支持该通道。"
+  },
+  {
+    "claim_id": "URNET.outflow-cities-v3.2026-12",
+    "statement": "新增流出市阜新(G率-13.82)/齐齐哈尔(-35.55)/菏泽(-19.68)后:混合口径Pooled(38观测)β仍显著为正(+16.79,t=3.20),与v2同向;流出侧三城自年价斜率-10.54(t=-0.62,n=3)不显著,仅指示性。",
+    "main_metric": {
+      "name": "pooled_mixed_t",
+      "direction": "higher_better",
+      "threshold": "|t|>=1.96"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "零假设:扩流出样本后Pooled系数不再显著为正(挤出假说复活)",
+      "params": {
+        "beta_mixed": 16.79,
+        "t_mixed": 3.2,
+        "outflow3_beta": -10.54,
+        "outflow3_t": -0.62
+      }
+    },
+    "stop_conditions": [
+      "新三城常住/户籍任一来源无法溯源",
+      "混合口径与v2符号相反"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)",
+    "evidence": [
+      {
+        "name": "elasticity_v3_outflow.json",
+        "sha256": "4c6e90c8a41e228ae72131582bce7c3d6d60d15f0594df7fd4c60f1e931511c7"
+      }
+    ],
+    "caveats": "价格年份混合(35城lnP2010+新三城lnP2024)使R²降至0.18;齐齐哈尔/阜新常住为第三方转录待核验;菏泽户籍为第三方转录待核验;菏泽价为克而瑞市区口径。"
   }
 ]
