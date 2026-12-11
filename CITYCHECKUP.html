@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城市体检中心 · 40 城净迁移</title>
+<style>
+:root{--ink:#1a1a2e;--sub:#666;--line:#e4e7ee;--blue:#1f5c8b;--bg:#f7f8fa;--gold:#c9a227;--ok:#1e8e4e;--bad:#c0392b}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.75}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(150deg,#173a5e,#2a7ab0);color:#fff;padding:30px 30px;border-radius:0 0 16px 16px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:13px;opacity:.85}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.toolbar input,.toolbar select{font-family:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.toolbar input{flex:1;min-width:200px}
+.count{font-size:13px;color:var(--sub);margin:6px 2px 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.card h3{margin:0;font-size:16.5px}
+.type{font-size:12px;font-weight:800;border-radius:14px;padding:3px 12px;color:#fff}
+.流入{background:#1e8e4e}.流出{background:#c0392b}.口径缺失{background:#7a8aa0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px}
+.kv b{display:block;font-size:15px;color:var(--blue)}
+.traj{margin:8px 0}
+.traj svg{width:100%;height:auto}
+.note{background:#FFF7E0;border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:13px;color:#6B5200;margin:12px 0}
+.stance{font-size:13.5px;background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:8px}
+@media print{header,.toolbar,.count{display:none!important}.card{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<h1>城市体检中心 · 40 城净迁移体检卡</h1>
+<p>各市最新年 常住−户籍 存量差（G）与净迁移率快照，流出市附稀疏轨迹图与轨迹分型。口径警示：G 是存量差不是年度流量；价格年份混合（35 城 2010 / 新三城 2024）。支持搜索 / 打印（Ctrl+P）。</p>
+</div></header>
+<div class="wrap">
+<div class="toolbar">
+<input id="q" placeholder="搜索城市名，如：上海、齐齐哈尔、菏泽…">
+<select id="fType"><option value="">全部类型</option><option>流入</option><option>流出</option></select>
+<select id="fSort"><option value="gr">按净迁移率排序</option><option value="G">按存量差排序</option><option value="py">按最新年排序</option></select>
+<button class="btn" style="background:var(--blue);color:#fff;border:none;border-radius:9px;padding:9px 18px;font-family:inherit;cursor:pointer" onclick="window.print()">打印当前结果</button>
+</div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+<div class="note"><b>诊断口径说明（诚实边界）</b><br>
+市域分类用最新公报快照的 G_rate 符号；这不是因果预测——市级 β=+23.4 是净效应（生产力拉力 ≫ 房价阻力），IV 排他性未检验。流出市轨迹分型依据 <b>outflow_anchor_panel + outflow_sparse_series</b>：持续深化型（齐齐哈尔）、红利耗尽转跌型（菏泽）、缓慢出血型（阜新）、大城市收窄型（重庆）。价格列为 2010 官方 35 城口径（新三城为 2024），不可跨组比价。</div>
+</div>
+
+<script>
+const D=[{"city":"黄冈","year":2022,"res":579.02,"hk":721.68,"G":-142.66,"gr":-24.64,"p10":null,"in35":true},{"city":"深圳","year":2023,"res":1779.01,"hk":606.14,"G":1172.87,"gr":65.93,"p10":18954.0,"in35":true},{"city":"广州","year":2023,"res":1882.7,"hk":1056.61,"G":826.09,"gr":43.88,"p10":10615.0,"in35":true},{"city":"上海","year":2024,"res":2480.26,"hk":1496.77,"G":983.49,"gr":39.65,"p10":14290.0,"in35":true},{"city":"北京","year":2024,"res":2183.2,"hk":1431.2,"G":752.0,"gr":34.44,"p10":17151.0,"in35":true},{"city":"南宁","year":2024,"res":897.19,"hk":826.79,"G":70.4,"gr":7.85,"p10":4942.0,"in35":true},{"city":"青岛","year":2024,"res":1044.25,"hk":857.77,"G":186.48,"gr":17.86,"p10":6421.0,"in35":true},{"city":"长春","year":2024,"res":908.51,"hk":846.51,"G":62.0,"gr":6.82,"p10":5097.0,"in35":true},{"city":"重庆","year":2024,"res":3190.47,"hk":3404.72,"G":-214.25,"gr":-6.72,"p10":4040.0,"in35":true},{"city":"郑州","year":2024,"res":1308.6,"hk":938.56,"G":370.04,"gr":28.28,"p10":4596.0,"in35":true},{"city":"石家庄","year":2024,"res":1124.66,"hk":994.79,"G":129.87,"gr":11.55,"p10":3807.0,"in35":true},{"city":"苏州","year":2024,"res":1298.7,"hk":794.9,"G":503.8,"gr":38.79,"p10":null,"in35":false},{"city":"长沙","year":2024,"res":1062.0,"hk":778.25,"G":283.75,"gr":26.72,"p10":4322.0,"in35":true},{"city":"杭州","year":2024,"res":1262.4,"hk":875.7,"G":386.7,"gr":30.63,"p10":14259.0,"in35":true},{"city":"天津","year":2024,"res":1364.0,"hk":1194.6,"G":169.4,"gr":12.42,"p10":7940.0,"in35":true},{"city":"成都","year":2024,"res":2147.4,"hk":1623.6,"G":523.8,"gr":24.39,"p10":5827.0,"in35":true},{"city":"宁波","year":2024,"res":977.7,"hk":624.4,"G":353.3,"gr":36.14,"p10":11669.0,"in35":true},{"city":"沈阳","year":2024,"res":924.3,"hk":764.4,"G":159.9,"gr":17.3,"p10":5109.0,"in35":true},{"city":"武汉","year":2024,"res":1380.91,"hk":956.94,"G":423.97,"gr":30.7,"p10":5550.0,"in35":true},{"city":"济南","year":2024,"res":951.5,"hk":827.17,"G":124.33,"gr":13.07,"p10":6100.0,"in35":true},{"city":"西安","year":2024,"res":1316.76,"hk":1029.39,"G":287.37,"gr":21.82,"p10":4341.0,"in35":true},{"city":"厦门","year":2024,"res":535.0,"hk":293.0,"G":242.0,"gr":45.23,"p10":11590.0,"in35":true},{"city":"合肥","year":2024,"res":1000.2,"hk":812.7,"G":187.5,"gr":18.75,"p10":5502.0,"in35":true},{"city":"哈尔滨","year":2024,"res":985.8,"hk":933.0,"G":52.8,"gr":5.36,"p10":5196.0,"in35":true},{"city":"太原","year":2024,"res":551.47,"hk":400.0,"G":151.47,"gr":27.47,"p10":7088.0,"in35":true},{"city":"呼和浩特","year":2024,"res":363.94,"hk":258.0,"G":105.94,"gr":29.11,"p10":3650.0,"in35":true},{"city":"大连","year":2024,"res":754.4,"hk":609.0,"G":145.4,"gr":19.27,"p10":6759.0,"in35":true},{"city":"福州","year":2024,"res":850.1,"hk":729.0,"G":121.1,"gr":14.25,"p10":7877.0,"in35":true},{"city":"昆明","year":2024,"res":868.7,"hk":594.0,"G":274.7,"gr":31.62,"p10":3405.0,"in35":true},{"city":"南昌","year":2024,"res":667.04,"hk":544.0,"G":123.04,"gr":18.45,"p10":4331.0,"in35":true},{"city":"海口","year":2024,"res":303.14,"hk":221.0,"G":82.14,"gr":27.1,"p10":8069.0,"in35":true},{"city":"贵阳","year":2024,"res":660.25,"hk":450.0,"G":210.25,"gr":31.84,"p10":4233.0,"in35":true},{"city":"西宁","year":2024,"res":247.69,"hk":214.0,"G":33.69,"gr":13.6,"p10":3196.0,"in35":true},{"city":"兰州","year":2024,"res":443.65,"hk":337.0,"G":106.65,"gr":24.04,"p10":4065.0,"in35":true},{"city":"银川","year":2024,"res":291.47,"hk":215.0,"G":76.47,"gr":26.24,"p10":3610.0,"in35":true},{"city":"乌鲁木齐","year":2024,"res":412.84,"hk":239.0,"G":173.84,"gr":42.11,"p10":4265.0,"in35":true},{"city":"齐齐哈尔","year":2024,"res":373.3,"hk":506.0,"G":-132.7,"gr":-35.55,"p10":null,"in35":true},{"city":"阜新","year":2024,"res":154.1,"hk":175.4,"G":-21.30000000000001,"gr":-13.82,"p10":null,"in35":true},{"city":"菏泽","year":2024,"res":850.82,"hk":1018.24,"G":-167.41999999999996,"gr":-19.68,"p10":null,"in35":true},{"city":"南京","year":2025,"res":963.85,"hk":747.6,"G":216.25,"gr":22.44,"p10":9227.0,"in35":true}];
+const TRAJ={"菏泽":[[2010,828.8],[2020,879.6],[2020,878.2],[2021,873.2],[2022,868.3],[2023,863.5],[2024,850.8]],"阜新":[[2010,181.9],[2012,179.0],[2013,179.2],[2014,178.6],[2015,177.8],[2016,177.5],[2017,176.6],[2020,164.7],[2020,186.2],[2022,158.0],[2023,157.0],[2024,154.1]],"齐齐哈尔":[[2010,536.7],[2020,406.8],[2020,406.8],[2021,516.5],[2022,516.5],[2022,393.9],[2023,386.2],[2024,373.3],[2024,506.0]]};
+const TYPE={'齐齐哈尔':'持续深化型','菏泽':'红利耗尽转跌型','阜新':'缓慢出血型','重庆':'大城市收窄型','黄冈':'持续深化型'};
+const STANCE={
+ '流入':'流入型城市：房价是吸引力的影子价格——治高房价靠扩供给不靠压需求；租金闸门防的是存量居民被挤出。',
+ '流出':'流出型城市：低房价不是吸引力，就业与公共服务才是；房地产刺激无效甚至有害。缺口不会自发修复——按 T9 精明收缩规划。'};
+let cur=D.slice();
+const fmt=x=>x>=1000?Math.round(x).toLocaleString():Math.round(x*10)/10;
+function render(){
+  const q=document.getElementById('q').value.trim(),ft=document.getElementById('fType').value,s=document.getElementById('fSort').value;
+  cur=D.filter(r=>(!ft||(ft==='流出')!==(r.gr>0))&&(!q||r.city.includes(q)));
+  cur.sort((a,b)=>s==='G'?b.G-a.G:(s==='py'?b.year-a.year:b.gr-a.gr));
+  document.getElementById('count').textContent=`共 ${cur.length} 城（流入 ${(cur.filter(r=>r.gr>0)).length} / 流出 ${(cur.filter(r=>r.gr<=0)).length}）`;
+  document.getElementById('list').innerHTML=cur.map(r=>{
+    const typ=r.gr>0?'流入':'流出';
+    const p10=r.p10?fmt(r.p10)+' 元/㎡（2010 官方口径）':'—（非 35 城表）';
+    const t=TRAJ[r.city];
+    const trajHtml=t?trajSvg(r.city,t):'';
+    const stance=r.gr>0?STANCE['流入']:STANCE['流出'];
+    const prof=TYPE[r.city]?`｜<b>轨迹分型：${TYPE[r.city]}</b>`:'';
+    return `<div class="card">
+    <div class="top"><h3>${r.city} <span style="font-size:13px;color:var(--sub);font-weight:400">｜ 数据年 ${r.year}${r.in35?'':' ｜ 非35城'}</span></h3>
+    <span class="type ${typ}">${typ} · G_rate ${r.gr>0?'+':''}${r.gr}%</span></div>
+    <div class="kv">
+      <div><b>${fmt(r.G)}</b>存量差 G（万人）</div>
+      <div><b>${fmt(r.res)}</b>常住（万人）</div>
+      <div><b>${fmt(r.hk)}</b>户籍（万人）</div>
+      <div><b>${p10}</b>房价口径</div>
+    </div>${prof?`<div class="stance">${prof}</div>`:''}${trajHtml}
+    <div class="stance"><b>政策立场：</b>${stance}</div>
+    </div>`;
+  }).join('');
+}
+function trajSvg(city,pts){
+  const w=860,h=120,pad=30;
+  const ys=pts.map(p=>p[1]);
+  const mn=Math.min(...ys),mx=Math.max(...ys);
+  const X=i=>pad+(w-2*pad)*i/(pts.length-1);
+  const Y=v=>h-pad-(h-2*pad)*((v-mn)/((mx-mn)||1));
+  const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  const lbl=pts.map((p,i)=>`<text x="${X(i)}" y="${h-pad+13}" font-size="9.5" fill="#999" text-anchor="middle">${p[0]}</text>`).join('');
+  const vals=pts.map((p,i)=>`<text x="${X(i)}" y="${Y(p[1])-5}" font-size="9.5" fill="#1f5c8b" text-anchor="middle">${p[1]}</text>`).join('');
+  return `<div class="traj"><div style="font-size:12.5px;color:#666;margin-bottom:2px">${city} 常住人口稀疏轨迹（万人，逐点标源，不插值）</div>
+  <svg viewBox="0 0 ${w} ${h}"><path d="${path}" fill="none" stroke="#c0392b" stroke-width="2.5"/>${vals}${lbl}</svg></div>`;
+}
+['q','fType','fSort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
