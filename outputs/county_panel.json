@@ -1,0 +1,24 @@
+{
+  "join_corr_2010": 0.866,
+  "join_median_ratio": 1.0,
+  "n_common": 2388,
+  "n_panel": 2388,
+  "shrink_base_rate": {
+    "2000_2010_pct": 41.2,
+    "2010_2020_pct": 57.3
+  },
+  "median_growth": {
+    "2000_2010": 2.76,
+    "2010_2020": -2.54
+  },
+  "trend_persistence": {
+    "corr_0010_1020": 0.141
+  },
+  "classifier_holdout_auc": {
+    "aging_only": 0.836,
+    "aging_plus_prior_growth": 0.838,
+    "delta": 0.002
+  },
+  "source_sha256_xlsx": "14b0c16cd1bb92162e301d219227d1b5351d6db4963cbbb01edd9a1e24755762",
+  "caveat": "xlsx 的 1990/2000 为插值/调整值(带小数)，2010/2020 为普查实数；同名县已累加，区划变动未逐一核对。"
+}

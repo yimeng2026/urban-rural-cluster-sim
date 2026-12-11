@@ -44,4 +44,4 @@ python3 -m unittest discover -s tests -v
 - **②** `evaluate_siphon_boundary(..., urbanization_pct=)`：η 阈值按拟合成熟拐点分档（calibration 驱动）。
 - **③** `scripts/validate_regime.py`：10 年视距 regime-switch，inner 调参→outer 留出，防泄露；打败 naive 但不优于 damped-trend。
 - **①** 中国本国标定（Kaggle 1949-2021 真实序列，见 `outputs/china_calibration.json`、`src/core/calibration.py::CHINA`）；**地级市七普/六普反演已完成**：`leiii/census`(MIT) 358 城，收缩分类器 5 折留出 AUC 0.872、acc 0.796>基率 0.564（见 `scripts/invert_china.py`、`outputs/china_prefecture_inversion.json`）；裸距离虹吸代理 R²=0.003 → 主动登记为未通过。
-- `claims.fcf.json` 现共 11 条（8 通过 / 3 未通过，含主动登记的负结果）；并含 `nullrecords/`(NR v1)、`ledger/ledger.csv` 与 `outputs/meta_audit_2026-12-11.*`（真贝叶斯 `scripts/bayes_fit.py`、`outputs/bayes_posteriors.json`；真实通行时间 `scripts/traffic_siphon.py`、`outputs/traffic_siphon.json`；生态补偿标定 `scripts/eco_comp.py`、`outputs/eco_comp.json`）。
+- `claims.fcf.json` 现共 13 条（9 通过 / 4 未通过，含主动登记的负结果）；并含 `nullrecords/`(NR v1，3 条)、`ledger/ledger.csv` 与 `outputs/meta_audit_2026-12-11.*`（真贝叶斯 `scripts/bayes_fit.py`、真实通行时间 `scripts/traffic_siphon.py`、生态补偿 `scripts/eco_comp.py`、县级三/四点面板 `scripts/county_panel.py`、`outputs/county_panel.json`）。

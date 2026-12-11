@@ -136,5 +136,29 @@
     "evidence": [
       {"name": "eco_comp.json", "sha256": "3e6469f50e929119d61669a7e7ad0bcae57cbc7fb3f37c5dad362bb6d80b4c5d"}
     ]
+  },
+  {
+    "claim_id": "URCAL.county-shrink-acceleration.2026-12",
+    "statement": "用《六期人口普查区县级数据》+leiii 2020 构建 n=2388 县三/四点面板：县级人口收缩基率由 2000-2010 的 41.2% 升到 2010-2020 的 57.3%，中位增速由 +2.76% 转 −2.54%（收缩在加速、阶段减速被三点实测）。",
+    "main_metric": {"name": "shrink_base_rate_2010_2020_minus_2000_2010_pct", "direction": "higher_better", "threshold": "> 0（实测 +16.1pct；增速差 −5.30pct）"},
+    "zero_model": {"type": "matched_random", "definition": "零模型=两个十年收缩基率相同(无加速)；join 经 2010 一致性校验(中位比1.000,corr0.866)。", "params": {"base_2000_10": 41.2, "base_2010_20": 57.3, "n": 2388}},
+    "stop_conditions": ["join 2010 一致性 corr<0.5", "后一十年收缩率不升"],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "county_panel.json", "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"}
+    ]
+  },
+  {
+    "claim_id": "URCAL.prior-growth-no-persistence.NULL.2026-12",
+    "statement": "县的前一十年人口增长可延续预测后一十年增长/收缩（把历史增长加入收缩分类器显著提升留出 AUC）。",
+    "main_metric": {"name": "classifier_auc_gain_from_prior_growth", "direction": "higher_better", "threshold": "> 0.02 视为有用"},
+    "zero_model": {"type": "matched_random", "definition": "零模型=仅用老龄化(AUC0.836)；加入2000-2010增长后 AUC0.838，仅+0.002；跨十年增长 corr=0.141。", "params": {"auc_aging": 0.836, "auc_both": 0.838, "delta": 0.002, "persistence_corr": 0.141}},
+    "stop_conditions": ["加入历史特征后 AUC 提升 < 0.02"],
+    "research_phase": "Confirmatory",
+    "verdict": "未通过",
+    "evidence": [
+      {"name": "county_panel.json", "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"}
+    ]
   }
 ]

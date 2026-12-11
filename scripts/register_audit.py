@@ -45,6 +45,16 @@ records = [
   "data_files": [{"name": "china_70_city_home_prices.csv (国家统计局70城, Kaggle mirror)", "sha256": hpi_sha, "note": "70城 2021-11~2026-09 新盘YoY"}],
   "registered_at": "2026-12-11",
  },
+ {
+  "record_id": "NR-2026-urbancal-prior-growth-null",
+  "domain": "城乡发展模型 · 县级增长延续性",
+  "hypothesis": "县的前一十年人口增长能延续预测后一十年收缩（历史增长是收缩的有效前兆）。",
+  "zero_model": {"definition": "零模型=仅用老龄化预测收缩；把2000-2010增长加入后看留出AUC增益", "statistic": "5折留出 AUC 增益 + 跨十年增长相关", "threshold": "AUC增益<0.02 或 延续相关<0.2 即判历史增长无预测力"},
+  "judgment": {"verdict": "未通过", "prereg_commit": "urban-rural-cluster-sim claims.fcf.json:URCAL.prior-growth-no-persistence.NULL",
+               "rule": "AUC 0.836→0.838(+0.002)、跨十年增长corr=0.141(n=2388县)：过去增长几乎不预示未来收缩，主驱动是人口结构。"},
+  "data_files": [{"name": "county_panel.json", "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7", "note": "六期普查区县级xlsx + leiii 2020 合并"}],
+  "registered_at": "2026-12-11",
+ },
 ]
 
 os.makedirs(f"{REPO}/nullrecords", exist_ok=True)

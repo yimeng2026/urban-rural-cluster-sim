@@ -87,6 +87,19 @@ ECO_COMP = {
     "basins": ["新安江", "东江", "九洲江", "赤水河", "潮白河/密云"],
 }
 
+# ---- ② 县级三/四点普查面板（《六期人口普查区县级数据》xlsx + leiii/census 2020；n=2388 县）----
+#   来源含插值早期点(1990/2000)，2010/2020 为普查实数；2010 一致性中位比 1.000/corr 0.866。见 outputs/county_panel.json
+CHINA_COUNTY = {
+    "n_counties": 2388,
+    "shrink_base_rate_by_decade_pct": {"2000_2010": 41.2, "2010_2020": 57.3},  # 收缩在加速
+    "median_growth_pct_by_decade": {"2000_2010": 2.76, "2010_2020": -2.54},     # 增速由正转负
+    "deceleration_pct": -5.30,                                                   # 两点→三点实测的阶段减速
+    "growth_persistence_corr_0010_vs_1020": 0.141,                              # 跨十年增长几乎不具延续性
+    "classifier_auc_aging_only": 0.836,
+    "classifier_auc_aging_plus_prior_growth": 0.838,                            # 加历史增长几乎无提升
+    "takeaway": "收缩加速与阶段减速被三/四点实测确认；但'过去增长'不预示'未来收缩'，主驱动仍是老龄化/人口结构。",
+}
+
 
 def stage_migration_factor(urban_pct: float) -> float:
     """

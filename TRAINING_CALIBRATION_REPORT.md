@@ -101,6 +101,18 @@
 - **标定规则**：协议每轮年限 **H ≥ T；落地为 ≥5 年，或"3年+自动续期"**。写入 `calibration.py::ECO_COMP`，支持 `level3_systems` H<T 闸门与 `qi_ledger` 护气优先级。
 - 已登记 FCF `eco-comp-H-le-T → 通过`（描述/方向性，非因果）。
 
+## ② 县级三/四点普查面板（用户提供《六期人口普查区县级数据》xlsx + leiii 2020）
+脚本 `scripts/county_panel.py` → `outputs/county_panel.json`（join 经 2010 一致性校验：中位比 1.000、corr 0.866；n=2388 县）。
+- **收缩在加速**：县级收缩基率 2000-2010 **41.2% → 2010-2020 57.3%**（+16.1pct）；中位增速 **+2.76% → −2.54%**（−5.30pct 阶段减速）。这把第一轮"全球/中国城市化增速随阶段衰减"从跨国层面，落到了中国**县级三点实测**。
+- **诚实负结果**：跨十年增长几乎不延续（corr 0.141）；把"前期增长"加入收缩分类器，留出 AUC 仅 0.836→**0.838（+0.002）** → **过去增长不预示未来收缩，主驱动仍是老龄化/人口结构**。已登记 `county-shrink-acceleration → 通过` 与 `prior-growth-no-persistence.NULL → 未通过`，并写入 null-registry（NR-2026-…-prior-growth-null）。
+- 已写入 `calibration.py::CHINA_COUNTY`。注意：xlsx 的 1990/2000 为插值/调整值，2010/2020 为普查实数，区划变动未逐一核对（已标注）。
+
+---
+
+# 累计可证伪结论（FCF 13 条：9 通过 / 4 未通过；均经 schema 校验）
+- 通过：damped-trend(全球/中国)、stage-deceleration、regime-switch、prefecture-classifier、aging-posterior、travel-time-direction、eco-comp H≤T、county-shrink-acceleration。
+- 未通过（主动登记的负结果）：logistic 水平预测、中国 logistic 退化、裸直线距离虹吸、logpop 预测房价、历史增长延续性。
+
 ## garden-null-registry 登记（NR v1 schema，全部 jsonschema 校验通过）
 `nullrecords/`：
 - `NR-2026-urbancal-distance-siphon` → **未通过**（裸距离×势差 R²=0.003）。

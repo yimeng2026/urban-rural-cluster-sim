@@ -1,8 +1,8 @@
 # 元审计（对齐 garden-meta-audit K4 规则）
 
-- FCF 声明：11 条，全部通过 schema 校验；证据 sha256 均为 64hex：True
-- verdict 分布：{'通过': 8, '未通过': 3}
-- null-record 登记：2 条（均通过 NR v1 schema）
+- FCF 声明：13 条，全部通过 schema 校验；证据 sha256 均为 64hex：True
+- verdict 分布：{'通过': 9, '未通过': 4}
+- null-record 登记：3 条（均通过 NR v1 schema）
 - 台账 verdict 五态合规：True
 - 垃圾文件(__pycache__/.pyc)：0
 
