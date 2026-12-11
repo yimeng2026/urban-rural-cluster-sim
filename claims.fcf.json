@@ -208,5 +208,17 @@
     "evidence": [
       {"name": "price_elasticity.json", "sha256": "6dacff89c8d0f87e5e7b0005046df049178d733db3ae56957818ea45da585392"}
     ]
+  },
+  {
+    "claim_id": "URCAL.user-panel-elasticity.2026-12",
+    "statement": "在用户提供的 35city_price_panel.csv 上填充真实人口 outcome_y 并估计价格弹性：城市/双向固定效应下 β 显著为正，否定'高价挤出人口'。",
+    "main_metric": {"name": "beta_lnPrice_twoWayFE", "direction": "higher_better", "threshold": "挤出需 β<0；实测 twoWay +0.0245(t=9.89)、cityFE +0.019(t=4.35) 为正"},
+    "zero_model": {"type": "other", "definition": "零模型=β=0；pooled +0.030 不显著, FE 显著为正。Y=ln常住十年人口增长(cityinfo+leiii真实,无插值); X=官方年鉴绝对价。", "params": {"pooled": 0.0299, "cityFE": 0.0188, "twoWay": 0.0245, "obs": 75, "cities": 35}},
+    "stop_conditions": ["outcome_y 若缺失不得插值填充", "years<2 或 cities<15 不下结论"],
+    "research_phase": "Exploratory",
+    "verdict": "通过",
+    "evidence": [
+      {"name": "price_panel_filled_results.json", "sha256": "429b4b7a09141e060646d9f8ec7b6d46a85e6d8440448d8f8d117e0ed35a7988"}
+    ]
   }
 ]

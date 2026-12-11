@@ -1,0 +1,49 @@
+{
+  "source": "用户提供 35city_price_panel.csv + 本仓 2010 表",
+  "loaded_status": {
+    "not_yet_loaded": 729,
+    "verified_official_2004": 35,
+    "verified_official_2010": 34,
+    "sample_only_CNRDS_manual": 6
+  },
+  "regressable_obs": 75,
+  "cities": 35,
+  "outcome_y_definition": "ln(常住十年人口增长) 按价格所在十年; 真实人口(cityinfo+leiii),无插值",
+  "results": {
+    "pooled": {
+      "beta": 0.0299,
+      "se": 0.0268,
+      "t": 1.12,
+      "ci": [
+        -0.023,
+        0.082
+      ],
+      "R2": 0.015,
+      "n": 75
+    },
+    "cityFE": {
+      "beta": 0.0188,
+      "se": 0.0043,
+      "t": 4.35,
+      "ci": [
+        0.01,
+        0.027
+      ],
+      "R2": 0.633,
+      "n": 75
+    },
+    "twoWay": {
+      "beta": 0.0245,
+      "se": 0.0025,
+      "t": 9.89,
+      "ci": [
+        0.02,
+        0.029
+      ],
+      "R2": 0.647,
+      "n": 75
+    }
+  },
+  "caveat": "仅2004&2010两年为全35城verified, 余为not_yet_loaded; T=2短面板→关联非因果。补齐2006-2021同口径价即可跑滞后/事件研究。",
+  "sha_filled": "f1ee91757d89d583c0a8c353e475485e1ee745e06648299d093a841b59605290"
+}
