@@ -1,13 +1,76 @@
+# -*- coding: utf-8 -*-
 """
 以棋铸结构模块 (Board, Hand Budget, True/False Eye, 5-Move Sequence, 7 Bad Moves, 3 Stress Tests)
 依据《可以.docx》第8段、第9段实现。
+
+[PATCH metaphor-fix · board] 形式化"真眼"：原 check_true_eyes 只信抽样布尔 survives_single_node_removal；
+新增——当提供 support_graph(邻接表)时，用 Tarjan 割点判定回路支撑子图是否 2-顶点连通(无割点)，
+即"去掉任意一个节点后仍连通"，这才是"去根不死"的严格对应。无图时回退旧布尔(向后兼容)。
 """
 
 from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Dict, List, Optional, Tuple
+
 from .qi_ledger import QiLedger
+
+
+# [PATCH] 图论：割点 + 2-顶点连通(纯 Python，无第三方依赖)
+def _articulation_points(adj: Dict[str, List[str]]) -> set:
+    """Tarjan 求无向图割点。"""
+    disc: Dict[str, int] = {}
+    low: Dict[str, int] = {}
+    parent: Dict[str, Optional[str]] = {}
+    ap: set = set()
+    timer = [0]
+
+    def dfs(u: str):
+        children = 0
+        disc[u] = low[u] = timer[0]
+        timer[0] += 1
+        for v in adj.get(u, []):
+            if v not in disc:
+                parent[v] = u
+                children += 1
+                dfs(v)
+                low[u] = min(low[u], low[v])
+                if parent.get(u) is None and children > 1:
+                    ap.add(u)
+                if parent.get(u) is not None and low[v] >= disc[u]:
+                    ap.add(u)
+            elif v != parent.get(u):
+                low[u] = min(low[u], disc[v])
+
+    for node in adj:
+        if node not in disc:
+            parent[node] = None
+            dfs(node)
+    return ap
+
+
+def is_biconnected(adj: Dict[str, List[str]], nodes: Optional[List[str]] = None) -> bool:
+    """子图(限定 nodes 导出)是否 2-顶点连通：连通 且 无割点 且 节点数>=3(能成环)。
+    等价于'删除任意单个节点后仍连通'——即'去根即活'的严格形式化。"""
+    nodeset = set(nodes) if nodes is not None else set(adj)
+    if len(nodeset) < 3:
+        return False
+    sub = {u: [v for v in adj.get(u, []) if v in nodeset] for u in nodeset}
+    # 连通性
+    start = next(iter(nodeset))
+    seen: set = set()
+    stack = [start]
+    while stack:
+        x = stack.pop()
+        if x in seen:
+            continue
+        seen.add(x)
+        for y in sub.get(x, []):
+            if y not in seen:
+                stack.append(y)
+    if len(seen) != len(nodeset):
+        return False
+    return len(_articulation_points(sub)) == 0
 
 
 class TopologyShape(str, Enum):
@@ -62,6 +125,7 @@ class BoardBlock:
     yin_zheng_zi: List[Dict[str, str]] = field(default_factory=list)   # 远程引征子(品牌/渠道/政策试点/专家)
     ko_chips: Dict[str, List[str]] = field(default_factory=dict)       # 劫材分类: 必争/可让/可共
     discard_list: List[str] = field(default_factory=list)              # 弃子清单(可弃单元与退出成本)
+    support_graph: Dict[str, List[str]] = field(default_factory=dict)  # [PATCH] 邻接表，供真眼2-连通判定
 
     # 五手定式执行状态 (必须按序)
     move_1_buqi_done: bool = False       # 第一手：补气手
@@ -74,6 +138,8 @@ class BoardBlock:
         """
         真眼与假眼：去根测试。
         移除任一共享节点/资金/指令链，内部闭环是否依然闭合；两眼同根计一眼。
+        [PATCH] 若提供 support_graph 且 loop 含 nodes，则用 2-顶点连通(无割点)严格判定“去根存活”，
+        否则回退原布尔字段 survives_single_node_removal（向后兼容）。
         """
         true_eyes = 0
         false_eyes = 0
@@ -81,7 +147,10 @@ class BoardBlock:
         details = []
         for loop in self.internal_loops:
             root = loop.get("funding_or_authority_root", "unknown")
-            survives_removal = bool(loop.get("survives_single_node_removal", False))
+            if self.support_graph and loop.get("nodes"):
+                survives_removal = is_biconnected(self.support_graph, loop["nodes"])
+            else:
+                survives_removal = bool(loop.get("survives_single_node_removal", False))
             has_local_reflow = bool(loop.get("has_local_reflow", False))
             if survives_removal and has_local_reflow:
                 if root in seen_roots:
@@ -130,13 +199,7 @@ def detect_seven_bad_moves(
 ) -> List[Dict[str, str]]:
     """
     七条恶手自动检测（《可以.docx》第9段第八节）：
-    1. 自填眼位：把唯一备用点/备用资金/可调指标占掉
-    2. 空三角：三个点互不相连、三个互不衔接的试点
-    3. 愚形重复：两个功能相同的子/平台/品牌争同一笔钱
-    4. 送吃：无劫材去争争议接口
-    5. 接不归：救了一块另一块死（过度集中救单个项目）
-    6. 落后手：每步都在应，连续被迫补救
-    7. 贪目失势：抢眼前收益（过早变现土地/税收）失去选择权
+    1. 自填眼位  2. 空三角  3. 愚形重复  4. 送吃  5. 接不归  6. 落后手  7. 贪目失势
     """
     flags = context_flags or {}
     bad_moves: List[Dict[str, str]] = []
