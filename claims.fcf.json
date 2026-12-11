@@ -184,5 +184,17 @@
     "evidence": [
       {"name": "abs_price_pop.json", "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"}
     ]
+  },
+  {
+    "claim_id": "URCAL.official-absprice-2010-2020-panel.2026-12",
+    "statement": "在同一口径(国家统计局年鉴·35个大中城市住宅平均销售价格,元/㎡)下建成2010-2020多年绝对价面板并跑双向FE。",
+    "main_metric": {"name": "years_obtained_same_official_caliber", "direction": "higher_better", "threshold": "≥6 年才可跑双向FE定弹性"},
+    "zero_model": {"type": "other", "definition": "不适用(采集类主张)。已获官方同口径2010年35城；余年份各年鉴表URL在本环境404/换址、python直连被限流,拒绝用不同口径商业数(华经/CRIC/安居客)拼接。", "params": {"years_done": 1, "year_done": 2010, "blocker": "yearbook file scheme changed; index 404"}},
+    "stop_conditions": ["无法以同一官方口径取得≥6年 → 判受阻，不外推"],
+    "research_phase": "Exploratory",
+    "verdict": "受阻",
+    "evidence": [
+      {"name": "abs_price_pop.json", "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"}
+    ]
   }
 ]
