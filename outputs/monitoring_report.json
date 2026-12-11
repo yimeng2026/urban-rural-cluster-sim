@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-11",
+  "pipeline": "v0.1 prototype",
+  "selftest": {
+    "selftest_pass": true,
+    "cases": [
+      {
+        "case": "东城区",
+        "year": 2026,
+        "value": 50.0,
+        "verdict": "reject_suspect",
+        "reasons": [
+          "V1: 与2020锚点70.88偏离29.5%>10%(疑似混列/旧估计)"
+        ],
+        "expected": "reject_suspect",
+        "pass": true
+      },
+      {
+        "case": "东城区",
+        "year": 2025,
+        "value": 70.5,
+        "verdict": "reject_suspect",
+        "reasons": [
+          "V3: 与户籍70.50差<3%——疑似户籍冒充常住"
+        ],
+        "expected": "reject_suspect",
+        "pass": true
+      },
+      {
+        "case": "东城区",
+        "year": 2026,
+        "value": 69.5,
+        "verdict": "accept_third_party",
+        "reasons": [],
+        "expected": "accept_third_party",
+        "pass": true
+      },
+      {
+        "case": "不存在县",
+        "year": 2026,
+        "value": 100.0,
+        "verdict": "reject_suspect",
+        "reasons": [
+          "台账无此县(非隐藏收缩清单成员)——本管道仅服务514县"
+        ],
+        "expected": "reject_suspect",
+        "pass": true
+      }
+    ]
+  },
+  "updates": []
+}
