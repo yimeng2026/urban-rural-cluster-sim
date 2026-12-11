@@ -1,0 +1,2 @@
+city_code,city,year,resident_population_wan,hukou_population_wan,unit,indicator,geography_scope,data_status,interpolated,source_table,source_url,audit_note
+440100,广州,2023,1882.70,1056.61,万人,年末常住人口/户籍人口,全市,官方统计年鉴PDF原表,0,《广州统计年鉴2024》表1-2 行政区域面积和人口密度,http://tjj.gz.gov.cn/attachment/7/7962/7962810/10010720.pdf,直接抽取;历年表未在本轮窗口命中

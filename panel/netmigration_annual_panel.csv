@@ -1,4 +1,5 @@
 city,year,resident,hukou,G,G_rate,census_base_jump,source,source_url
+广州,2023,1882.7,1056.61,826.09,43.88,0,《广州统计年鉴2024》表1-2 行政区域面积和人口密度,http://tjj.gz.gov.cn/attachment/7/7962/7962810/10010720.pdf
 深圳,2010,1037.2,251.03,786.17,75.8,1,《深圳统计年鉴2024》p70 主要指标(中英对照),https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
 深圳,2019,1710.4,494.78,1215.62,71.07,0,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
 深圳,2020,1763.38,514.1,1249.28,70.85,1,《深圳统计年鉴2024》p70,https://tjj.sz.gov.cn/attachment/1/1753/1753097/12061198.pdf
