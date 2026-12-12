@@ -67,3 +67,5 @@ python3 -m unittest discover -s tests -v
 - 新领域接入教程：[`docs/toolkit_quickstart.md`](docs/toolkit_quickstart.md)（以县域教育资源审计为例，六步 30 分钟）
 - 许可：代码 MIT，数据与文档 CC BY 4.0 署名（见 `LICENSE`）；无偿公开模板，供他人申请复用，本人不申请专利、不持权益。
 - 实战检验：14 县试点（覆盖率 71.4%）、两次 AI 农场文拦截、四处双源冲突留痕、一次引擎 bug 回灌发现、一次自我更正。
+
+| [garden-cea](https://github.com/yimeng2026/garden-cea) | 产业园区迁移与城乡模式耦合（算力余热园区等直接相关） |
