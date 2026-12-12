@@ -1,0 +1,11 @@
+{
+  "source": "D:\\表3_各年龄组人口比重_有老年人口的户数_户口登记地在外乡镇街道人口.xlsx",
+  "sha256": "8e1369d8bc42b705b983f11c6e1c8946c26a6698691f9d2745dc76f1cb2a7579",
+  "total_rows": 3364,
+  "county_rows": 2664,
+  "national_check": 188482738,
+  "national_target": 188482738,
+  "match": true,
+  "I2020_total_wan": 26304.1,
+  "note": "P/H单位=万人;户籍H待补后可算G=I−(P−H);2020表3从用户提供的Excel解析,全国合计精确匹配"
+}
