@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMAP · 全国县级推算流出人口地图 G = I −(P − H)</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root{--bg:#0e1420;--card:#171f2e;--line:#2a3550;--tx:#dbe4f5;--dim:#8fa0c0;--acc:#e8b44a;--out:#d9534f;--in:#3fa66b;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--tx);font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
+header{padding:28px 32px 12px;}
+h1{font-size:24px;color:var(--acc);}
+.sub{color:var(--dim);font-size:13px;margin-top:6px;line-height:1.7;}
+.wrap{padding:0 32px 40px;display:grid;grid-template-columns:1fr 340px;gap:18px;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;}
+#map{width:100%;height:640px;}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--dim);margin-top:8px;flex-wrap:wrap;}
+.legend span b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle;}
+.mode{display:flex;gap:8px;margin-bottom:10px;}
+.mode button{background:#202a40;border:1px solid var(--line);color:var(--tx);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;}
+.mode button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:bold;}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.kpi div{background:#111927;border:1px solid var(--line);border-radius:8px;padding:10px;}
+.kpi b{font-size:20px;color:var(--acc);display:block;}
+.kpi span{font-size:11px;color:var(--dim);}
+.top h3{font-size:14px;color:var(--acc);margin:10px 0 6px;}
+.top ol{list-style:none;}
+.top li{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px dashed #22304a;}
+.top li em{font-style:normal;color:var(--dim);font-size:11px;}
+.top li b{color:var(--out);}
+.note{font-size:11px;color:var(--dim);line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);}
+footer{padding:16px 32px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);line-height:1.8;}
+</style>
+</head>
+<body>
+<header>
+<h1>GMAP · 全国县级推算流出人口地图</h1>
+<div class="sub">G = I −(P − H)：本县户籍人口中现居住于其他县级单元的人数（户籍在外人口存量）。圆越大 = 流出越深；绿色 = 户籍在外为负（强净流入口径）。悬空数据：七普分县迁入表 I × 七普常住 P × 县域统计年鉴户籍 H（原始 sheet，SHA256 溯源）。<br>
+质量纪律：89 县 H 疑似常住人口复制、48 县疑似列错位已剔除；29 同名县以"迁入 ≤ 常住"约束还原配对。数据：<b>docs/assets/gmap_data.json</b>（2,146 县）。</div>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <div class="mode">
+      <button class="on" data-mode="g">2020 户籍在外存量</button>
+      <button data-mode="d">十年变化 ΔG</button>
+      <button data-mode="r">流出强度 G/常住%</button>
+    </div>
+    <div id="map"></div>
+    <div class="legend">
+      <span><b style="background:#d9534f"></b>流出（G&gt;0）</span>
+      <span><b style="background:#3fa66b"></b>净流入口径（G≤0）</span>
+      <span>半径 ∝ √|值|，最大 = 固始县 78.1 万</span>
+    </div>
+  </div>
+  <div class="panel top">
+    <div class="kpi">
+      <div><b>2,146</b><span>县入图（干净样本 1,991）</span></div>
+      <div><b>2.39 亿</b><span>2020 户籍在外合计</span></div>
+      <div><b>1.28 → 2.39 亿</b><span>2010 → 2020（+87%）</span></div>
+      <div><b>1,514</b><span>两期可比县</span></div>
+    </div>
+    <h3>2020 户籍在外 TOP10</h3>
+    <ol id="topList"></ol>
+    <h3>十年恶化 TOP8（ΔG）</h3>
+    <ol id="dList"></ol>
+    <div class="note">
+      验证：① 与政府年鉴面板 19 条重叠，中位偏差 0.00%；② 《中国人口和就业统计年鉴 2021》11 核验点 10 个 &lt;0.6%；③ 雷州 59.25 万与湛江年鉴独立管线精确一致。<br><br>
+      数据文件：outputs/G_county_2020_v3_syH.csv · outputs/G_county_2010_v1_syH.csv · outputs/G_county_2010_2020_delta.csv · panel/H_panel_raw_2010_2020.csv。可复算脚本 scripts/。论文九（全国版）papers/paper9_G_outflow.docx。
+    </div>
+  </div>
+</div>
+<footer>
+urban-rural-cluster-sim · 乔瀚 · 2026-12 · github.com/yimeng2026/urban-rural-cluster-sim · G 为"含自然增长的户籍在外存量"，区划变更县跨期比较需对应修正。
+</footer>
+<script>
+let DATA=[],chart,mode='g';
+fetch('docs/assets/gmap_data.json').then(r=>r.json()).then(j=>{DATA=j;init();});
+function val(d){
+  if(mode==='g') return d.g;
+  if(mode==='d') return d.d;
+  if(mode==='r') return (d.g!=null&&d.pop)?d.g/d.pop*100:null;
+}
+function init(){
+  chart=echarts.init(document.getElementById('map'));
+  document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.mode;render();});
+  const top10=[...DATA].filter(d=>d.g>0).sort((a,b)=>b.g-a.g).slice(0,10);
+  document.getElementById('topList').innerHTML=top10.map((d,i)=>`<li><em>${i+1} ${d.n}（${d.p}）</em><b>${d.g.toFixed(1)} 万</b></li>`).join('');
+  const dtop=[...DATA].filter(d=>d.d!=null).sort((a,b)=>b.d-a.d).slice(0,8);
+  document.getElementById('dList').innerHTML=dtop.map((d,i)=>`<li><em>${i+1} ${d.n}（${d.p}）</em><b>+${d.d.toFixed(1)}</b></li>`).join('');
+  fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json').then(r=>r.json()).then(geo=>{
+    echarts.registerMap('china',geo);render();
+  }).catch(()=>{render(nullGeo());});
+}
+function nullGeo(){return null;}
+function render(){
+  const pts=DATA.filter(d=>val(d)!=null).map(d=>({name:d.n,value:[d.lng||0,0,d.val||0],data:d}));
+  // lng/lat stored? rebuild
+  const points=DATA.filter(d=>val(d)!=null).map(d=>({name:d.n,value:[d.lng, d.lat||34, val(d)],data:d}));
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{formatter:p=>{const d=p.data.data;return `<b>${d.n}</b>（${d.p}·${d.c}）<br>常住 ${d.pop} 万 · 户籍 ${d.h} 万<br>户籍在外 G = <b>${d.g!=null?d.g.toFixed(2):'—'} 万</b>${d.d!=null?`<br>十年 ΔG = ${d.d>0?'+':''}${d.d.toFixed(2)} 万`:''}`;}},
+    geo:{map:'china',roam:true,itemStyle:{areaColor:'#131b2b',borderColor:'#2a3550'},emphasis:{label:{show:false}}},
+    series:[{
+      type:'scatter',coordinateSystem:'geo',
+      data:points,
+      symbolSize:v=>Math.min(3+Math.sqrt(Math.abs(v.value[2]))*3.2,34),
+      itemStyle:{color:p=>p.value[2]>0?'#d9534f':'#3fa66b',opacity:0.82,borderColor:'rgba(255,255,255,0.4)',borderWidth:0.4},
+      emphasis:{scale:1.4}
+    }],
+    visualMap:{show:false,min:-1,max:1,inRange:{color:['#3fa66b','#d9534f']}}
+  });
+}
+window.addEventListener('resize',()=>chart&&chart.resize());
+</script>
+</body>
+</html>
