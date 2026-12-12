@@ -1,0 +1,10 @@
+{
+  "source": "数研Lab 中国县域统计年鉴面板2000-2021 原始数据sheet(仅原始,插值sheet未用)",
+  "sha256_16": "69a65b63daee77d7",
+  "rows": 5442,
+  "y2010_counties": 2684,
+  "y2020_counties": 2685,
+  "missing_H_2010": 207,
+  "missing_H_2020": 317,
+  "overlap_with_county_H_panel": 44
+}
