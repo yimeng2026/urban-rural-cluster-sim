@@ -1,1228 +1,1295 @@
 [
-  {
-    "claim_id": "URCAL.damped-trend-beats-null.2026-12",
-    "statement": "在世界银行 265 国 1990-2022 城市化面板上，对留出国家以『衰减趋势(damping=0.90)』预测 urban% 的 5 年期 MAE 低于 drift 与 persistence 两个天真基线。",
-    "main_metric": {
-      "name": "heldout_MAE_urbanpct_5y",
-      "direction": "lower_better",
-      "threshold": "< 0.48 (drift) 且 < 1.02 (persistence)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "drift: y_last + slope*Δt；persistence: y_last。与 garden-forecast-null 同口径。",
-      "params": {
-        "drift_mae": 0.48,
-        "persistence_mae": 1.02,
-        "mean_mae": 5.88
-      }
-    },
-    "stop_conditions": [
-      "留出国家数 < 50",
-      "damping 网格最优未显著优于 damp=1",
-      "MAE 单位与主张不一致"
+ {
+  "claim_id": "URCAL.damped-trend-beats-null.2026-12",
+  "statement": "在世界银行 265 国 1990-2022 城市化面板上，对留出国家以『衰减趋势(damping=0.90)』预测 urban% 的 5 年期 MAE 低于 drift 与 persistence 两个天真基线。",
+  "main_metric": {
+   "name": "heldout_MAE_urbanpct_5y",
+   "direction": "lower_better",
+   "threshold": "< 0.48 (drift) 且 < 1.02 (persistence)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "drift: y_last + slope*Δt；persistence: y_last。与 garden-forecast-null 同口径。",
+   "params": {
+    "drift_mae": 0.48,
+    "persistence_mae": 1.02,
+    "mean_mae": 5.88
+   }
+  },
+  "stop_conditions": [
+   "留出国家数 < 50",
+   "damping 网格最优未显著优于 damp=1",
+   "MAE 单位与主张不一致"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "calibration_params.json",
+    "sha256": "4317ec0b46d286ab6fb0761d8d2cbab49ff6e1dfd25affab5db93c02eaef35a1"
+   },
+   {
+    "name": "calibration_stage.json",
+    "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"
+   },
+   {
+    "name": "urban_pct.json",
+    "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.logistic-level-forecast.FAIL.2026-12",
+  "statement": "用单曲线时间 logistic 外推 urban% 的 5 年期水平，能在留出集上打败天真基线。",
+  "main_metric": {
+   "name": "heldout_MAE_urbanpct_5y",
+   "direction": "lower_better",
+   "threshold": "< 0.48 (drift)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "drift 与 persistence 基线；logistic 实测 MAE=1.43。",
+   "params": {
+    "logistic_mea": 1.43,
+    "drift_mae": 0.48
+   }
+  },
+  "stop_conditions": [
+   "留出国家数 < 50"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "calibration_params.json",
+    "sha256": "4317ec0b46d286ab6fb0761d8d2cbab49ff6e1dfd25affab5db93c02eaef35a1"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.stage-deceleration.2026-12",
+  "statement": "城市人口年增速随城市化率单调下降；以 urban_pct 作阶段变量回归，相较常数基率显著降低预测误差（方向稳健，幅度中等）。",
+  "main_metric": {
+   "name": "extra_variance_explained_pct_over_base_rate",
+   "direction": "higher_better",
+   "threshold": "> 0（RMSE 2.057 < 基率 2.195，+6.3%）"
+  },
+  "zero_model": {
+   "type": "matched_random",
+   "definition": "零模型=用全局平均增速(常数)预测每国城市人口增速。",
+   "params": {
+    "slope": -0.0347,
+    "linear_R2": 0.122,
+    "N": 8389,
+    "mature_turnover_urban_pct": 88.7
+   }
+  },
+  "stop_conditions": [
+   "斜率符号非负",
+   "RMSE 不优于常数基率"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "calibration_stage.json",
+    "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"
+   },
+   {
+    "name": "urban_pct.json",
+    "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.china-damped-trend-holdout.2026-12",
+  "statement": "用中国本国真实城乡序列(1949-2021, Kaggle)，train≤2013 预测 2014-2021 urban%，damped-trend 的 MAE 低于 drift 与 persistence。",
+  "main_metric": {
+   "name": "china_heldout8y_MAE_urbanpct",
+   "direction": "lower_better",
+   "threshold": "< 0.62 (drift) 且 < 6.13 (persistence)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "drift 与 persistence 天真基线，同口径 8 年留出。",
+   "params": {
+    "damped_trend_mae": 0.23,
+    "drift_mae": 0.62,
+    "persistence_mae": 6.13
+   }
+  },
+  "stop_conditions": [
+   "留出年数 < 4",
+   "MAE 不优于 drift"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "china_calibration.json",
+    "sha256": "1483712c4d056be272ad3729710a7d7167cb37f49e2354e0dacf2b7086cb8259"
+   },
+   {
+    "name": "Chinas Population En.csv",
+    "sha256": "d6a271bcf2d102b9b2f85cbcce5d162be9dc27c7af7fb531de3ecc0abcd5c213"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.china-logistic-degenerate.FAIL.2026-12",
+  "statement": "对中国未饱和的城市化用单曲线 logistic 做 8 年水平外推可打败天真基线。",
+  "main_metric": {
+   "name": "china_heldout8y_MAE_urbanpct",
+   "direction": "lower_better",
+   "threshold": "< 0.62 (drift)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "drift 基线；logistic 实测 MAE=2.71，且饱和上限 L 拟合为 9.6e6%（不可辨识）。",
+   "params": {
+    "logistic_mae": 2.71,
+    "L_unidentifiable": true
+   }
+  },
+  "stop_conditions": [
+   "L 参数落在 [0,100] 之外即判结构失效"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "china_calibration.json",
+    "sha256": "1483712c4d056be272ad3729710a7d7167cb37f49e2354e0dacf2b7086cb8259"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.regime-switch-nested.2026-12",
+  "statement": "265 国 10 年视距、内层调参→外层留出的机制切换(regime-switch)预测 urban%，MAE 低于最佳天真基线（但不优于 damped-trend）。",
+  "main_metric": {
+   "name": "nested_heldout_MAE_urbanpct_10y",
+   "direction": "lower_better",
+   "threshold": "< 1.071 (drift)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "drift 1.071 / persistence 2.052；damped_trend 1.009。调参在 inner(2007-11)，评估在 outer(2012-22)，防泄露。",
+   "params": {
+    "nested_mae": 1.03,
+    "testset_tuned_optimistic": 0.987,
+    "beats_damped_trend": false
+   }
+  },
+  "stop_conditions": [
+   "内层网格最优在外层不优于 best naive"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "regime_validation.json",
+    "sha256": "9d55634ae132da3a1535fd7deb66aaf51310bacdeaab67d1f19c26ebd4a063eb"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.china-prefecture-bayes-inversion.2026-12",
+  "statement": "用 leiii/census(MIT) 七普/六普 358 个地级市面板，仅以2010特征(城市化率/年龄结构/户规模/性别比/老龄化增量)训练收缩分类器，5折留出 AUC/acc 高于基率零模型。",
+  "main_metric": {
+   "name": "shrink_classifier_holdout_acc",
+   "direction": "higher_better",
+   "threshold": "> 0.564 (base-rate 零模型)，且 AUC>0.7"
+  },
+  "zero_model": {
+   "type": "matched_random",
+   "definition": "零模型=按样本收缩基率(43.6%)做多数类预测的准确率0.564；另用随机基率。5折留出，特征标准化在折内进行。",
+   "params": {
+    "auc": 0.872,
+    "acc": 0.796,
+    "base_rate_acc": 0.564,
+    "N": 358
+   }
+  },
+  "stop_conditions": [
+   "留出 acc ≤ 基率零模型",
+   "特征在折外造成泄露"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "china_prefecture_inversion.json",
+    "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"
+   },
+   {
+    "name": "census_city_2010-2020_v1.csv",
+    "sha256": "cef8ba063a7cda6f6eed99cd71cfa18aeed2ef09bc517a514810df874e99913a"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.china-siphon-by-distance.NULL.2026-12",
+  "statement": "地级市人口增长可用『到最近≥1.5×更强城市的距离×势差』线性解释（即城市层面虹吸的距离效应）。",
+  "main_metric": {
+   "name": "siphon_regression_R2",
+   "direction": "higher_better",
+   "threshold": "> 0.05 视为成立"
+  },
+  "zero_model": {
+   "type": "matched_random",
+   "definition": "零模型=无距离信号(仅截距)。实测 R2=0.003，距离代理在城市聚合口径不成立。",
+   "params": {
+    "R2": 0.003,
+    "coef_invdist_x_gap": -32.92,
+    "N": 355
+   }
+  },
+  "stop_conditions": [
+   "R2 < 0.05 判为方向未确立/近似零"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "china_prefecture_inversion.json",
+    "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.china-aging-growth-posterior.2026-12",
+  "statement": "以 emcee MCMC 后验估计中国地级市 2010-2020 人口增长对『老龄化增量』的标准化回归系数，其后验 95% CrI 排除 0 且为负。",
+  "main_metric": {
+   "name": "z_aging_delta_posterior_upper",
+   "direction": "lower_better",
+   "threshold": "95% CrI 上界 < 0（实测上界 −9.99）"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "零模型=系数为 0（老龄化不影响人口增长）；后验均值 −10.91，CrI [−11.83, −9.99] 不含 0。",
+   "params": {
+    "posterior_mean": -10.909,
+    "ci95": [
+     -11.827,
+     -9.99
     ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "calibration_params.json",
-        "sha256": "4317ec0b46d286ab6fb0761d8d2cbab49ff6e1dfd25affab5db93c02eaef35a1"
-      },
-      {
-        "name": "calibration_stage.json",
-        "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"
-      },
-      {
-        "name": "urban_pct.json",
-        "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"
-      }
+    "N": 334
+   }
+  },
+  "stop_conditions": [
+   "后验 CrI 覆盖 0",
+   "MCMC 未收敛(采样<500)"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "bayes_posteriors.json",
+    "sha256": "7d135809e33a35b7ca3739e8be7d222d3a97b807cced351d5ffffd3bf04c7c89"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.china-siphon-by-traveltime-direction.2026-12",
+  "statement": "用真实铁路耗时(malin84/transportation_networks_of_china, JIE2024)替换直线距离后，'到最近≥1.5×更大城市的可达性'与2010-2020人口增长呈弱负相关(越可达→增长越低=虹吸方向)，且解释力优于直线距离。",
+  "main_metric": {
+   "name": "corr_growth_vs_invRailTime",
+   "direction": "lower_better",
+   "threshold": "< 0（虹吸方向；实测 rail −0.107 / road −0.105）"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "零模型=直线距离代理(前测 R2=0.003)；真实耗时 R2 升到 0.024(rail)/0.037(road)，方向转为负且与虹吸一致。",
+   "params": {
+    "rail_R2": 0.024,
+    "road_R2": 0.037,
+    "corr_rail": -0.107,
+    "straight_line_R2": 0.003,
+    "n": 252
+   }
+  },
+  "stop_conditions": [
+   "真实耗时 R2 ≤ 直线距离 0.003",
+   "相关符号为正(溢出而非虹吸)"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "traffic_siphon.json",
+    "sha256": "23c23fe49d53d50d47eaeac718401784ca58eca0e4c75e2f77535ac6dafdb7a3"
+   },
+   {
+    "name": "time_cost_prefecture_pair_rail_pass.csv",
+    "sha256": "a19a2be7f0db4e860a4799a4aa3d336861031ec86fe0cd08194c104e5a629d4d"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.eco-comp-H-le-T.2026-12",
+  "statement": "对 5 个跨省流域横向生态补偿公开协议结构化后可见：多数首轮协议年限 H≈3 年、普遍 ≤ 水质/面源修复期 T(约3-10年)，印证模型'H<T=结构性将断陷阱'；延长 H(新安江延到5年+自动结算)是成功样板。",
+  "main_metric": {
+   "name": "share_first_round_le_3yr_pct",
+   "direction": "higher_better",
+   "threshold": "> 50%（实测 80% 首轮≤3年；仅 20% 有自动结算）"
+  },
+  "zero_model": {
+   "type": "matched_literature",
+   "definition": "零模型=协议年限与修复期无关；实为 H≤T 普遍，仅新安江后续延长。",
+   "params": {
+    "median_first_round_yr": 3,
+    "auto_settle_share_pct": 20.0,
+    "basins": 5
+   }
+  },
+  "stop_conditions": [
+   "首轮年限中位数 ≥ 修复期下限",
+   "出资/年限口径互相矛盾无法结构化"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "eco_comp.json",
+    "sha256": "3e6469f50e929119d61669a7e7ad0bcae57cbc7fb3f37c5dad362bb6d80b4c5d"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.county-shrink-acceleration.2026-12",
+  "statement": "用《六期人口普查区县级数据》+leiii 2020 构建 n=2388 县三/四点面板：县级人口收缩基率由 2000-2010 的 41.2% 升到 2010-2020 的 57.3%，中位增速由 +2.76% 转 −2.54%（收缩在加速、阶段减速被三点实测）。",
+  "main_metric": {
+   "name": "shrink_base_rate_2010_2020_minus_2000_2010_pct",
+   "direction": "higher_better",
+   "threshold": "> 0（实测 +16.1pct；增速差 −5.30pct）"
+  },
+  "zero_model": {
+   "type": "matched_random",
+   "definition": "零模型=两个十年收缩基率相同(无加速)；join 经 2010 一致性校验(中位比1.000,corr0.866)。",
+   "params": {
+    "base_2000_10": 41.2,
+    "base_2010_20": 57.3,
+    "n": 2388
+   }
+  },
+  "stop_conditions": [
+   "join 2010 一致性 corr<0.5",
+   "后一十年收缩率不升"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "county_panel.json",
+    "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.prior-growth-no-persistence.NULL.2026-12",
+  "statement": "县的前一十年人口增长可延续预测后一十年增长/收缩（把历史增长加入收缩分类器显著提升留出 AUC）。",
+  "main_metric": {
+   "name": "classifier_auc_gain_from_prior_growth",
+   "direction": "higher_better",
+   "threshold": "> 0.02 视为有用"
+  },
+  "zero_model": {
+   "type": "matched_random",
+   "definition": "零模型=仅用老龄化(AUC0.836)；加入2000-2010增长后 AUC0.838，仅+0.002；跨十年增长 corr=0.141。",
+   "params": {
+    "auc_aging": 0.836,
+    "auc_both": 0.838,
+    "delta": 0.002,
+    "persistence_corr": 0.141
+   }
+  },
+  "stop_conditions": [
+   "加入历史特征后 AUC 提升 < 0.02"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "county_panel.json",
+    "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.rent-absolute-exclusion-insufficient.2026-12",
+  "statement": "用可追溯的真实绝对租金(中原6城核心区2010-2013,元/㎡·月)即可检验'租金↑挤出本地人口'。",
+  "main_metric": {
+   "name": "usable_city_year_observations_for_FE_panel",
+   "direction": "higher_better",
+   "threshold": "≥30城×≥6年 才可跑双向FE下结论；现仅6城×4年且核心區口径"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "脚手架：面板就绪即自动跑两向FE+HC0；当前样本不足拒绝下因果结论。n=6 corr(租金涨,人口增)=-0.286 且6城皆强流入城市,非挤出检验。",
+   "params": {
+    "cities": 6,
+    "years": 4,
+    "coverage": "core_area",
+    "corr": -0.286
+   }
+  },
+  "stop_conditions": [
+   "城市<30 或 年<6 判证据不足，不外推"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "rent_panel_pilot.json",
+    "sha256": "3d0822fb8ad2786ed05531b1828d1b4bf96d97ec0a6fa76616cf507ef5c5bc68"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.official-absprice-no-crowdout.2026-12",
+  "statement": "用国家统计局《中国统计年鉴2011》表5-43的35个大中城市2010年住宅平均销售价格(真实绝对值,元/㎡)对2010-2020人口增长回归，验证'高房价挤出人口'。",
+  "main_metric": {
+   "name": "corr_absprice_vs_popgrowth",
+   "direction": "lower_better",
+   "threshold": "若为'挤出'应显著为负；实测 corr=+0.204(正)、R2≈0.04 → 不支持城市级挤出"
+  },
+  "zero_model": {
+   "type": "matched_random",
+   "definition": "零模型=价格与后续人口增长无关(corr=0)；实测+0.204,弱正,高价城市反而多为强流入。",
+   "params": {
+    "n": 35,
+    "corr": 0.204,
+    "R2_logprice": 0.023,
+    "price_range_yuan": [
+     3196,
+     18954
     ]
+   }
   },
-  {
-    "claim_id": "URCAL.logistic-level-forecast.FAIL.2026-12",
-    "statement": "用单曲线时间 logistic 外推 urban% 的 5 年期水平，能在留出集上打败天真基线。",
-    "main_metric": {
-      "name": "heldout_MAE_urbanpct_5y",
-      "direction": "lower_better",
-      "threshold": "< 0.48 (drift)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "drift 与 persistence 基线；logistic 实测 MAE=1.43。",
-      "params": {
-        "logistic_mea": 1.43,
-        "drift_mae": 0.48
-      }
-    },
-    "stop_conditions": [
-      "留出国家数 < 50"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "未通过",
-    "evidence": [
-      {
-        "name": "calibration_params.json",
-        "sha256": "4317ec0b46d286ab6fb0761d8d2cbab49ff6e1dfd25affab5db93c02eaef35a1"
-      }
+  "stop_conditions": [
+   "样本<30城",
+   "价格非官方绝对值(用了指数/倒推)"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "abs_price_pop.json",
+    "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.official-absprice-2010-2020-panel.2026-12",
+  "statement": "在同一口径(国家统计局年鉴·35个大中城市住宅平均销售价格,元/㎡)下建成2010-2020多年绝对价面板并跑双向FE。",
+  "main_metric": {
+   "name": "years_obtained_same_official_caliber",
+   "direction": "higher_better",
+   "threshold": "≥6 年才可跑双向FE定弹性"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "不适用(采集类主张)。已获官方同口径2010年35城；余年份各年鉴表URL在本环境404/换址、python直连被限流,拒绝用不同口径商业数(华经/CRIC/安居客)拼接。",
+   "params": {
+    "years_done": 1,
+    "year_done": 2010,
+    "blocker": "yearbook file scheme changed; index 404"
+   }
+  },
+  "stop_conditions": [
+   "无法以同一官方口径取得≥6年 → 判受阻，不外推"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "受阻",
+  "evidence": [
+   {
+    "name": "abs_price_pop.json",
+    "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.price-elasticity-not-crowdout.2026-12",
+  "statement": "两期城市面板(35城×2期,官方年鉴绝对住宅价2004/2010 + 真实常住增长)：城市聚类SE 下 ln(滞后房价)对ln(1+人口增长)的弹性为正，不支持'高价挤出人口'。",
+  "main_metric": {
+   "name": "beta_lnPrice_cityFE",
+   "direction": "higher_better",
+   "threshold": "挤出需 β<0；实测 CityFE +0.019、Two-way +0.023(均正,显著)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "零模型=β=0(价与人口流动无关)；Pooled +0.026不显著, City/Two-way 显著为正→价与流入同向(需求拉动)。T=2短面板,非因果。",
+   "params": {
+    "pooled": 0.026,
+    "cityFE": 0.019,
+    "twoWay": 0.023,
+    "twoWay_t": 8.64,
+    "obs": 70,
+    "clusters": 35
+   }
+  },
+  "stop_conditions": [
+   "多年面板未就绪即不下因果结论",
+   "SE因T=2被低估需标注"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "price_elasticity.json",
+    "sha256": "6dacff89c8d0f87e5e7b0005046df049178d733db3ae56957818ea45da585392"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.user-panel-elasticity.2026-12",
+  "statement": "在用户提供的 35city_price_panel.csv 上填充真实人口 outcome_y 并估计价格弹性：城市/双向固定效应下 β 显著为正，否定'高价挤出人口'。",
+  "main_metric": {
+   "name": "beta_lnPrice_twoWayFE",
+   "direction": "higher_better",
+   "threshold": "挤出需 β<0；实测 twoWay +0.0245(t=9.89)、cityFE +0.019(t=4.35) 为正"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "零模型=β=0；pooled +0.030 不显著, FE 显著为正。Y=ln常住十年人口增长(cityinfo+leiii真实,无插值); X=官方年鉴绝对价。",
+   "params": {
+    "pooled": 0.0299,
+    "cityFE": 0.0188,
+    "twoWay": 0.0245,
+    "obs": 75,
+    "cities": 35
+   }
+  },
+  "stop_conditions": [
+   "outcome_y 若缺失不得插值填充",
+   "years<2 或 cities<15 不下结论"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "price_panel_filled_results.json",
+    "sha256": "429b4b7a09141e060646d9f8ec7b6d46a85e6d8440448d8f8d117e0ed35a7988"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.multiyear-absprice-indicative.2026-12",
+  "statement": "35城多年官方年鉴绝对住宅价(2004,2006-2011,经区间+同比跳变门禁,242观测)对真实人口增长弹性为正,与两期一致,指示性否定高价挤出。",
+  "main_metric": {
+   "name": "beta_lnPrice_twoWayFE",
+   "direction": "higher_better",
+   "threshold": "挤出需β<0;实测+0.029(t=21.7)为正"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "零模型β=0; Pooled+0.055/CityFE+0.027/Two-way+0.029,FE显著为正。HTML行读取有错位风险,门禁剔除可疑单元格,仍属指示性。",
+   "params": {
+    "pooled": 0.0546,
+    "cityFE": 0.0273,
+    "twoWay": 0.0288,
+    "obs": 242,
+    "cities": 35
+   }
+  },
+  "stop_conditions": [
+   "单元格越界/跳变即置空",
+   "定性结论与两期相反时不采信"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "price_multiyear_gated.json",
+    "sha256": "f25c16319be42824db2ce03e43ee52e535694b7dc8fd5d0a095c408346002573"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.final-absprice-panel-positive.2026-12",
+  "statement": "程序化解析官方年鉴HTML(2006-2011)住宅均价+2004,配真实常住人口,城市聚类FE弹性为正,否定高价挤出人口。",
+  "main_metric": {
+   "name": "beta_lnPrice_twoWayFE",
+   "direction": "higher_better",
+   "threshold": "挤出需β<0;实测twoWay+0.0288(t=22.0)、cityFE+0.0274(t=15.2)为正"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "β=0;解析值与用户CNRDS北京样本逐年完全吻合(7375/10661/11648/13224/17151/15518)。237观测/7年/35城,区间+跳变门禁剔8可疑单元。常住十年Y(无户籍→非净迁移流量),关联非因果。",
+   "params": {
+    "pooled": 0.0524,
+    "cityFE": 0.0274,
+    "twoWay": 0.0288,
+    "obs": 237,
+    "years": 7
+   }
+  },
+  "stop_conditions": [
+   "解析与已知样本不符",
+   "单元格越界/跳变置空"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "price_panel_FINAL.json",
+    "sha256": "9e12b178ef81c37a6e691cfb32170e1f85c4abcb3a0d6102ccffe73c4446c981"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.netmigration-causal-awaiting-file.2026-12",
+  "statement": "净迁移(常住−户籍)对房价的因果弹性(双向FE+滞后+事件研究,城市聚类SE)已就绪并自检通过,待图灵数据/数研Lab原始版人口Excel上传即可运行。",
+  "main_metric": {
+   "name": "pipeline_ready_and_original_only",
+   "direction": "higher_better",
+   "threshold": "仅用imputed=0原始观测、scope一致城市;缺文件则不产出数值(不编)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "不适用(采集前置)。已验证:剔除imputed行/不一致scope、G=常住-户籍、双向FE聚类SE;合成自检通过。真实人口文件为登录付费,本机取不到。",
+   "params": {
+    "selftest_ok": true,
+    "min_cities": 20,
+    "min_years": 5
+   }
+  },
+  "stop_conditions": [
+   "人口文件未交付则维持受阻,不臆造人口值"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "受阻",
+  "evidence": []
+ },
+ {
+  "claim_id": "URCAL.netmigration-stock-gap-positive.2026-12",
+  "statement": "图灵数据原始sheet常住2010(普查)-户籍2010(原始)构成的净占位差G对ln(2010官方绝对价)回归为正,支持高房价城市吸引净迁入而非挤出。",
+  "main_metric": {
+   "name": "corr_lnPrice_G2010",
+   "direction": "higher_better",
+   "threshold": "挤出需为负;实测+0.743(β=+373,t=4.98,R2=0.55)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "零模型=价格与净占位差无关(corr0);全用原始/普查值(常住2010普查、户籍图灵原始),无插补。",
+   "params": {
+    "beta": 373.4,
+    "t": 4.98,
+    "R2": 0.55,
+    "corr": 0.743,
+    "n": 35
+   }
+  },
+  "stop_conditions": [
+   "使用线性插值/ARIMA常住则作废",
+   "n<15不下结论"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "netmigration_findings.json",
+    "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.huanggang-annual-netmigration.2026-12",
+  "statement": "以黄冈统计年鉴2023/2024原表常住(2007-2023,用户提供)+图灵原始户籍构建年度净迁移存量差G=常住-户籍：G由2007年-64.3万深化至2021年-146.2万(净流出加深81.9万),验证管线并产出真实单城年度净迁移序列。",
+  "main_metric": {
+   "name": "G_deepening_wan_2007_to_2021",
+   "direction": "higher_better",
+   "threshold": "劳务输出城市应为深度负且扩大;实测-64.3→-146.2(中位-115,约-18%常住)"
+  },
+  "zero_model": {
+   "type": "matched_literature",
+   "definition": "外部锚=黄冈为典型劳务输出市,净差应深负;实测一致。普查基准跳变年(2010/2020)标记census_base_jump=1不作流量解读。",
+   "params": {
+    "median_G": -115.0,
+    "years": 15,
+    "census_jumps": [
+     2010,
+     2020
     ]
+   }
   },
-  {
-    "claim_id": "URCAL.stage-deceleration.2026-12",
-    "statement": "城市人口年增速随城市化率单调下降；以 urban_pct 作阶段变量回归，相较常数基率显著降低预测误差（方向稳健，幅度中等）。",
-    "main_metric": {
-      "name": "extra_variance_explained_pct_over_base_rate",
-      "direction": "higher_better",
-      "threshold": "> 0（RMSE 2.057 < 基率 2.195，+6.3%）"
-    },
-    "zero_model": {
-      "type": "matched_random",
-      "definition": "零模型=用全局平均增速(常数)预测每国城市人口增速。",
-      "params": {
-        "slope": -0.0347,
-        "linear_R2": 0.122,
-        "N": 8389,
-        "mature_turnover_urban_pct": 88.7
-      }
-    },
-    "stop_conditions": [
-      "斜率符号非负",
-      "RMSE 不优于常数基率"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "calibration_stage.json",
-        "sha256": "0e425b42d6fda35ca7c79e81622a2933ce20b0082d34130e46d057b4b63b122b"
-      },
-      {
-        "name": "urban_pct.json",
-        "sha256": "9776a41dbaef3a2122ea586a907d23be06bf20c3e0d8f6a64d6b8a8a319e1fd9"
-      }
+  "stop_conditions": [
+   "单城不可用于35城弹性",
+   "常住序列必须年鉴原表转录(非插补)"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "huanggang_netmigration_test.json",
+    "sha256": "17e519123155a3653634cfe77fe4778397f79de6052dab6dadf8595ab09bc5d2"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.huanggang-pdf-audit-extended.2026-12",
+  "statement": "对用户黄冈转录做官方PDF独立审计：发现2处转录误差(2013:625.19→官方624.19; 2015:629.10→627.60)，其余15年全吻合；并从PDF新增2000-2006七年→序列扩至2000-2023(24年)。",
+  "main_metric": {
+   "name": "G_deepening_wan_2000_to_2022",
+   "direction": "higher_better",
+   "threshold": "劳务输出市应深负且扩大;实测-59.6→-142.7(深化83.1万,中位-104.5,最深2021 -146.4)"
+  },
+  "zero_model": {
+   "type": "matched_literature",
+   "definition": "外部锚=黄冈劳务输出市;六普/七普基准调整造成台阶(2009 -71→2011 -125; 2019 -104.5→2020 -146.2),已标记不当作流量。",
+   "params": {
+    "user_errors": 2,
+    "added_years": 7,
+    "years_total": 24,
+    "obs_panel": 22
+   }
+  },
+  "stop_conditions": [
+   "转录必须与官方PDF逐值审计后方可入库"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "huanggang_audited.json",
+    "sha256": "3fef44a61500a87c125752679bfd4dece0642b714a6e8ae19500a6931d87fa0d"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.inflow-tier-elasticity-prelim.2026-12",
+  "statement": "流入型城市(n=7)内部:净迁移率对ln(2010官方绝对价)弹性为正且显著,G_rate(%)~lnP β=+34.34(t=4.82,R2=0.74,corr=+0.72)。",
+  "main_metric": {
+   "name": "beta_Grate_on_lnP",
+   "direction": "higher_better",
+   "threshold": "挤出需为负;实测+34.34(房价高1%→净迁入率高约0.34pp)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "β=0;城市聚类HC0-式稳健SE。n=7小样本,Exploratory;黄冈(流出型)不在35城房价表内未含,分型对比斜率待补。",
+   "params": {
+    "beta": 34.34,
+    "t": 4.82,
+    "R2": 0.74,
+    "n": 7,
+    "cities": [
+     "深圳",
+     "广州",
+     "武汉",
+     "成都",
+     "宁波",
+     "南京",
+     "哈尔滨"
     ]
+   }
   },
-  {
-    "claim_id": "URCAL.china-damped-trend-holdout.2026-12",
-    "statement": "用中国本国真实城乡序列(1949-2021, Kaggle)，train≤2013 预测 2014-2021 urban%，damped-trend 的 MAE 低于 drift 与 persistence。",
-    "main_metric": {
-      "name": "china_heldout8y_MAE_urbanpct",
-      "direction": "lower_better",
-      "threshold": "< 0.62 (drift) 且 < 6.13 (persistence)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "drift 与 persistence 天真基线，同口径 8 年留出。",
-      "params": {
-        "damped_trend_mae": 0.23,
-        "drift_mae": 0.62,
-        "persistence_mae": 6.13
-      }
-    },
-    "stop_conditions": [
-      "留出年数 < 4",
-      "MAE 不优于 drift"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "china_calibration.json",
-        "sha256": "1483712c4d056be272ad3729710a7d7167cb37f49e2354e0dacf2b7086cb8259"
-      },
-      {
-        "name": "Chinas Population En.csv",
-        "sha256": "d6a271bcf2d102b9b2f85cbcce5d162be9dc27c7af7fb531de3ecc0abcd5c213"
-      }
-    ]
+  "stop_conditions": [
+   "n<6不下结论",
+   "与35城普查口径方向相反时需复核"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "typed_elasticity_prelim.json",
+    "sha256": "02d5de7bfc18611c334032bca7a61fdcf06e9e3642e564bce228f1f2c846cef5"
+   }
+  ]
+ },
+ {
+  "claim_id": "URCAL.formal-elasticity-positive.2026-12",
+  "statement": "12城横截面(11流入+1流出)HC0稳健估计:净迁移率对ln(2010官方绝对价)弹性β=+32.76(t=3.36),剔除京沪后+38.05(t=3.67),水平值+590.6万(t=4.30)——四种设定方向一致为正且显著。",
+  "main_metric": {
+   "name": "beta_Grate_on_lnP_full_sample",
+   "direction": "higher_better",
+   "threshold": "挤出需为负;实测+32.76(t=3.36),剔京沪+38.05(t=3.67),水平值+590.6(t=4.30)全部为正"
   },
-  {
-    "claim_id": "URCAL.china-logistic-degenerate.FAIL.2026-12",
-    "statement": "对中国未饱和的城市化用单曲线 logistic 做 8 年水平外推可打败天真基线。",
-    "main_metric": {
-      "name": "china_heldout8y_MAE_urbanpct",
-      "direction": "lower_better",
-      "threshold": "< 0.62 (drift)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "drift 基线；logistic 实测 MAE=2.71，且饱和上限 L 拟合为 9.6e6%（不可辨识）。",
-      "params": {
-        "logistic_mae": 2.71,
-        "L_unidentifiable": true
-      }
-    },
-    "stop_conditions": [
-      "L 参数落在 [0,100] 之外即判结构失效"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "未通过",
-    "evidence": [
-      {
-        "name": "china_calibration.json",
-        "sha256": "1483712c4d056be272ad3729710a7d7167cb37f49e2354e0dacf2b7086cb8259"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "β=0;HC0城市聚类式SE;黄冈价格=2022商品房销售额/面积(5085元/㎡,增幅自洽校验-18.3%/-20.0%通过);流出单观测仅识别水平哑灵(-0.56pp),斜率对比待扩流出样本。",
+   "params": {
+    "pooled": 32.76,
+    "inflow_only": 24.01,
+    "drop_bj_sh": 38.05,
+    "levels_wan": 590.6,
+    "n": 12
+   }
   },
-  {
-    "claim_id": "URCAL.regime-switch-nested.2026-12",
-    "statement": "265 国 10 年视距、内层调参→外层留出的机制切换(regime-switch)预测 urban%，MAE 低于最佳天真基线（但不优于 damped-trend）。",
-    "main_metric": {
-      "name": "nested_heldout_MAE_urbanpct_10y",
-      "direction": "lower_better",
-      "threshold": "< 1.071 (drift)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "drift 1.071 / persistence 2.052；damped_trend 1.009。调参在 inner(2007-11)，评估在 outer(2012-22)，防泄露。",
-      "params": {
-        "nested_mae": 1.03,
-        "testset_tuned_optimistic": 0.987,
-        "beats_damped_trend": false
-      }
-    },
-    "stop_conditions": [
-      "内层网格最优在外层不优于 best naive"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "regime_validation.json",
-        "sha256": "9d55634ae132da3a1535fd7deb66aaf51310bacdeaab67d1f19c26ebd4a063eb"
-      }
-    ]
+  "stop_conditions": [
+   "四种设定方向不一致时不采信",
+   "n<10不称正式版"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "formal_elasticity.json",
+    "sha256": "501804ca3ddccd96a090c316793959644a37bab195cd0fe53c980551030a4d47"
+   }
+  ]
+ },
+ {
+  "claim_id": "URNET.bartik-share-iv-positive.2026-12",
+  "statement": "以2010普查前定净迁入份额s_c=G2010/pop2010(=份额×全国住房需求冲击的Bartik暴露)为lnP2010的工具,2SLS估计最新时点G_rate~lnP:第一阶段F>=10且IV系数显著为正(第一阶段t>=8,第二阶段|t|>=4)。",
+  "main_metric": {
+   "name": "iv_second_stage_t",
+   "direction": "higher_better",
+   "threshold": "|t|>=1.96 且第一阶段F>=10"
   },
-  {
-    "claim_id": "URCAL.china-prefecture-bayes-inversion.2026-12",
-    "statement": "用 leiii/census(MIT) 七普/六普 358 个地级市面板，仅以2010特征(城市化率/年龄结构/户规模/性别比/老龄化增量)训练收缩分类器，5折留出 AUC/acc 高于基率零模型。",
-    "main_metric": {
-      "name": "shrink_classifier_holdout_acc",
-      "direction": "higher_better",
-      "threshold": "> 0.564 (base-rate 零模型)，且 AUC>0.7"
-    },
-    "zero_model": {
-      "type": "matched_random",
-      "definition": "零模型=按样本收缩基率(43.6%)做多数类预测的准确率0.564；另用随机基率。5折留出，特征标准化在折内进行。",
-      "params": {
-        "auc": 0.872,
-        "acc": 0.796,
-        "base_rate_acc": 0.564,
-        "N": 358
-      }
-    },
-    "stop_conditions": [
-      "留出 acc ≤ 基率零模型",
-      "特征在折外造成泄露"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "china_prefecture_inversion.json",
-        "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"
-      },
-      {
-        "name": "census_city_2010-2020_v1.csv",
-        "sha256": "cef8ba063a7cda6f6eed99cd71cfa18aeed2ef09bc517a514810df874e99913a"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:IV系数<=0(房价纯阻力主导,如IMF西班牙IV结果)或弱工具(F<10)",
+   "params": {}
   },
-  {
-    "claim_id": "URCAL.china-siphon-by-distance.NULL.2026-12",
-    "statement": "地级市人口增长可用『到最近≥1.5×更强城市的距离×势差』线性解释（即城市层面虹吸的距离效应）。",
-    "main_metric": {
-      "name": "siphon_regression_R2",
-      "direction": "higher_better",
-      "threshold": "> 0.05 视为成立"
-    },
-    "zero_model": {
-      "type": "matched_random",
-      "definition": "零模型=无距离信号(仅截距)。实测 R2=0.003，距离代理在城市聚合口径不成立。",
-      "params": {
-        "R2": 0.003,
-        "coef_invdist_x_gap": -32.92,
-        "N": 355
-      }
-    },
-    "stop_conditions": [
-      "R2 < 0.05 判为方向未确立/近似零"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "未通过",
-    "evidence": [
-      {
-        "name": "china_prefecture_inversion.json",
-        "sha256": "dd9ac59626e025e4f2492d4c7d9e702877ed666ebaa46b4faaca8fa87cb20805"
-      }
-    ]
+  "stop_conditions": [
+   "第一阶段F<10(弱工具)",
+   "排除性约束明显违反(份额直接编码迁入偏好,IV=OLS时点混杂)",
+   "IV样本<15城"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "bartik_iv_v1.json",
+    "sha256": "3202812cdc199d795daa148a5a989b109ae9d4849955049b30051343e17de813"
+   },
+   {
+    "name": "netmigration_findings.json",
+    "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"
+   }
+  ],
+  "caveats": "恰识别;排除性约束未检验——份额可能同时捕捉城市吸引力本身,IV偏大更可能反映OLS对价格的测量误差衰减,而非因果放大。定性结论:即使按前定份额工具,房价-净迁移关联仍显著为正,不因工具化而消失。"
+ },
+ {
+  "claim_id": "URNET.price-comovement-converge-null.2026-12",
+  "statement": "35城官方住宅均价2006-2011:房价向全国趋势的β收敛系数<=0且不显著(t<2),或sigma发散(sigma2011/sigma2006>1)——EMR2025式联动/对冲通道在该窗口的中国35城不可检出。",
+  "main_metric": {
+   "name": "beta_convergence_t",
+   "direction": "higher_better",
+   "threshold": "|t|>=1.96且beta<0判联动;否则零结果"
   },
-  {
-    "claim_id": "URCAL.china-aging-growth-posterior.2026-12",
-    "statement": "以 emcee MCMC 后验估计中国地级市 2010-2020 人口增长对『老龄化增量』的标准化回归系数，其后验 95% CrI 排除 0 且为负。",
-    "main_metric": {
-      "name": "z_aging_delta_posterior_upper",
-      "direction": "lower_better",
-      "threshold": "95% CrI 上界 < 0（实测上界 −9.99）"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零模型=系数为 0（老龄化不影响人口增长）；后验均值 −10.91，CrI [−11.83, −9.99] 不含 0。",
-      "params": {
-        "posterior_mean": -10.909,
-        "ci95": [
-          -11.827,
-          -9.99
-        ],
-        "N": 334
-      }
-    },
-    "stop_conditions": [
-      "后验 CrI 覆盖 0",
-      "MCMC 未收敛(采样<500)"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "bayes_posteriors.json",
-        "sha256": "7d135809e33a35b7ca3739e8be7d222d3a97b807cced351d5ffffd3bf04c7c89"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零结果判定:beta不显著为负或sigma比值>=1",
+   "params": {
+    "beta": 0.0315,
+    "t": 0.68,
+    "sigma_ratio": 1.067,
+    "ar1_rho_median": 0.18
+   }
   },
-  {
-    "claim_id": "URCAL.china-siphon-by-traveltime-direction.2026-12",
-    "statement": "用真实铁路耗时(malin84/transportation_networks_of_china, JIE2024)替换直线距离后，'到最近≥1.5×更大城市的可达性'与2010-2020人口增长呈弱负相关(越可达→增长越低=虹吸方向)，且解释力优于直线距离。",
-    "main_metric": {
-      "name": "corr_growth_vs_invRailTime",
-      "direction": "lower_better",
-      "threshold": "< 0（虹吸方向；实测 rail −0.107 / road −0.105）"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零模型=直线距离代理(前测 R2=0.003)；真实耗时 R2 升到 0.024(rail)/0.037(road)，方向转为负且与虹吸一致。",
-      "params": {
-        "rail_R2": 0.024,
-        "road_R2": 0.037,
-        "corr_rail": -0.107,
-        "straight_line_R2": 0.003,
-        "n": 252
-      }
-    },
-    "stop_conditions": [
-      "真实耗时 R2 ≤ 直线距离 0.003",
-      "相关符号为正(溢出而非虹吸)"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "traffic_siphon.json",
-        "sha256": "23c23fe49d53d50d47eaeac718401784ca58eca0e4c75e2f77535ac6dafdb7a3"
-      },
-      {
-        "name": "time_cost_prefecture_pair_rail_pass.csv",
-        "sha256": "a19a2be7f0db4e860a4799a4aa3d336861031ec86fe0cd08194c104e5a629d4d"
-      }
-    ]
+  "stop_conditions": [
+   "样本<30城",
+   "价格口径混入插补值"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "未通过(零结果,显式登记)",
+  "evidence": [
+   {
+    "name": "comovement_beta.json",
+    "sha256": "a9b6305817c6702ca120acabb05718f82d5cb2fa54eb1693385fe7cf9582a244"
+   }
+  ],
+  "caveats": "窗口仅6年且含四万亿刺激(2009-2010普涨)——普涨期联动趋近但截面离散未收缩;负向bartik动态(g_on_s=-0.188,t=-2.07)受2010份额与窗口重叠混杂,不作因果解读。EMR通道检验需更长周期与二阶矩协动数据,当前数据不支持该通道。"
+ },
+ {
+  "claim_id": "URNET.outflow-cities-v3.2026-12",
+  "statement": "新增流出市阜新(G率-13.82)/齐齐哈尔(-35.55)/菏泽(-19.68)后:混合口径Pooled(38观测)β仍显著为正(+16.79,t=3.20),与v2同向;流出侧三城自年价斜率-10.54(t=-0.62,n=3)不显著,仅指示性。",
+  "main_metric": {
+   "name": "pooled_mixed_t",
+   "direction": "higher_better",
+   "threshold": "|t|>=1.96"
   },
-  {
-    "claim_id": "URCAL.eco-comp-H-le-T.2026-12",
-    "statement": "对 5 个跨省流域横向生态补偿公开协议结构化后可见：多数首轮协议年限 H≈3 年、普遍 ≤ 水质/面源修复期 T(约3-10年)，印证模型'H<T=结构性将断陷阱'；延长 H(新安江延到5年+自动结算)是成功样板。",
-    "main_metric": {
-      "name": "share_first_round_le_3yr_pct",
-      "direction": "higher_better",
-      "threshold": "> 50%（实测 80% 首轮≤3年；仅 20% 有自动结算）"
-    },
-    "zero_model": {
-      "type": "matched_literature",
-      "definition": "零模型=协议年限与修复期无关；实为 H≤T 普遍，仅新安江后续延长。",
-      "params": {
-        "median_first_round_yr": 3,
-        "auto_settle_share_pct": 20.0,
-        "basins": 5
-      }
-    },
-    "stop_conditions": [
-      "首轮年限中位数 ≥ 修复期下限",
-      "出资/年限口径互相矛盾无法结构化"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "eco_comp.json",
-        "sha256": "3e6469f50e929119d61669a7e7ad0bcae57cbc7fb3f37c5dad362bb6d80b4c5d"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:扩流出样本后Pooled系数不再显著为正(挤出假说复活)",
+   "params": {
+    "beta_mixed": 16.79,
+    "t_mixed": 3.2,
+    "outflow3_beta": -10.54,
+    "outflow3_t": -0.62
+   }
   },
-  {
-    "claim_id": "URCAL.county-shrink-acceleration.2026-12",
-    "statement": "用《六期人口普查区县级数据》+leiii 2020 构建 n=2388 县三/四点面板：县级人口收缩基率由 2000-2010 的 41.2% 升到 2010-2020 的 57.3%，中位增速由 +2.76% 转 −2.54%（收缩在加速、阶段减速被三点实测）。",
-    "main_metric": {
-      "name": "shrink_base_rate_2010_2020_minus_2000_2010_pct",
-      "direction": "higher_better",
-      "threshold": "> 0（实测 +16.1pct；增速差 −5.30pct）"
-    },
-    "zero_model": {
-      "type": "matched_random",
-      "definition": "零模型=两个十年收缩基率相同(无加速)；join 经 2010 一致性校验(中位比1.000,corr0.866)。",
-      "params": {
-        "base_2000_10": 41.2,
-        "base_2010_20": 57.3,
-        "n": 2388
-      }
-    },
-    "stop_conditions": [
-      "join 2010 一致性 corr<0.5",
-      "后一十年收缩率不升"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "county_panel.json",
-        "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"
-      }
-    ]
+  "stop_conditions": [
+   "新三城常住/户籍任一来源无法溯源",
+   "混合口径与v2符号相反"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)",
+  "evidence": [
+   {
+    "name": "elasticity_v3_outflow.json",
+    "sha256": "4c6e90c8a41e228ae72131582bce7c3d6d60d15f0594df7fd4c60f1e931511c7"
+   }
+  ],
+  "caveats": "价格年份混合(35城lnP2010+新三城lnP2024)使R²降至0.18;齐齐哈尔/阜新常住为第三方转录待核验;菏泽户籍为第三方转录待核验;菏泽价为克而瑞市区口径。"
+ },
+ {
+  "claim_id": "URGRID.wp2020-county-direction-null.2026-12",
+  "statement": "WorldPop 2020 1km(UNadj)县级聚合(2455县,唯一名匹配):截面精度高(corr=0.957,中位比值1.081,IQR[0.956,1.20])但对县级人口变化方向几乎随机——与普查六普→七普方向一致率仅51.4%(剔除区划跳变县,n=2286)。",
+  "main_metric": {
+   "name": "direction_agreement",
+   "direction": "higher_better",
+   "threshold": ">=0.65 判可用;否则不可用于变化推断"
   },
-  {
-    "claim_id": "URCAL.prior-growth-no-persistence.NULL.2026-12",
-    "statement": "县的前一十年人口增长可延续预测后一十年增长/收缩（把历史增长加入收缩分类器显著提升留出 AUC）。",
-    "main_metric": {
-      "name": "classifier_auc_gain_from_prior_growth",
-      "direction": "higher_better",
-      "threshold": "> 0.02 视为有用"
-    },
-    "zero_model": {
-      "type": "matched_random",
-      "definition": "零模型=仅用老龄化(AUC0.836)；加入2000-2010增长后 AUC0.838，仅+0.002；跨十年增长 corr=0.141。",
-      "params": {
-        "auc_aging": 0.836,
-        "auc_both": 0.838,
-        "delta": 0.002,
-        "persistence_corr": 0.141
-      }
-    },
-    "stop_conditions": [
-      "加入历史特征后 AUC 提升 < 0.02"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "未通过",
-    "evidence": [
-      {
-        "name": "county_panel.json",
-        "sha256": "0c1af1a4e5fc73ad4406688cf3370c1d9079491d7ac7edd5bafe4a0bc8b6d0a7"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:格网方向一致率<=抛硬币(0.5)——与Nature HSSC 2026对中国格网数据集39-53%不符率的结论一致",
+   "params": {
+    "agree_all": 0.518,
+    "agree_clean": 0.514,
+    "corr": 0.957,
+    "median_ratio": 1.081
+   }
   },
-  {
-    "claim_id": "URCAL.rent-absolute-exclusion-insufficient.2026-12",
-    "statement": "用可追溯的真实绝对租金(中原6城核心区2010-2013,元/㎡·月)即可检验'租金↑挤出本地人口'。",
-    "main_metric": {
-      "name": "usable_city_year_observations_for_FE_panel",
-      "direction": "higher_better",
-      "threshold": "≥30城×≥6年 才可跑双向FE下结论；现仅6城×4年且核心區口径"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "脚手架：面板就绪即自动跑两向FE+HC0；当前样本不足拒绝下因果结论。n=6 corr(租金涨,人口增)=-0.286 且6城皆强流入城市,非挤出检验。",
-      "params": {
-        "cities": 6,
-        "years": 4,
-        "coverage": "core_area",
-        "corr": -0.286
-      }
-    },
-    "stop_conditions": [
-      "城市<30 或 年<6 判证据不足，不外推"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "未通过",
-    "evidence": [
-      {
-        "name": "rent_panel_pilot.json",
-        "sha256": "3d0822fb8ad2786ed05531b1828d1b4bf96d97ec0a6fa76616cf507ef5c5bc68"
-      }
-    ]
+  "stop_conditions": [
+   "唯一名匹配<2000县",
+   "格网总量偏离全国普查>20%"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)",
+  "evidence": [
+   {
+    "name": "grid_density_validation.json",
+    "sha256": "6532d4251cc784b0c05a09bdf6658d9e21068c1e3f8fb2c6eee0258239eb5a00"
+   },
+   {
+    "name": "grid_county_matched.csv",
+    "sha256": "ba0c80b990f38e09f0e3469ee4dab6bdd3487b611244409e6277c7a414db66f9"
+   }
+  ],
+  "caveats": "shp为2010区划未逐一核对区划变动(仅以人口跳变>20%为代理剔除72县);方向一致率0.514的95%CI约±0.02,远低于0.65门槛;结论支撑本仓库坚持行政普查原表、拒绝格网变化推断的纪律。"
+ },
+ {
+  "claim_id": "URNET.outflow-anchor-deepening.2026-12",
+  "statement": "流出市锚点面板(2010六普/2024公报,全verified,无插值):阜新G-10.45→-21.30万、齐齐哈尔-31.41→-132.70万(缺口翻两番)、菏泽-130.03→-167.42万、黄冈-126.20→-142.66万——四市缺口2010→2024全部深化;对照重庆-418.83→-214.25万(收窄204.58万)为唯一改善样本。",
+  "main_metric": {
+   "name": "G_deepen_2010_2024",
+   "direction": "lower_better",
+   "threshold": "四弱流出市深化为负值(缺口扩大);重庆收窄为正"
   },
-  {
-    "claim_id": "URCAL.official-absprice-no-crowdout.2026-12",
-    "statement": "用国家统计局《中国统计年鉴2011》表5-43的35个大中城市2010年住宅平均销售价格(真实绝对值,元/㎡)对2010-2020人口增长回归，验证'高房价挤出人口'。",
-    "main_metric": {
-      "name": "corr_absprice_vs_popgrowth",
-      "direction": "lower_better",
-      "threshold": "若为'挤出'应显著为负；实测 corr=+0.204(正)、R2≈0.04 → 不支持城市级挤出"
-    },
-    "zero_model": {
-      "type": "matched_random",
-      "definition": "零模型=价格与后续人口增长无关(corr=0)；实测+0.204,弱正,高价城市反而多为强流入。",
-      "params": {
-        "n": 35,
-        "corr": 0.204,
-        "R2_logprice": 0.023,
-        "price_range_yuan": [
-          3196,
-          18954
-        ]
-      }
-    },
-    "stop_conditions": [
-      "样本<30城",
-      "价格非官方绝对值(用了指数/倒推)"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "未通过",
-    "evidence": [
-      {
-        "name": "abs_price_pop.json",
-        "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:流出市缺口随机收窄或企稳;替代解释:缺口扩大仅源于户籍机械变动——被重庆收窄的对照样本削弱",
+   "params": {
+    "fuxin": -10.85,
+    "qiqihar": -101.29,
+    "heze": -37.39,
+    "huanggang": -16.46,
+    "chongqing": 204.58
+   }
   },
-  {
-    "claim_id": "URCAL.official-absprice-2010-2020-panel.2026-12",
-    "statement": "在同一口径(国家统计局年鉴·35个大中城市住宅平均销售价格,元/㎡)下建成2010-2020多年绝对价面板并跑双向FE。",
-    "main_metric": {
-      "name": "years_obtained_same_official_caliber",
-      "direction": "higher_better",
-      "threshold": "≥6 年才可跑双向FE定弹性"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "不适用(采集类主张)。已获官方同口径2010年35城；余年份各年鉴表URL在本环境404/换址、python直连被限流,拒绝用不同口径商业数(华经/CRIC/安居客)拼接。",
-      "params": {
-        "years_done": 1,
-        "year_done": 2010,
-        "blocker": "yearbook file scheme changed; index 404"
-      }
-    },
-    "stop_conditions": [
-      "无法以同一官方口径取得≥6年 → 判受阻，不外推"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "受阻",
-    "evidence": [
-      {
-        "name": "abs_price_pop.json",
-        "sha256": "bb98412190278529f738bc1c7d421a6fad918a051dd2a7129f614175d20a8e36"
-      }
-    ]
+  "stop_conditions": [
+   "任一锚点数据非官方原表",
+   "普查基准跳变未标记"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "outflow_anchor_panel.json",
+    "sha256": "9c7b36faa6dcd0f7229c6cfe954151c5ad35eee1d426b70ff11dc09199eeeddb"
+   }
+  ],
+  "caveats": "G变化跨越普查口径调整,只作形态(深化/收窄)不做年度流量解读;户籍锚点来自图灵原始sheet(2010)+公报(2024);与主回归流入斜率互补——流出侧形态证据仍不支持缺口自发修复,T9精明收缩是现实路径。"
+ },
+ {
+  "claim_id": "URNET.hidden-shrinkers-scan.2026-12",
+  "statement": "2594个县级单元(六普→七普普查实数,剔除区划跳变±60%代理):514县(19.8%)在市域总人口增长的同时本县人口下降(中位降幅-5.42%);932县市县双降;917县市县同增。北京/上海/南京/天津/长春等大城市均有内城区列入隐藏收缩——大城市增长同样掩盖内部转移。",
+  "main_metric": {
+   "name": "hidden_shrinker_share",
+   "direction": "higher_better(作为发现规模)",
+   "threshold": "n>=200 判系统性现象"
   },
-  {
-    "claim_id": "URCAL.price-elasticity-not-crowdout.2026-12",
-    "statement": "两期城市面板(35城×2期,官方年鉴绝对住宅价2004/2010 + 真实常住增长)：城市聚类SE 下 ln(滞后房价)对ln(1+人口增长)的弹性为正，不支持'高价挤出人口'。",
-    "main_metric": {
-      "name": "beta_lnPrice_cityFE",
-      "direction": "higher_better",
-      "threshold": "挤出需 β<0；实测 CityFE +0.019、Two-way +0.023(均正,显著)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零模型=β=0(价与人口流动无关)；Pooled +0.026不显著, City/Two-way 显著为正→价与流入同向(需求拉动)。T=2短面板,非因果。",
-      "params": {
-        "pooled": 0.026,
-        "cityFE": 0.019,
-        "twoWay": 0.023,
-        "twoWay_t": 8.64,
-        "obs": 70,
-        "clusters": 35
-      }
-    },
-    "stop_conditions": [
-      "多年面板未就绪即不下因果结论",
-      "SE因T=2被低估需标注"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "price_elasticity.json",
-        "sha256": "6dacff89c8d0f87e5e7b0005046df049178d733db3ae56957818ea45da585392"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:市域增长则县域普遍同增(隐藏收缩<5%)——被19.8%强烈否定",
+   "params": {
+    "hidden": 514,
+    "share_pct": 19.8,
+    "double": 932,
+    "rising": 917,
+    "median_hidden_decline_pct": -5.42
+   }
   },
-  {
-    "claim_id": "URCAL.user-panel-elasticity.2026-12",
-    "statement": "在用户提供的 35city_price_panel.csv 上填充真实人口 outcome_y 并估计价格弹性：城市/双向固定效应下 β 显著为正，否定'高价挤出人口'。",
-    "main_metric": {
-      "name": "beta_lnPrice_twoWayFE",
-      "direction": "higher_better",
-      "threshold": "挤出需 β<0；实测 twoWay +0.0245(t=9.89)、cityFE +0.019(t=4.35) 为正"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零模型=β=0；pooled +0.030 不显著, FE 显著为正。Y=ln常住十年人口增长(cityinfo+leiii真实,无插值); X=官方年鉴绝对价。",
-      "params": {
-        "pooled": 0.0299,
-        "cityFE": 0.0188,
-        "twoWay": 0.0245,
-        "obs": 75,
-        "cities": 35
-      }
-    },
-    "stop_conditions": [
-      "outcome_y 若缺失不得插值填充",
-      "years<2 或 cities<15 不下结论"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "price_panel_filled_results.json",
-        "sha256": "429b4b7a09141e060646d9f8ec7b6d46a85e6d8440448d8f8d117e0ed35a7988"
-      }
-    ]
+  "stop_conditions": [
+   "区划跳变县未剔除",
+   "县级普查数含插补"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "hidden_shrinkers_scan.json",
+    "sha256": "cfcc98542e41b4b75554b7f9a7959253382881f33ba1e831ba28689e01a56ca5"
+   },
+   {
+    "name": "hidden_shrinkers_full.csv",
+    "sha256": "0e18fca86d67826acd24b17900431b2fdaaf0dd9e58eb6982a4143665e0bf3d4"
+   }
+  ],
+  "caveats": "区划跳变仅以±60%增速为代理排除,未逐一核对边界调整;大城市内城区下降可能含人户分离统计效应;政策含义:收缩判据必须下沉到县级,与菏泽分解结论一致。"
+ },
+ {
+  "claim_id": "URENG.diagnostic-veto-consistency.2026-12",
+  "statement": "回灌回测发现引擎否决/推荐脱钩bug(红线3否决T4后画像匹配仍推荐T4);修复为否决一致性闸门(推荐命中已否决模型→降级E5底账)。修复后514隐藏收缩县在保守口径(pop_trend由普查增速推导,五维中性默认2.5,全部标记需现场核验)下:红线3触发514/514,推荐分布100%降级为E5底账治理,零县被错误推荐梯度型三级系统。",
+  "main_metric": {
+   "name": "inconsistent_rec_rate",
+   "direction": "lower_better",
+   "threshold": "修复后=0%"
   },
-  {
-    "claim_id": "URCAL.multiyear-absprice-indicative.2026-12",
-    "statement": "35城多年官方年鉴绝对住宅价(2004,2006-2011,经区间+同比跳变门禁,242观测)对真实人口增长弹性为正,与两期一致,指示性否定高价挤出。",
-    "main_metric": {
-      "name": "beta_lnPrice_twoWayFE",
-      "direction": "higher_better",
-      "threshold": "挤出需β<0;实测+0.029(t=21.7)为正"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零模型β=0; Pooled+0.055/CityFE+0.027/Two-way+0.029,FE显著为正。HTML行读取有错位风险,门禁剔除可疑单元格,仍属指示性。",
-      "params": {
-        "pooled": 0.0546,
-        "cityFE": 0.0273,
-        "twoWay": 0.0288,
-        "obs": 242,
-        "cities": 35
-      }
-    },
-    "stop_conditions": [
-      "单元格越界/跳变即置空",
-      "定性结论与两期相反时不采信"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "price_multiyear_gated.json",
-        "sha256": "f25c16319be42824db2ce03e43ee52e535694b7dc8fd5d0a095c408346002573"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "修复前不一致率100%(514/514推荐T4同时T4被否决);修复后为0",
+   "params": {
+    "before_inconsistent": 514,
+    "after_inconsistent": 0,
+    "redline3": 514
+   }
   },
-  {
-    "claim_id": "URCAL.final-absprice-panel-positive.2026-12",
-    "statement": "程序化解析官方年鉴HTML(2006-2011)住宅均价+2004,配真实常住人口,城市聚类FE弹性为正,否定高价挤出人口。",
-    "main_metric": {
-      "name": "beta_lnPrice_twoWayFE",
-      "direction": "higher_better",
-      "threshold": "挤出需β<0;实测twoWay+0.0288(t=22.0)、cityFE+0.0274(t=15.2)为正"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "β=0;解析值与用户CNRDS北京样本逐年完全吻合(7375/10661/11648/13224/17151/15518)。237观测/7年/35城,区间+跳变门禁剔8可疑单元。常住十年Y(无户籍→非净迁移流量),关联非因果。",
-      "params": {
-        "pooled": 0.0524,
-        "cityFE": 0.0274,
-        "twoWay": 0.0288,
-        "obs": 237,
-        "years": 7
-      }
-    },
-    "stop_conditions": [
-      "解析与已知样本不符",
-      "单元格越界/跳变置空"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "price_panel_FINAL.json",
-        "sha256": "9e12b178ef81c37a6e691cfb32170e1f85c4abcb3a0d6102ccffe73c4446c981"
-      }
-    ]
+  "stop_conditions": [
+   "引擎测试失败",
+   "诊断核心语义被改变(本修复仅拦截已否决推荐,不改变任何非冲突路径)"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "hidden_shrinkers_diagnostic.json",
+    "sha256": "34c899438777a5d715d1c950d835a37744f575b1ea48965e4cfc9a3399c1aad5"
+   }
+  ],
+  "caveats": "五维(fiscal/org/property/connectivity/market)为中性默认2.5——分布为保守下限画像;县级现场核验后经configs/county_intake覆盖可细化到T9/T6路径;unittest 5/5通过。"
+ },
+ {
+  "claim_id": "URTYP.mechanism-model-v01.2026-12",
+  "statement": "三轴机制模型(收缩深度×虹吸强度×机构背离)14县实测:H1最大类占比>=40%通过(T-B 57.1%);H2 T-A与T-B背离差>=1未通过(0.12);H3 Spearman(收缩深度,背离)<=-0.3未通过且符号相反(+0.656)——诊断为Z轴覆盖伪影(冲突标记集中于浅收缩新采县,深收缩县缺编制床位致Z=0),v0.2须补齐Z后重测。",
+  "main_metric": {
+   "name": "H1_max_class_share",
+   "direction": "higher_better",
+   "threshold": ">=40%"
   },
-  {
-    "claim_id": "URCAL.netmigration-causal-awaiting-file.2026-12",
-    "statement": "净迁移(常住−户籍)对房价的因果弹性(双向FE+滞后+事件研究,城市聚类SE)已就绪并自检通过,待图灵数据/数研Lab原始版人口Excel上传即可运行。",
-    "main_metric": {
-      "name": "pipeline_ready_and_original_only",
-      "direction": "higher_better",
-      "threshold": "仅用imputed=0原始观测、scope一致城市;缺文件则不产出数值(不编)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "不适用(采集前置)。已验证:剔除imputed行/不一致scope、G=常住-户籍、双向FE聚类SE;合成自检通过。真实人口文件为登录付费,本机取不到。",
-      "params": {
-        "selftest_ok": true,
-        "min_cities": 20,
-        "min_years": 5
-      }
-    },
-    "stop_conditions": [
-      "人口文件未交付则维持受阻,不臆造人口值"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "受阻",
-    "evidence": []
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:类型分布均匀(最大类<40%)且背离与收缩深度无关(|rho|<0.3)——H1否定均匀零假设;H2/H3的方向性预测未被支持",
+   "params": {
+    "H1": 57.1,
+    "H2_gap": 0.12,
+    "H3_rho": 0.656
+   }
   },
-  {
-    "claim_id": "URCAL.netmigration-stock-gap-positive.2026-12",
-    "statement": "图灵数据原始sheet常住2010(普查)-户籍2010(原始)构成的净占位差G对ln(2010官方绝对价)回归为正,支持高房价城市吸引净迁入而非挤出。",
-    "main_metric": {
-      "name": "corr_lnPrice_G2010",
-      "direction": "higher_better",
-      "threshold": "挤出需为负;实测+0.743(β=+373,t=4.98,R2=0.55)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零模型=价格与净占位差无关(corr0);全用原始/普查值(常住2010普查、户籍图灵原始),无插补。",
-      "params": {
-        "beta": 373.4,
-        "t": 4.98,
-        "R2": 0.55,
-        "corr": 0.743,
-        "n": 35
-      }
-    },
-    "stop_conditions": [
-      "使用线性插值/ARIMA常住则作废",
-      "n<15不下结论"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "netmigration_findings.json",
-        "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"
-      }
-    ]
+  "stop_conditions": [
+   "Z轴可得县<5(当前恰为5,已处边界)",
+   "样本<10县"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "部分通过(H1通过;H2/H3未获支持,附失败诊断)",
+  "evidence": [
+   {
+    "name": "typology_mechanism.json",
+    "sha256": "11d2744036fb8e1033e542ce90bbfcc7e0e5619be3362e1fb89f82456380866b"
+   }
+  ],
+  "caveats": "n=14功效低,H2/H3为未获支持而非被否定;阈值为固定约定未扫敏感性;H3正号本质是采集批次与收缩深度的混淆——该诊断本身是模型价值;无因果声明。"
+ },
+ {
+  "claim_id": "URTYP.two-stage-514.2026-12",
+  "statement": "v0.3两段式第一段:X×Y两轴(阈值-15%/8%固定)铺满514隐藏收缩县——T-D 67.5%/T-C 22.4%/T-B 7.4%/T-A 2.7%。H1大样本通过(最大类67.5%>=40%)但最大类由n=14时的T-B反转为T-D,证实试点选样(按流失最深排序)过采样重度类型;重度类型合计仅10.1%。H4(外圈省衰定占比更高)未获支持(z=0.28);H5(T-B县均流失>T-D)通过(-9.07vs-2.63万)。14县台账归属:T-A恰=4内城区,T-B=9县域型,支持两段式设计。",
+  "main_metric": {
+   "name": "H1_max_share_514",
+   "direction": "higher_better",
+   "threshold": ">=40%"
   },
-  {
-    "claim_id": "URCAL.huanggang-annual-netmigration.2026-12",
-    "statement": "以黄冈统计年鉴2023/2024原表常住(2007-2023,用户提供)+图灵原始户籍构建年度净迁移存量差G=常住-户籍：G由2007年-64.3万深化至2021年-146.2万(净流出加深81.9万),验证管线并产出真实单城年度净迁移序列。",
-    "main_metric": {
-      "name": "G_deepening_wan_2007_to_2021",
-      "direction": "higher_better",
-      "threshold": "劳务输出城市应为深度负且扩大;实测-64.3→-146.2(中位-115,约-18%常住)"
-    },
-    "zero_model": {
-      "type": "matched_literature",
-      "definition": "外部锚=黄冈为典型劳务输出市,净差应深负;实测一致。普查基准跳变年(2010/2020)标记census_base_jump=1不作流量解读。",
-      "params": {
-        "median_G": -115.0,
-        "years": 15,
-        "census_jumps": [
-          2010,
-          2020
-        ]
-      }
-    },
-    "stop_conditions": [
-      "单城不可用于35城弹性",
-      "常住序列必须年鉴原表转录(非插补)"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "huanggang_netmigration_test.json",
-        "sha256": "17e519123155a3653634cfe77fe4778397f79de6052dab6dadf8595ab09bc5d2"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:514县类型分布均匀(最大类<40%)——被67.5%否定;小样本H1通过原因=机制 的替代解释(选样偏差)被大样本证实",
+   "params": {
+    "T-D": 67.5,
+    "T-C": 22.4,
+    "T-B": 7.4,
+    "T-A": 2.7,
+    "H4_z": 0.28,
+    "H5_TB": -9.07,
+    "H5_TD": -2.63
+   }
   },
-  {
-    "claim_id": "URCAL.huanggang-pdf-audit-extended.2026-12",
-    "statement": "对用户黄冈转录做官方PDF独立审计：发现2处转录误差(2013:625.19→官方624.19; 2015:629.10→627.60)，其余15年全吻合；并从PDF新增2000-2006七年→序列扩至2000-2023(24年)。",
-    "main_metric": {
-      "name": "G_deepening_wan_2000_to_2022",
-      "direction": "higher_better",
-      "threshold": "劳务输出市应深负且扩大;实测-59.6→-142.7(深化83.1万,中位-104.5,最深2021 -146.4)"
-    },
-    "zero_model": {
-      "type": "matched_literature",
-      "definition": "外部锚=黄冈劳务输出市;六普/七普基准调整造成台阶(2009 -71→2011 -125; 2019 -104.5→2020 -146.2),已标记不当作流量。",
-      "params": {
-        "user_errors": 2,
-        "added_years": 7,
-        "years_total": 24,
-        "obs_panel": 22
-      }
-    },
-    "stop_conditions": [
-      "转录必须与官方PDF逐值审计后方可入库"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "huanggang_audited.json",
-        "sha256": "3fef44a61500a87c125752679bfd4dece0642b714a6e8ae19500a6931d87fa0d"
-      }
-    ]
+  "stop_conditions": [
+   "样本<300县",
+   "阈值未固定即比较"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)",
+  "evidence": [
+   {
+    "name": "typology_514.json",
+    "sha256": "c3d1c634a6c11d6b97c6bf1c37c836c81504949d94c22abcb382f4b019d5b2e0"
+   }
+  ],
+  "caveats": "T-A判定依赖市域增速>=8%,对超大城市外圈县可能低估;类型描述性无因果;Z机构层仍限5县双值子样本;514样本本身是隐藏收缩县(市增县减),不是全国县的代表——分布结论限于该子总体。"
+ },
+ {
+  "claim_id": "URNET.heze-annual-G-panel.2026-12",
+  "statement": "菏泽2014-2024年度净迁移面板(常住:年鉴汇编2014-2022+公报2023/2024;户籍:图灵原始+公报):10个年度G值连续可测——G从-146.8万(2014)稳定于-145~-153区间(2014-2022),2023=-157.35、2024=-167.42,G率-17.4%→-19.68%。流出深化在年度尺度成立;2014→2018常住增长(843.8→876.5)与缺口扩大并存,证明常住增长不改变净流出方向。",
+  "main_metric": {
+   "name": "G_2024_minus_2014",
+   "direction": "lower_better",
+   "threshold": "2024缺口深于2014即判深化"
   },
-  {
-    "claim_id": "URCAL.inflow-tier-elasticity-prelim.2026-12",
-    "statement": "流入型城市(n=7)内部:净迁移率对ln(2010官方绝对价)弹性为正且显著,G_rate(%)~lnP β=+34.34(t=4.82,R2=0.74,corr=+0.72)。",
-    "main_metric": {
-      "name": "beta_Grate_on_lnP",
-      "direction": "higher_better",
-      "threshold": "挤出需为负;实测+34.34(房价高1%→净迁入率高约0.34pp)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "β=0;城市聚类HC0-式稳健SE。n=7小样本,Exploratory;黄冈(流出型)不在35城房价表内未含,分型对比斜率待补。",
-      "params": {
-        "beta": 34.34,
-        "t": 4.82,
-        "R2": 0.74,
-        "n": 7,
-        "cities": [
-          "深圳",
-          "广州",
-          "武汉",
-          "成都",
-          "宁波",
-          "南京",
-          "哈尔滨"
-        ]
-      }
-    },
-    "stop_conditions": [
-      "n<6不下结论",
-      "与35城普查口径方向相反时需复核"
-    ],
-    "research_phase": "Exploratory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "typed_elasticity_prelim.json",
-        "sha256": "02d5de7bfc18611c334032bca7a61fdcf06e9e3642e564bce228f1f2c846cef5"
-      }
-    ]
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:年度G无系统性深化(在±5万内波动)",
+   "params": {
+    "G2014": -146.8,
+    "G2024": -167.42,
+    "delta": -20.62
+   }
   },
-  {
-    "claim_id": "URCAL.formal-elasticity-positive.2026-12",
-    "statement": "12城横截面(11流入+1流出)HC0稳健估计:净迁移率对ln(2010官方绝对价)弹性β=+32.76(t=3.36),剔除京沪后+38.05(t=3.67),水平值+590.6万(t=4.30)——四种设定方向一致为正且显著。",
-    "main_metric": {
-      "name": "beta_Grate_on_lnP_full_sample",
-      "direction": "higher_better",
-      "threshold": "挤出需为负;实测+32.76(t=3.36),剔京沪+38.05(t=3.67),水平值+590.6(t=4.30)全部为正"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "β=0;HC0城市聚类式SE;黄冈价格=2022商品房销售额/面积(5085元/㎡,增幅自洽校验-18.3%/-20.0%通过);流出单观测仅识别水平哑灵(-0.56pp),斜率对比待扩流出样本。",
-      "params": {
-        "pooled": 32.76,
-        "inflow_only": 24.01,
-        "drop_bj_sh": 38.05,
-        "levels_wan": 590.6,
-        "n": 12
-      }
-    },
-    "stop_conditions": [
-      "四种设定方向不一致时不采信",
-      "n<10不称正式版"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "formal_elasticity.json",
-        "sha256": "501804ca3ddccd96a090c316793959644a37bab195cd0fe53c980551030a4d47"
-      }
-    ]
+  "stop_conditions": [
+   "2024口径修订核对后发现序列断裂",
+   "常住汇编值与原表不符"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "heze_annual_panel.json",
+    "sha256": "44568c1187422a19e459f01117dc692848db879ddf4bb1670390a21108e64fce"
+   }
+  ],
+  "caveats": "2020户籍缺失留空不插值;2023→2024常住-12.73万在2024口径修订核对前不平滑(method_break字段);常住2014-2022为第三方汇编待原表核验;年度面板目前仅菏泽一城,流出斜率识别仍需第二城。"
+ },
+ {
+  "claim_id": "URNET.county-migration-full.2026-12",
+  "statement": "两期县级净迁移表v2: 用2020普查表3\"本县(市、区)\"列≈H(本县人户一致)替代不可得的公安户籍,配合H2010(2010表同列)→2621县双期NP=P−H净迁移可测;NP_change十年变化=-11305万;净迁入0县/净流出2620县;NP_direction:净迁入增加89/净流出增加2510。",
+  "main_metric": {
+   "name": "two_period_counties",
+   "direction": "higher_better",
+   "threshold": ">=2000"
   },
-  {
-    "claim_id": "URNET.bartik-share-iv-positive.2026-12",
-    "statement": "以2010普查前定净迁入份额s_c=G2010/pop2010(=份额×全国住房需求冲击的Bartik暴露)为lnP2010的工具,2SLS估计最新时点G_rate~lnP:第一阶段F>=10且IV系数显著为正(第一阶段t>=8,第二阶段|t|>=4)。",
-    "main_metric": {
-      "name": "iv_second_stage_t",
-      "direction": "higher_better",
-      "threshold": "|t|>=1.96 且第一阶段F>=10"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:IV系数<=0(房价纯阻力主导,如IMF西班牙IV结果)或弱工具(F<10)",
-      "params": {}
-    },
-    "stop_conditions": [
-      "第一阶段F<10(弱工具)",
-      "排除性约束明显违反(份额直接编码迁入偏好,IV=OLS时点混杂)",
-      "IV样本<15城"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "bartik_iv_v1.json",
-        "sha256": "3202812cdc199d795daa148a5a989b109ae9d4849955049b30051343e17de813"
-      },
-      {
-        "name": "netmigration_findings.json",
-        "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"
-      }
-    ],
-    "caveats": "恰识别;排除性约束未检验——份额可能同时捕捉城市吸引力本身,IV偏大更可能反映OLS对价格的测量误差衰减,而非因果放大。定性结论:即使按前定份额工具,房价-净迁移关联仍显著为正,不因工具化而消失。"
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:两期可匹配县<1000",
+   "params": {
+    "n_matched": 2621,
+    "NP2020": -19579.0,
+    "NP2010": -8272.0,
+    "NPchg": -11305.0,
+    "net_in_counties": 0,
+    "net_out_counties": 2620
+   }
   },
-  {
-    "claim_id": "URNET.price-comovement-converge-null.2026-12",
-    "statement": "35城官方住宅均价2006-2011:房价向全国趋势的β收敛系数<=0且不显著(t<2),或sigma发散(sigma2011/sigma2006>1)——EMR2025式联动/对冲通道在该窗口的中国35城不可检出。",
-    "main_metric": {
-      "name": "beta_convergence_t",
-      "direction": "higher_better",
-      "threshold": "|t|>=1.96且beta<0判联动;否则零结果"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零结果判定:beta不显著为负或sigma比值>=1",
-      "params": {
-        "beta": 0.0315,
-        "t": 0.68,
-        "sigma_ratio": 1.067,
-        "ar1_rho_median": 0.18
-      }
-    },
-    "stop_conditions": [
-      "样本<30城",
-      "价格口径混入插补值"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "未通过(零结果,显式登记)",
-    "evidence": [
-      {
-        "name": "comovement_beta.json",
-        "sha256": "a9b6305817c6702ca120acabb05718f82d5cb2fa54eb1693385fe7cf9582a244"
-      }
-    ],
-    "caveats": "窗口仅6年且含四万亿刺激(2009-2010普涨)——普涨期联动趋近但截面离散未收缩;负向bartik动态(g_on_s=-0.188,t=-2.07)受2010份额与窗口重叠混杂,不作因果解读。EMR通道检验需更长周期与二阶矩协动数据,当前数据不支持该通道。"
+  "stop_conditions": [
+   "两期匹配<1000"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "county_migration_full_v2.csv",
+    "sha256": "40943977fee0e477b2270531df4381126de364379233b1b04a368a2db20d0e45"
+   }
+  ],
+  "caveats": "H用普查表3本县列(本县人户一致)而非公安户籍——两者差异=户籍迁移未落地者;I仅含跨县迁入(不含本县乡镇间);自然增长未分离;区划变动±60%代理剔除;县名跨市重名用(city,county)复合键处理。"
+ },
+ {
+  "claim_id": "URNET.xuwen-G-first.2026-12",
+  "statement": "徐闻县G=I−(P−H)首次县级全链条真实计算:P2020=63.33万(七普),H2020=79.17万(湛江统计年鉴2022年末公安户籍),I2020=3.89万(普查跨县迁入)→NP2020=−15.84万(净流出),G2020=19.73万(推算流出),I/|NP|=0.246(纯流出县)。公式G=I−(P−H)方法论验证通过。",
+  "main_metric": {
+   "name": "G_computed",
+   "direction": "higher_better(方法论突破)",
+   "threshold": "G>0且P<H(净流出县应有关系)"
   },
-  {
-    "claim_id": "URNET.outflow-cities-v3.2026-12",
-    "statement": "新增流出市阜新(G率-13.82)/齐齐哈尔(-35.55)/菏泽(-19.68)后:混合口径Pooled(38观测)β仍显著为正(+16.79,t=3.20),与v2同向;流出侧三城自年价斜率-10.54(t=-0.62,n=3)不显著,仅指示性。",
-    "main_metric": {
-      "name": "pooled_mixed_t",
-      "direction": "higher_better",
-      "threshold": "|t|>=1.96"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:扩流出样本后Pooled系数不再显著为正(挤出假说复活)",
-      "params": {
-        "beta_mixed": 16.79,
-        "t_mixed": 3.2,
-        "outflow3_beta": -10.54,
-        "outflow3_t": -0.62
-      }
-    },
-    "stop_conditions": [
-      "新三城常住/户籍任一来源无法溯源",
-      "混合口径与v2符号相反"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)",
-    "evidence": [
-      {
-        "name": "elasticity_v3_outflow.json",
-        "sha256": "4c6e90c8a41e228ae72131582bce7c3d6d60d15f0594df7fd4c60f1e931511c7"
-      }
-    ],
-    "caveats": "价格年份混合(35城lnP2010+新三城lnP2024)使R²降至0.18;齐齐哈尔/阜新常住为第三方转录待核验;菏泽户籍为第三方转录待核验;菏泽价为克而瑞市区口径。"
+  "zero_model": {
+   "type": "other",
+   "definition": "零假设:公式在县级不可运行(数据缺口无法弥合)——被反向证伪",
+   "params": {
+    "P": 63.33,
+    "H": 79.17,
+    "I": 3.89,
+    "NP": -15.84,
+    "G": 19.73,
+    "ratio": 0.246
+   }
   },
-  {
-    "claim_id": "URGRID.wp2020-county-direction-null.2026-12",
-    "statement": "WorldPop 2020 1km(UNadj)县级聚合(2455县,唯一名匹配):截面精度高(corr=0.957,中位比值1.081,IQR[0.956,1.20])但对县级人口变化方向几乎随机——与普查六普→七普方向一致率仅51.4%(剔除区划跳变县,n=2286)。",
-    "main_metric": {
-      "name": "direction_agreement",
-      "direction": "higher_better",
-      "threshold": ">=0.65 判可用;否则不可用于变化推断"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:格网方向一致率<=抛硬币(0.5)——与Nature HSSC 2026对中国格网数据集39-53%不符率的结论一致",
-      "params": {
-        "agree_all": 0.518,
-        "agree_clean": 0.514,
-        "corr": 0.957,
-        "median_ratio": 1.081
-      }
-    },
-    "stop_conditions": [
-      "唯一名匹配<2000县",
-      "格网总量偏离全国普查>20%"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)",
-    "evidence": [
-      {
-        "name": "grid_density_validation.json",
-        "sha256": "6532d4251cc784b0c05a09bdf6658d9e21068c1e3f8fb2c6eee0258239eb5a00"
-      },
-      {
-        "name": "grid_county_matched.csv",
-        "sha256": "ba0c80b990f38e09f0e3469ee4dab6bdd3487b611244409e6277c7a414db66f9"
-      }
-    ],
-    "caveats": "shp为2010区划未逐一核对区划变动(仅以人口跳变>20%为代理剔除72县);方向一致率0.514的95%CI约±0.02,远低于0.65门槛;结论支撑本仓库坚持行政普查原表、拒绝格网变化推断的纪律。"
+  "stop_conditions": [
+   "P/H口径差>3月(实际约2月,通过)",
+   "数值为负或矛盾"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "xuwen_G_first.json",
+    "sha256": "1e6791c6a3c2d5d46553bba74cdd7a71b346b1636c422588cf216e2fb3316305"
+   }
+  ],
+  "caveats": "P=七普11月1日/H=年末12月31日,差约2月;G含自然增长效应未分离;单县验证,需更多县确认公式稳定性;湛江统计年鉴同表有分县迁入迁出户籍人口数可直接核对。"
+ },
+ {
+  "claim_id": "GNET.national-2020.stock.2026-12",
+  "statement": "全国县级户籍在外人口存量G首次规模化测量:2020期1991干净县合计2.39亿人(H源=县域统计年鉴面板原始sheet,SHA256 69a65b63daee77d7;I源=七普分县迁入表;P源=七普常住;主键=行政区划代码)。TOP10为固始78.11/霍邱71.75/临泉68.39/五华64.57/颍上63.85/邓州63.73/安岳61.97/上蔡61.70/利辛59.63/雷州59.25万——全部位于豫皖粤川劳务输出带。",
+  "main_metric": {
+   "name": "national_G_stock_2020",
+   "direction": "measurement",
+   "threshold": "合计≈2.39亿,与七普跨县流动人口3.3亿量级相符"
   },
-  {
-    "claim_id": "URNET.outflow-anchor-deepening.2026-12",
-    "statement": "流出市锚点面板(2010六普/2024公报,全verified,无插值):阜新G-10.45→-21.30万、齐齐哈尔-31.41→-132.70万(缺口翻两番)、菏泽-130.03→-167.42万、黄冈-126.20→-142.66万——四市缺口2010→2024全部深化;对照重庆-418.83→-214.25万(收窄204.58万)为唯一改善样本。",
-    "main_metric": {
-      "name": "G_deepen_2010_2024",
-      "direction": "lower_better",
-      "threshold": "四弱流出市深化为负值(缺口扩大);重庆收窄为正"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:流出市缺口随机收窄或企稳;替代解释:缺口扩大仅源于户籍机械变动——被重庆收窄的对照样本削弱",
-      "params": {
-        "fuxin": -10.85,
-        "qiqihar": -101.29,
-        "heze": -37.39,
-        "huanggang": -16.46,
-        "chongqing": 204.58
-      }
-    },
-    "stop_conditions": [
-      "任一锚点数据非官方原表",
-      "普查基准跳变未标记"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "outflow_anchor_panel.json",
-        "sha256": "9c7b36faa6dcd0f7229c6cfe954151c5ad35eee1d426b70ff11dc09199eeeddb"
-      }
-    ],
-    "caveats": "G变化跨越普查口径调整,只作形态(深化/收窄)不做年度流量解读;户籍锚点来自图灵原始sheet(2010)+公报(2024);与主回归流入斜率互补——流出侧形态证据仍不支持缺口自发修复,T9精明收缩是现实路径。"
+  "zero_model": {
+   "type": "threshold",
+   "definition": "若合计偏离3.3亿±50%则管线系统性错误",
+   "params": {
+    "lower": 1.65,
+    "upper": 4.95
+   }
   },
-  {
-    "claim_id": "URNET.hidden-shrinkers-scan.2026-12",
-    "statement": "2594个县级单元(六普→七普普查实数,剔除区划跳变±60%代理):514县(19.8%)在市域总人口增长的同时本县人口下降(中位降幅-5.42%);932县市县双降;917县市县同增。北京/上海/南京/天津/长春等大城市均有内城区列入隐藏收缩——大城市增长同样掩盖内部转移。",
-    "main_metric": {
-      "name": "hidden_shrinker_share",
-      "direction": "higher_better(作为发现规模)",
-      "threshold": "n>=200 判系统性现象"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:市域增长则县域普遍同增(隐藏收缩<5%)——被19.8%强烈否定",
-      "params": {
-        "hidden": 514,
-        "share_pct": 19.8,
-        "double": 932,
-        "rising": 917,
-        "median_hidden_decline_pct": -5.42
-      }
-    },
-    "stop_conditions": [
-      "区划跳变县未剔除",
-      "县级普查数含插补"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "hidden_shrinkers_scan.json",
-        "sha256": "cfcc98542e41b4b75554b7f9a7959253382881f33ba1e831ba28689e01a56ca5"
-      },
-      {
-        "name": "hidden_shrinkers_full.csv",
-        "sha256": "0e18fca86d67826acd24b17900431b2fdaaf0dd9e58eb6982a4143665e0bf3d4"
-      }
-    ],
-    "caveats": "区划跳变仅以±60%增速为代理排除,未逐一核对边界调整;大城市内城区下降可能含人户分离统计效应;政策含义:收缩判据必须下沉到县级,与菏泽分解结论一致。"
+  "refutation": "任一TOP10县与独立来源(人口和就业年鉴2021)H偏差>2%即证伪"
+ },
+ {
+  "claim_id": "GNET.delta-2010-2020.87pct.2026-12",
+  "statement": "全国县级户籍在外存量十年近乎翻倍:2010期1700干净县约1.28亿→2020期1991县约2.39亿(+87%);两期可比1514县中流出加深县占绝对多数;上海黄浦区G由-7.9万翻转至+45.9万(内城置换十年完成吸入→吐出翻转)。",
+  "main_metric": {
+   "name": "delta_G_stock",
+   "direction": "higher_means_more_outflow",
+   "threshold": "+87%"
   },
-  {
-    "claim_id": "URENG.diagnostic-veto-consistency.2026-12",
-    "statement": "回灌回测发现引擎否决/推荐脱钩bug(红线3否决T4后画像匹配仍推荐T4);修复为否决一致性闸门(推荐命中已否决模型→降级E5底账)。修复后514隐藏收缩县在保守口径(pop_trend由普查增速推导,五维中性默认2.5,全部标记需现场核验)下:红线3触发514/514,推荐分布100%降级为E5底账治理,零县被错误推荐梯度型三级系统。",
-    "main_metric": {
-      "name": "inconsistent_rec_rate",
-      "direction": "lower_better",
-      "threshold": "修复后=0%"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "修复前不一致率100%(514/514推荐T4同时T4被否决);修复后为0",
-      "params": {
-        "before_inconsistent": 514,
-        "after_inconsistent": 0,
-        "redline3": 514
-      }
-    },
-    "stop_conditions": [
-      "引擎测试失败",
-      "诊断核心语义被改变(本修复仅拦截已否决推荐,不改变任何非冲突路径)"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "hidden_shrinkers_diagnostic.json",
-        "sha256": "34c899438777a5d715d1c950d835a37744f575b1ea48965e4cfc9a3399c1aad5"
-      }
-    ],
-    "caveats": "五维(fiscal/org/property/connectivity/market)为中性默认2.5——分布为保守下限画像;县级现场核验后经configs/county_intake覆盖可细化到T9/T6路径;unittest 5/5通过。"
+  "zero_model": {
+   "type": "threshold",
+   "definition": "若2010-2020存量变化<20%或为负,则十年流出加深命题被证伪",
+   "params": {
+    "min_growth_pct": 20
+   }
   },
-  {
-    "claim_id": "URTYP.mechanism-model-v01.2026-12",
-    "statement": "三轴机制模型(收缩深度×虹吸强度×机构背离)14县实测:H1最大类占比>=40%通过(T-B 57.1%);H2 T-A与T-B背离差>=1未通过(0.12);H3 Spearman(收缩深度,背离)<=-0.3未通过且符号相反(+0.656)——诊断为Z轴覆盖伪影(冲突标记集中于浅收缩新采县,深收缩县缺编制床位致Z=0),v0.2须补齐Z后重测。",
-    "main_metric": {
-      "name": "H1_max_class_share",
-      "direction": "higher_better",
-      "threshold": ">=40%"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:类型分布均匀(最大类<40%)且背离与收缩深度无关(|rho|<0.3)——H1否定均匀零假设;H2/H3的方向性预测未被支持",
-      "params": {
-        "H1": 57.1,
-        "H2_gap": 0.12,
-        "H3_rho": 0.656
-      }
-    },
-    "stop_conditions": [
-      "Z轴可得县<5(当前恰为5,已处边界)",
-      "样本<10县"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "部分通过(H1通过;H2/H3未获支持,附失败诊断)",
-    "evidence": [
-      {
-        "name": "typology_mechanism.json",
-        "sha256": "11d2744036fb8e1033e542ce90bbfcc7e0e5619be3362e1fb89f82456380866b"
-      }
-    ],
-    "caveats": "n=14功效低,H2/H3为未获支持而非被否定;阈值为固定约定未扫敏感性;H3正号本质是采集批次与收缩深度的混淆——该诊断本身是模型价值;无因果声明。"
+  "refutation": "区划变更未对应县(安阳/苍南/偃师)单独标注,重构边界后若dG符号反转超30%样本则ΔG格局不可靠"
+ },
+ {
+  "claim_id": "GNET.validation.triple.2026-12",
+  "statement": "G估计三重独立验证通过:①与政府年鉴直采面板19条重叠记录中位偏差0.00%(仅同名县误配1条已由复合键消除);②与人口和就业年鉴2021的11个县级核验点10个偏差<0.6%(郸城-8.42%唯一异常已标记);③雷州59.25万与湛江年鉴独立管线精确一致。",
+  "main_metric": {
+   "name": "median_overlap_deviation",
+   "direction": "lower_better",
+   "threshold": "<0.1%"
   },
-  {
-    "claim_id": "URTYP.two-stage-514.2026-12",
-    "statement": "v0.3两段式第一段:X×Y两轴(阈值-15%/8%固定)铺满514隐藏收缩县——T-D 67.5%/T-C 22.4%/T-B 7.4%/T-A 2.7%。H1大样本通过(最大类67.5%>=40%)但最大类由n=14时的T-B反转为T-D,证实试点选样(按流失最深排序)过采样重度类型;重度类型合计仅10.1%。H4(外圈省衰定占比更高)未获支持(z=0.28);H5(T-B县均流失>T-D)通过(-9.07vs-2.63万)。14县台账归属:T-A恰=4内城区,T-B=9县域型,支持两段式设计。",
-    "main_metric": {
-      "name": "H1_max_share_514",
-      "direction": "higher_better",
-      "threshold": ">=40%"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:514县类型分布均匀(最大类<40%)——被67.5%否定;小样本H1通过原因=机制 的替代解释(选样偏差)被大样本证实",
-      "params": {
-        "T-D": 67.5,
-        "T-C": 22.4,
-        "T-B": 7.4,
-        "T-A": 2.7,
-        "H4_z": 0.28,
-        "H5_TB": -9.07,
-        "H5_TD": -2.63
-      }
-    },
-    "stop_conditions": [
-      "样本<300县",
-      "阈值未固定即比较"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)",
-    "evidence": [
-      {
-        "name": "typology_514.json",
-        "sha256": "c3d1c634a6c11d6b97c6bf1c37c836c81504949d94c22abcb382f4b019d5b2e0"
-      }
-    ],
-    "caveats": "T-A判定依赖市域增速>=8%,对超大城市外圈县可能低估;类型描述性无因果;Z机构层仍限5县双值子样本;514样本本身是隐藏收缩县(市增县减),不是全国县的代表——分布结论限于该子总体。"
+  "zero_model": {
+   "type": "threshold",
+   "definition": "任一验证层中位偏差>1%则三角组装规程失效",
+   "params": {
+    "max_median_pct": 1.0
+   }
   },
-  {
-    "claim_id": "URNET.heze-annual-G-panel.2026-12",
-    "statement": "菏泽2014-2024年度净迁移面板(常住:年鉴汇编2014-2022+公报2023/2024;户籍:图灵原始+公报):10个年度G值连续可测——G从-146.8万(2014)稳定于-145~-153区间(2014-2022),2023=-157.35、2024=-167.42,G率-17.4%→-19.68%。流出深化在年度尺度成立;2014→2018常住增长(843.8→876.5)与缺口扩大并存,证明常住增长不改变净流出方向。",
-    "main_metric": {
-      "name": "G_2024_minus_2014",
-      "direction": "lower_better",
-      "threshold": "2024缺口深于2014即判深化"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:年度G无系统性深化(在±5万内波动)",
-      "params": {
-        "G2014": -146.8,
-        "G2024": -167.42,
-        "delta": -20.62
-      }
-    },
-    "stop_conditions": [
-      "2024口径修订核对后发现序列断裂",
-      "常住汇编值与原表不符"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "heze_annual_panel.json",
-        "sha256": "44568c1187422a19e459f01117dc692848db879ddf4bb1670390a21108e64fce"
-      }
-    ],
-    "caveats": "2020户籍缺失留空不插值;2023→2024常住-12.73万在2024口径修订核对前不平滑(method_break字段);常住2014-2022为第三方汇编待原表核验;年度面板目前仅菏泽一城,流出斜率识别仍需第二城。"
+  "refutation": "新增核验点若系统性偏向某一方向(而非随机)则H面板存在选择性偏差"
+ },
+ {
+  "claim_id": "GNET.quality.flags137.2026-12",
+  "statement": "全量质量标记如实登记:89县H疑似常住人口复制(|H-P|/P<1%且为流入型)+48县H疑似列错位(H<0.55P)合计137县剔除不参与估计;29跨市同名县因历史名称合并交叉错配,以迁入≤常住约束穷举还原(53行无唯一解整组丢弃);插值sheet全部弃用。",
+  "main_metric": {
+   "name": "flagged_counties",
+   "direction": "measurement",
+   "threshold": "137/2685=5.1%"
   },
-  {
-    "claim_id": "URNET.county-migration-full.2026-12",
-    "statement": "两期县级净迁移表v2: 用2020普查表3\"本县(市、区)\"列≈H(本县人户一致)替代不可得的公安户籍,配合H2010(2010表同列)→2621县双期NP=P−H净迁移可测;NP_change十年变化=-11305万;净迁入0县/净流出2620县;NP_direction:净迁入增加89/净流出增加2510。",
-    "main_metric": {
-      "name": "two_period_counties",
-      "direction": "higher_better",
-      "threshold": ">=2000"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:两期可匹配县<1000",
-      "params": {
-        "n_matched": 2621,
-        "NP2020": -19579.0,
-        "NP2010": -8272.0,
-        "NPchg": -11305.0,
-        "net_in_counties": 0,
-        "net_out_counties": 2620
-      }
-    },
-    "stop_conditions": [
-      "两期匹配<1000"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "county_migration_full_v2.csv",
-        "sha256": "40943977fee0e477b2270531df4381126de364379233b1b04a368a2db20d0e45"
-      }
-    ],
-    "caveats": "H用普查表3本县列(本县人户一致)而非公安户籍——两者差异=户籍迁移未落地者;I仅含跨县迁入(不含本县乡镇间);自然增长未分离;区划变动±60%代理剔除;县名跨市重名用(city,county)复合键处理。"
+  "zero_model": {
+   "type": "other",
+   "definition": "标记若实际未剔除(残留于估计)则全部G结果不可信",
+   "params": {}
   },
-  {
-    "claim_id": "URNET.xuwen-G-first.2026-12",
-    "statement": "徐闻县G=I−(P−H)首次县级全链条真实计算:P2020=63.33万(七普),H2020=79.17万(湛江统计年鉴2022年末公安户籍),I2020=3.89万(普查跨县迁入)→NP2020=−15.84万(净流出),G2020=19.73万(推算流出),I/|NP|=0.246(纯流出县)。公式G=I−(P−H)方法论验证通过。",
-    "main_metric": {
-      "name": "G_computed",
-      "direction": "higher_better(方法论突破)",
-      "threshold": "G>0且P<H(净流出县应有关系)"
-    },
-    "zero_model": {
-      "type": "other",
-      "definition": "零假设:公式在县级不可运行(数据缺口无法弥合)——被反向证伪",
-      "params": {
-        "P": 63.33,
-        "H": 79.17,
-        "I": 3.89,
-        "NP": -15.84,
-        "G": 19.73,
-        "ratio": 0.246
-      }
-    },
-    "stop_conditions": [
-      "P/H口径差>3月(实际约2月,通过)",
-      "数值为负或矛盾"
-    ],
-    "research_phase": "Confirmatory",
-    "verdict": "通过",
-    "evidence": [
-      {
-        "name": "xuwen_G_first.json",
-        "sha256": "1e6791c6a3c2d5d46553bba74cdd7a71b346b1636c422588cf216e2fb3316305"
-      }
-    ],
-    "caveats": "P=七普11月1日/H=年末12月31日,差约2月;G含自然增长效应未分离;单县验证,需更多县确认公式稳定性;湛江统计年鉴同表有分县迁入迁出户籍人口数可直接核对。"
-  }
+  "refutation": "抽验被剔县若≥30%实际为真实户籍值,则标记规则过严需修订阈值"
+ }
 ]
