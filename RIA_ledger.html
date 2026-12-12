@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIA 台账 · 14 县妇幼资源账面与实况</title>
+<style>
+:root{--ink:#1a1a2e;--sub:#666;--line:#e4e7ee;--blue:#1f5c8b;--bg:#f7f8fa;--ok:#1e8e4e;--bad:#c0392b;--gold:#c9a227}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(150deg,#14273f,#1f5c8b);color:#fff;padding:30px 28px;border-radius:0 0 16px 16px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:13px;opacity:.88}
+.toolbar{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+.toolbar input,.toolbar select{font-family:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.toolbar input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#D9E2F3;color:#1F3864;font-size:12px;padding:8px 9px;text-align:left;position:sticky;top:0}
+td{padding:8px 9px;border-bottom:1px solid #eef1f6;vertical-align:top}
+tr:hover td{background:#f4f8fd}
+.badge{font-size:11px;font-weight:700;border-radius:12px;padding:2px 9px;color:#fff;white-space:nowrap}
+.s-verified{background:#1e8e4e}.s-third{background:#5b7aa2}.s-conflict{background:#c9a227}.s-blocked{background:#999}.s-thirdp{background:#2a7ab0}
+.ratebar{display:inline-block;vertical-align:middle;width:70px;height:8px;background:#e8edf4;border-radius:4px;margin-right:6px;position:relative}
+.ratebar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#1f5c8b}
+.low{color:#c0392b;font-weight:700}.mid{color:#c9a227;font-weight:700}.hi{color:#1e8e4e;font-weight:700}
+.note{background:#FFF7E0;border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:12.5px;color:#6B5200;margin:14px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--blue)}
+.kpi span{font-size:11.5px;color:var(--sub)}
+@media print{header,.toolbar{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<h1>RIA 台账 · 14 县妇幼资源：账面与实况</h1>
+<p>隐藏收缩重度县妇幼机构公开信息台账。核心看点：开放率（实际开放÷编制床位）、每千常住妇幼床位、双源冲突与结构倒挂标记。数据逐条标源标年份，冲突一律不裁决。</p>
+</div></header>
+<div class="wrap">
+<div class="kpi">
+<div><b>14</b><span>县（试点+扩采）</span></div>
+<div><b>71.4%</b><span>≥2 核心字段覆盖率（判据 70%）</span></div>
+<div><b>44.3%</b><span>东城开放率（verified 级公告）</span></div>
+<div><b>2.2×</b><span>息县 在编÷编制 倒挂</span></div>
+<div><b>2</b><span>AI 农场文拦截</span></div>
+<div><b>4</b><span>双源冲突未裁决</span></div>
+</div>
+<div class="toolbar">
+<input id="q" placeholder="搜索县 / 市 / 省 / 口径关键词…">
+<select id="fS"><option value="">全部状态</option><option>verified_pub</option><option>third_party</option><option>conflict_需复核</option><option>blocked</option></select>
+<button style="font-family:inherit;font-size:14px;padding:8px 16px;border:none;border-radius:9px;background:var(--blue);color:#fff;cursor:pointer" onclick="window.print()">打印</button>
+</div>
+<div id="tbl"></div>
+<div class="note"><b>读法与边界：</b>开放率仅对有“编制+开放”双值的县计算（5/14）；<b>使用率（占用÷开放）与本表开放率（开放÷编制）是两个指标，禁止混用</b>。每千常住床位为妇幼机构单口径，不可与全县总床位参考带比较。conflict 行只列示、不进任何结论。数据年代 2013–2026 不齐，逐行见“年份”列。逐案断链数据（建卡/访视/转诊反馈）公开不可得，列为外协现场项——本页不构成断链率。</div>
+</div>
+<script>
+const D=[{"province": "天津", "city": "天津", "county": "滨海新区", "pop": 206.7318, "beds": 156.0, "authorized": 164.0, "staff": 418.0, "tech": 350.0, "open_rate": 95.1, "beds_per_1000": 0.075, "shrink": NaN, "city_g": 7.25, "status": "conflict_需复核", "source": "丁香园/39就医/巢内网(塘沽妇产医院=原塘沽妇幼)", "caliber": "★开放床位156 vs 128两源矛盾;职工418含合同72;数据年代2014前后;滨海有多家妇幼机构(塘沽/大港/汉沽),单机构不代表全区——区级聚合口径待建", "year": "2014-2021混合(机构页)"}, {"province": "江苏", "city": "南京", "county": "鼓楼区", "pop": 13.6167, "beds": NaN, "authorized": NaN, "staff": 63.0, "tech": NaN, "open_rate": NaN, "beds_per_1000": NaN, "shrink": NaN, "city_g": 16.38, "status": "third_party", "source": "健康之路/大众养生网(鼓楼妇幼所,原下关合并)", "caliber": "★结构发现:区级为“妇幼保健所”建制,无住院床位(63-66职工两源微差取63)——内城区断链审计中“分娩/高危”环节必然外转,默认转诊市院", "year": "2013-2017(机构页)"}, {"province": "吉林", "city": "长春", "county": "榆树市", "pop": 83.6098, "beds": 170.0, "authorized": NaN, "staff": 256.0, "tech": NaN, "open_rate": NaN, "beds_per_1000": 0.203, "shrink": NaN, "city_g": 3.42, "status": "third_party", "source": "健康160机构页(weixin.91160.com)+家庭医生在线(老院区99床/263人,历史口径)", "caliber": "新老院区两代数据并存:新院区开放170/在岗256 vs 老院区99床/在册263——取新院区并标注;二甲,挂第二人民医院牌子", "year": "2025(新院区)"}, {"province": "吉林", "city": "长春", "county": "九台区+德惠市+中韩（长春）国际合作示范区", "pop": 129.1492, "beds": NaN, "authorized": NaN, "staff": NaN, "tech": NaN, "open_rate": NaN, "beds_per_1000": NaN, "shrink": NaN, "city_g": 3.42, "status": "blocked", "source": "39健康(空壳页)+百科文库(农场文)", "caliber": "拒收说明:百科文库“德惠医疗机构名单”为AI农场文(德惠二中列ICSI/PGD、“东南社区位于四川南充”等荒谬项),无可靠公开数据——合并口径县+数据污染双原因标blocked", "year": ""}, {"province": "江苏", "city": "南京", "county": "秦淮区", "pop": 74.0809, "beds": 80.0, "authorized": NaN, "staff": 21.0, "tech": NaN, "open_rate": NaN, "beds_per_1000": 0.108, "shrink": NaN, "city_g": 16.38, "status": "third_party", "source": "百度百科(秦淮妇幼所:职工21/病床80)", "caliber": "转诊链:南京市妇幼绿色通道+分级建档(秦淮政协2016提案文件);反馈返回率无公开值;病床80为年代不明词条值", "year": "年代不明(百科)"}, {"province": "四川", "city": "德阳", "county": "中江县", "pop": 94.6019, "beds": 80.0, "authorized": 110.0, "staff": 159.0, "tech": NaN, "open_rate": 72.7, "beds_per_1000": 0.085, "shrink": NaN, "city_g": 2.17, "status": "third_party", "source": "https://dxy.com/hospital/10217", "caliber": "服务人口142万为全县户籍口径;开放80<编制110须分列", "year": "未标(dxy)"}, {"province": "北京", "city": "北京", "county": "东城区", "pop": 70.8829, "beds": 70.0, "authorized": 158.0, "staff": 291.0, "tech": NaN, "open_rate": 44.3, "beds_per_1000": 0.099, "shrink": NaN, "city_g": 11.63, "status": "third_party+", "source": "东城区卫健委招聘公告(北京市人社局平台转载,含医院简介)", "caliber": "★分娩量断崖(2000→260,-87%)与开放率44.3%同院同证;医联体(协和专家坐诊)替代部分上转;转诊反馈返回率无公开值", "year": "2025-05"}, {"province": "湖南", "city": "娄底", "county": "双峰县", "pop": 68.5917, "beds": 110.0, "authorized": NaN, "staff": NaN, "tech": NaN, "open_rate": NaN, "beds_per_1000": 0.16, "shrink": NaN, "city_g": 1.12, "status": "third_party", "source": "百度百科(新院开业公告转载)", "caliber": "旧版词条职工68人为历史口径已过期;新院开放110张;妇产科连续12年孕产妇零死亡(宣传口径待核)", "year": "2021新院开业"}, {"province": "山东", "city": "青岛", "county": "平度市", "pop": 119.1348, "beds": 150.0, "authorized": NaN, "staff": 180.0, "tech": NaN, "open_rate": NaN, "beds_per_1000": 0.126, "shrink": NaN, "city_g": 15.57, "status": "conflict_需复核", "source": "好大夫在线(150床/180人)+平度政务网装备配置页(床位100张)", "caliber": "★口径冲突:政务网100床 vs 好大夫150床——两独立来源矛盾,未裁决,标需复核;政务网为2026-05最新", "year": "未标(好大夫)/2026-05(政务网100床)"}, {"province": "湖北", "city": "武汉", "county": "硚口区", "pop": 66.6661, "beds": NaN, "authorized": NaN, "staff": NaN, "tech": 42.0, "open_rate": NaN, "beds_per_1000": NaN, "shrink": NaN, "city_g": 26.76, "status": "conflict_需复核", "source": "丁香园(专技42/2008二甲)+百度百科(二乙,2021登记)", "caliber": "★等级冲突:二甲(2008获评)vs 二乙(百科现述);无床位公开值", "year": "2021(dxy)"}, {"province": "吉林省", "city": "长春", "county": "公主岭市", "pop": 86.2313, "beds": 100.0, "authorized": NaN, "staff": 243.0, "tech": 143.0, "open_rate": NaN, "beds_per_1000": 0.116, "shrink": -21.1, "city_g": 3.42, "status": "third_party", "source": "丁香园+药房网商城(床位100)", "caliber": "两源职工/床位一致;生育保险唯一定点", "year": "未标(dxy/药房网)"}, {"province": "河南省", "city": "信阳", "county": "息县", "pop": 66.6168, "beds": 80.0, "authorized": 86.0, "staff": 393.0, "tech": NaN, "open_rate": 93.0, "beds_per_1000": 0.12, "shrink": -16.08, "city_g": 1.35, "status": "third_party", "source": "京东健康医院页+漯河医专就业网(机构自述)", "caliber": "★编制异常:实际编制86<在职在编190<职工393——超编+编外大量,RIA关键异常点;与郑大三附院医联体", "year": "未标(京东健康/就业网,两源一致)"}, {"province": "山东省", "city": "威海", "county": "乳山市", "pop": 46.4078, "beds": 26.0, "authorized": 35.0, "staff": 74.0, "tech": 57.0, "open_rate": 74.3, "beds_per_1000": 0.056, "shrink": -18.94, "city_g": 2.5, "status": "conflict_需复核", "source": "乳山市政府网+威海公共企事业信息公开平台", "caliber": "★三源三值:开放26(政府机构页)/床位19(信息公开平台)/核定35(2026资源配置)——未裁决;与市人民医院合并运营管理", "year": "2026-04(核定35)/机构页(26/74)"}, {"province": "安徽省", "city": "滁州", "county": "定远县", "pop": 67.1361, "beds": 41.0, "authorized": NaN, "staff": 95.0, "tech": 83.0, "open_rate": NaN, "beds_per_1000": 0.061, "shrink": -13.84, "city_g": 1.9, "status": "conflict_需复核", "source": "定远县政府网(41床/95人/卫技83)+大众养生网(65/131)", "caliber": "★政府41床/95人 vs 商业65床/131人(或为搬迁前后);35jk页面称280床/一级甲等/国家级重点学科判AI农场文拒收;一级甲等但自述筹建1000床大楼", "year": "2026-11(政府网)/年代不明(商业页65/131)"}];
+const cls={'verified_pub':'s-verified','third_party':'s-third','conflict_需复核':'s-conflict','blocked':'s-blocked','third_party+':'s-thirdp'};
+function rateCell(v){
+  if(v==null) return '<span style="color:#aaa">—</span>';
+  const c=v<50?'low':(v<75?'mid':'hi');
+  return `<span class="ratebar"><i style="width:${Math.min(v,100)}%;background:${v<50?'#c0392b':(v<75?'#c9a227':'#1e8e4e')}"></i></span><span class="${c}">${v}%</span>`;
+}
+function render(){
+  const q=document.getElementById('q').value.trim(),fs=document.getElementById('fS').value;
+  const rows=D.filter(r=>(!fs||r.status.startsWith(fs))&&(!q||[r.province,r.city,r.county,r.caliber].join(' ').includes(q)));
+  document.getElementById('tbl').innerHTML=`<table><tr><th>县</th><th>省市</th><th>常住(万)<br>2020普查</th><th>编制<br>床位</th><th>开放<br>床位</th><th>开放率</th><th>床/千<br>常住</th><th>职工</th><th>卫技</th><th>收缩%</th><th>市域%</th><th>状态</th><th>年份</th><th>口径/冲突注记</th></tr>`+
+  rows.map(r=>`<tr>
+   <td><b>${r.county}</b></td><td>${r.province}·${r.city}</td>
+   <td>${r.pop?r.pop.toFixed(1):'—'}</td>
+   <td>${r.authorized??'—'}</td><td>${r.beds??'—'}</td>
+   <td>${rateCell(r.open_rate)}</td>
+   <td>${r.beds_per_1000??'—'}</td>
+   <td>${r.staff??'—'}</td><td>${r.tech??'—'}</td>
+   <td style="color:#c0392b;font-weight:700">${r.shrink}</td><td style="color:#1e8e4e">+${r.city_g}</td>
+   <td><span class="badge ${cls[r.status]||'s-third'}">${r.status}</span></td>
+   <td style="font-size:11.5px;color:#888">${r.year}</td>
+   <td style="font-size:11.5px;color:#666;max-width:260px">${r.caliber}</td></tr>`).join('')+`</table>`;
+}
+['q','fS'].forEach(i=>document.getElementById(i).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
