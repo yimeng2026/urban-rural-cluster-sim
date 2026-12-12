@@ -1,56 +1,118 @@
 # -*- coding: utf-8 -*-
-"""六普/七普县级迁移构造器(2026-12-12,方向1/2解锁通道)
-   方法(国家统计局答复确认口径可比,《地理科学进展》2026县域研究已实际使用):
-     I_i = 县迁入人口(普查分县资料:本省其他县+省外分类加总)
-     P_i = 常住;H_i = 户籍;NP_i = P_i − H_i
-     流出 G_i = I_i − NP_i = I_i − (P_i − H_i)
-   可实现:县级总流入/总流出/净迁移(2010与2020两期,十年变化)
-   不可实现:完整县-县OD矩阵(分县资料只有来源类别,非具体来源县)——显式声明
-   输入:panel/census_migration_input.csv(待用户从《中国人口普查分县资料》提取)
-        列:year,city_code,county_code,county,in_province_other,in_outside_province,(可选)in_local_other_township
-   本脚本:①生成输入模板 ②提供构造函数与合成自测 ③真实输入到位后一键出表"""
+"""普查县级迁移构造器 v2(2026-12-12)——按用户核定口径重构
+   三表:
+   ① inflow_raw_2010  六普各县原始迁入分类
+   ② inflow_raw_2020  七普各县原始迁入分类
+   ③ inflow_panel_2010_2020  行政区划统一+跨县迁入+推算流出+净迁移
+   字段(15,用户核定): county_code,county_name,prefecture,province,census_year,
+     local_inflow,intra_province_inflow,inter_province_inflow,total_inflow,
+     resident_population,registered_population,net_migration,estimated_outflow,data_status,source
+   核心关系: estimated_outflow = (intra+inter) − (resident − registered)
+     跨县迁入=省内其他县+省外,不含本县内部乡镇间迁入
+   三条保留规则:
+   R1 2010年市辖区内部流动校正: 设区城市内跨区流动须扣"其中市辖区内人户分离人口",
+      不直接全计跨县流入→新增 correction_2010_intra_urban 字段(原始/校正两列都保留)
+   R2 常住与户籍不同来源口径标记: population_caliber/registered_caliber 列
+   R3 行政区划撤并不当流入/流出: 行政区划调整引起的P/H变化标 method_break='boundary_change',
+      不计入迁移读数
+   状态分级沿用工具包: raw_observed/computed/missing,不伪装缺失为完成。"""
 import os,json,sys
 import pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')
 REPO=r'D:\_urbansim_work\urban_rural_cluster_sim'
-TPL=os.path.join(REPO,'panel','census_migration_input_TEMPLATE.csv')
+PANEL_DIR=os.path.join(REPO,'panel')
 
-TEMPLATE_COLS=['year','city_code','county_code','county','in_province_other','in_outside_province','source_book_page']
+RAW_COLS=['county_code','county_name','prefecture','province','census_year',
+ 'local_inflow','intra_province_inflow','inter_province_inflow',
+ 'correction_2010_intra_urban','resident_population','resident_caliber',
+ 'registered_population','registered_caliber','boundary_change_flag','source']
+PANEL_COLS=['county_code','county_name','prefecture','province','census_year',
+ 'local_inflow','cross_county_inflow','total_inflow','resident_population',
+ 'registered_population','net_migration','estimated_outflow','data_status','source']
 
-def make_template():
-    if not os.path.exists(TPL):
-        pd.DataFrame(columns=TEMPLATE_COLS).to_csv(TPL,index=False,encoding='utf-8-sig')
-    return TPL
+def make_templates():
+    for yr in (2010,2020):
+        p=os.path.join(PANEL_DIR,f'inflow_raw_{yr}_TEMPLATE.csv')
+        if not os.path.exists(p):
+            pd.DataFrame(columns=RAW_COLS).to_csv(p,index=False,encoding='utf-8-sig')
+    p=os.path.join(PANEL_DIR,'inflow_panel_2010_2020_TEMPLATE.csv')
+    if not os.path.exists(p):
+        pd.DataFrame(columns=PANEL_COLS).to_csv(p,index=False,encoding='utf-8-sig')
+    return [os.path.join(PANEL_DIR,f'inflow_raw_{y}_TEMPLATE.csv') for y in (2010,2020)]+[p]
 
-def construct(df_input, df_ph):
-    """df_ph: panel/hidden_shrinkers_full.csv 同构(P/H已有) 或含 popu_2010/2020 与 hukou 的表"""
-    m=df_input.merge(df_ph,on=['year','county'],how='left',suffixes=('','_ph'))
-    m['I']=m.in_province_other+m.in_outside_province
-    m['NP']=m['P']-m['H']
-    m['G_out']=m['I']-m['NP']
-    bad=m[(m.G_out<0)|(m.I.isna())]
-    return m,{'n':len(m),'negative_G_out_rows':len(bad),
-              'note':'G_out<0 表示口径不一致(如迁入分类含本地乡镇/户籍口径错位),须逐行核查不强行截断'}
+def build_panel(df_raw):
+    """raw(两期拼接,含15字段+correction列) → 三表之③ 主表
+       规则: 跨县迁入=intra+inter−correction_2010_intra_urban(仅2010年生效,2020恒0)
+             estimated_outflow=cross_county_inflow−(resident−registered)
+             data_status: raw_observed(原始分类)/computed(推算)/missing(关键缺失)"""
+    d=df_raw.copy()
+    d['correction_2010_intra_urban']=d.get('correction_2010_intra_urban',0).fillna(0)
+    d['cross_county_inflow']=(d.intra_province_inflow.fillna(0)+d.inter_province_inflow.fillna(0)
+                              -d.correction_2010_intra_urban)
+    d['total_inflow']=d.local_inflow.fillna(0)+d.cross_county_inflow
+    d['net_migration']=d.resident_population-d.registered_population
+    d['estimated_outflow']=d.cross_county_inflow-d.net_migration
+    def status(r):
+        if pd.isna(r.cross_county_inflow) or pd.isna(r.net_migration): return 'missing'
+        if str(r.boundary_change_flag).strip() not in ('','0','nan','None'): return 'boundary_change(不计迁移读数)'
+        return 'computed'
+    d['data_status']=d.apply(status,axis=1)
+    return d[PANEL_COLS]
 
 def selftest():
-    # 合成:P=100,H=120,NP=-20,I=15 → G=35;负值检出:P=100,H=90,NP=10,I=5 → G=-5
-    di=pd.DataFrame([dict(year=2020,county='A',in_province_other=10,in_outside_province=5),
-                     dict(year=2020,county='B',in_province_other=3,in_outside_province=2)])
-    dp=pd.DataFrame([dict(year=2020,county='A',P=100,H=120),dict(year=2020,county='B',P=100,H=90)])
-    m,st=construct(di,dp)
-    assert m.iloc[0].G_out==35, m.iloc[0].G_out
-    assert st['negative_G_out_rows']==1
-    return {'selftest_pass':True,'cases':['正常:G_out=I−(P−H)=35','异常检出:负G_out标记不截断']}
+    raw=pd.DataFrame([
+      # 常规: 常住100,户籍90→NP=10; 跨县=20 → 流出10
+      dict(county_code='110101',county_name='A区',prefecture='北京',province='北京',census_year=2020,
+           local_inflow=5,intra_province_inflow=12,inter_province_inflow=8,correction_2010_intra_urban=0,
+           resident_population=100,registered_population=90,resident_caliber='census',
+           registered_caliber='hukou',boundary_change_flag=0,source='test'),
+      # 2010市辖区校正: 跨县40,校正10 → 有效30; 常住100户籍80→NP=20 → 流出10
+      dict(county_code='320102',county_name='B区',prefecture='南京',province='江苏',census_year=2010,
+           local_inflow=0,intra_province_inflow=25,inter_province_inflow=15,correction_2010_intra_urban=10,
+           resident_population=100,registered_population=80,resident_caliber='census',
+           registered_caliber='hukou',boundary_change_flag=0,source='test'),
+      # 负值不截断: 跨县5,常住100户籍90→NP=10 → 流出=-5(口径异常,标computed留痕)
+      dict(county_code='410201',county_name='C区',prefecture='开封',province='河南',census_year=2020,
+           local_inflow=2,intra_province_inflow=3,inter_province_inflow=2,correction_2010_intra_urban=0,
+           resident_population=100,registered_population=90,resident_caliber='census',
+           registered_caliber='hukou',boundary_change_flag=0,source='test'),
+      # 撤并不计迁移: boundary_change_flag=1
+      dict(county_code='330102',county_name='D区',prefecture='杭州',province='浙江',census_year=2020,
+           local_inflow=0,intra_province_inflow=50,inter_province_inflow=0,correction_2010_intra_urban=0,
+           resident_population=200,registered_population=150,resident_caliber='census',
+           registered_caliber='hukou',boundary_change_flag=1,source='test'),
+    ])
+    panel=build_panel(raw)
+    r1=panel[panel.county_name=='A区'].iloc[0]
+    r2=panel[panel.county_name=='B区'].iloc[0]
+    r3=panel[panel.county_name=='C区'].iloc[0]
+    r4=panel[panel.county_name=='D区'].iloc[0]
+    checks={k: bool(v) for k, v in {
+        'A流出10': abs(r1.estimated_outflow - 10) < 1e-9,
+        'B2010校正后流出10': abs(r2.estimated_outflow - 10) < 1e-9 and abs(r2.cross_county_inflow - 30) < 1e-9,
+        'C负流出不截断': abs(r3.estimated_outflow - (-5)) < 1e-9,
+        'D撤并标记': str(r4.data_status).startswith('boundary_change'),
+        'total_inflow含local': abs(r1.total_inflow - 25) < 1e-9,
+    }.items()}
+    return {'selftest_pass':all(checks.values()),'checks':checks}
 
 if __name__=='__main__':
-    t=make_template()
-    print('输入模板:',t)
-    print('自测:',json.dumps(selftest(),ensure_ascii=False))
-    doc={'date':'2026-12-12',
-     'method':'G_i = I_i − (P_i − H_i);I来自普查分县资料"本省其他县+省外"迁入分类(国家统计局确认2010/2020口径可比)',
-     'feasible':['县级总流入I','县级总流出G_out','净迁移NP','2010/2020两期十年变化'],
-     'not_feasible':['完整县-县OD矩阵(分县资料仅来源类别,非具体来源县)——不做无依据近似'],
-     'discipline':['G_out<0 不截断,逐行核查','本地其他乡镇列若存在须单列,不与省外混加','与户籍口径错位时标method_break'],
-     'waiting_for':'《中国人口普查分县资料》2010/2020分县迁入表(用户提取后填入模板)'}
+    files=make_templates()
+    st=selftest()
+    doc={'version':'v2.0','date':'2026-12-12',
+     '口径核定':'国家统计局2024-04-11答复:2010/2020县内迁入定义一致,省内迁入口径有可比基础',
+     '2010_special':'设区市内部跨区流动须扣"其中市辖区内人户分离人口"(地理学报2017核算研究),原始/校正两列都保留',
+     'three_tables':{'inflow_raw_2010':'六普各县原始迁入分类','inflow_raw_2020':'七普各县原始迁入分类',
+       'inflow_panel_2010_2020':'区划统一+跨县迁入+推算流出+净迁移'},
+     'core_relation':'estimated_outflow=(intra+inter−correction)−(resident−registered)',
+     'three_preserved_rules':['R1 2010市辖区人户分离校正(两列保留)','R2 常住/户籍不同来源口径标记',
+       'R3 行政区划撤并不当迁移(method_break/boundary_change)'],
+     'sources_located':{'2010':'中国2010年人口普查分县资料 表3(下载页已定位,积分制)',
+       '2020':'中国人口普查分县资料—2020 表3(下载页已定位,积分制)',
+       'geodata':'地球系统数据中心分县数据集(需订单审核)'},
+     'current_status':'口径已核验;原表已定位;完整数字表尚未提取——不伪装完成',
+     'templates':files,'selftest':st}
     json.dump(doc,open(os.path.join(REPO,'configs','census_migration_method.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=2)
-    print('SAVED configs/census_migration_method.json')
+    print(json.dumps(st,ensure_ascii=False,indent=1))
+    print('templates:',files)
+    print('SAVED configs/census_migration_method.json (v2.0)')

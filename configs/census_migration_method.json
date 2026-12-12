@@ -1,19 +1,38 @@
 {
+  "version": "v2.0",
   "date": "2026-12-12",
-  "method": "G_i = I_i − (P_i − H_i);I来自普查分县资料\"本省其他县+省外\"迁入分类(国家统计局确认2010/2020口径可比)",
-  "feasible": [
-    "县级总流入I",
-    "县级总流出G_out",
-    "净迁移NP",
-    "2010/2020两期十年变化"
+  "口径核定": "国家统计局2024-04-11答复:2010/2020县内迁入定义一致,省内迁入口径有可比基础",
+  "2010_special": "设区市内部跨区流动须扣\"其中市辖区内人户分离人口\"(地理学报2017核算研究),原始/校正两列都保留",
+  "three_tables": {
+    "inflow_raw_2010": "六普各县原始迁入分类",
+    "inflow_raw_2020": "七普各县原始迁入分类",
+    "inflow_panel_2010_2020": "区划统一+跨县迁入+推算流出+净迁移"
+  },
+  "core_relation": "estimated_outflow=(intra+inter−correction)−(resident−registered)",
+  "three_preserved_rules": [
+    "R1 2010市辖区人户分离校正(两列保留)",
+    "R2 常住/户籍不同来源口径标记",
+    "R3 行政区划撤并不当迁移(method_break/boundary_change)"
   ],
-  "not_feasible": [
-    "完整县-县OD矩阵(分县资料仅来源类别,非具体来源县)——不做无依据近似"
+  "sources_located": {
+    "2010": "中国2010年人口普查分县资料 表3(下载页已定位,积分制)",
+    "2020": "中国人口普查分县资料—2020 表3(下载页已定位,积分制)",
+    "geodata": "地球系统数据中心分县数据集(需订单审核)"
+  },
+  "current_status": "口径已核验;原表已定位;完整数字表尚未提取——不伪装完成",
+  "templates": [
+    "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_raw_2010_TEMPLATE.csv",
+    "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_raw_2020_TEMPLATE.csv",
+    "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_panel_2010_2020_TEMPLATE.csv"
   ],
-  "discipline": [
-    "G_out<0 不截断,逐行核查",
-    "本地其他乡镇列若存在须单列,不与省外混加",
-    "与户籍口径错位时标method_break"
-  ],
-  "waiting_for": "《中国人口普查分县资料》2010/2020分县迁入表(用户提取后填入模板)"
+  "selftest": {
+    "selftest_pass": true,
+    "checks": {
+      "A流出10": true,
+      "B2010校正后流出10": true,
+      "C负流出不截断": true,
+      "D撤并标记": true,
+      "total_inflow含local": true
+    }
+  }
 }
