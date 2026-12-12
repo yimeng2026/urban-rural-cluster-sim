@@ -60,3 +60,10 @@ python3 -m unittest discover -s tests -v
 ---
 
 **跨线连接层**：[映射表](https://github.com/yimeng2026/garden-crosswalk) · [领域模板](https://github.com/yimeng2026/garden-templates) · [端到端演示](https://github.com/yimeng2026/garden-demo) · [总索引](https://github.com/yimeng2026/garden-index)
+
+## 工具包（方向6 · 可复用规程）
+
+本项目沉淀的领域无关数据治理制度已打包：见 [`TOOLKIT.md`](TOOLKIT.md)。
+- 新领域接入教程：[`docs/toolkit_quickstart.md`](docs/toolkit_quickstart.md)（以县域教育资源审计为例，六步 30 分钟）
+- 许可：代码 MIT，数据与文档 CC BY 4.0 署名（见 `LICENSE`）；无偿公开模板，供他人申请复用，本人不申请专利、不持权益。
+- 实战检验：14 县试点（覆盖率 71.4%）、两次 AI 农场文拦截、四处双源冲突留痕、一次引擎 bug 回灌发现、一次自我更正。
