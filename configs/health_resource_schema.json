@@ -1,0 +1,43 @@
+{
+  "version": "v1.0",
+  "date": "2026-12-12",
+  "source": "用户提供标准字段+项目扩展(复合键/口径/状态)",
+  "fields": [
+    "city_code",
+    "county_code",
+    "year",
+    "hospital_count",
+    "health_center_count",
+    "health_beds",
+    "health_staff",
+    "licensed_physicians",
+    "registered_nurses",
+    "source_yearbook",
+    "source_table",
+    "statistical_scope",
+    "city",
+    "county",
+    "beds_authorized",
+    "beds_opened",
+    "opening_rate",
+    "staff_on_establishment",
+    "staff_total",
+    "source_url",
+    "status",
+    "method_break",
+    "notes"
+  ],
+  "rules": [
+    "必须保留行政区划代码,防止江北新区直管区/开发区/功能区与正式行政区重复统计",
+    "床位分编制/开放两列(账面vs实况原则)",
+    "机构数分医院/卫生院(结构维度)",
+    "逐行标statistical_scope(全市/市辖区/功能区)",
+    "跨表合并用(city_code,county_code,year)复合键"
+  ],
+  "sources_known": {
+    "南京": "2025年鉴表17-23(2024,逐区,已取得)",
+    "赣州": "表14-8(2023,逐县,已取得)",
+    "榆林": "表16-29(2023,已定位待提取)",
+    "丽水": "表9-24(2022,待核对)"
+  }
+}
