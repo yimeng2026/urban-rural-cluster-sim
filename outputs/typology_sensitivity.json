@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-12",
+  "sensitivity": {
+    "grid": [
+      {
+        "X_thr": -10,
+        "Y_thr": 5,
+        "TA": 11.3,
+        "TB": 12.5,
+        "TC": 31.9,
+        "TD": 44.4,
+        "severe": 23.8,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -10,
+        "Y_thr": 8,
+        "TA": 7.2,
+        "TB": 16.5,
+        "TC": 17.9,
+        "TD": 58.4,
+        "severe": 23.7,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -10,
+        "Y_thr": 12,
+        "TA": 3.3,
+        "TB": 20.4,
+        "TC": 8.8,
+        "TD": 67.5,
+        "severe": 23.7,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -15,
+        "Y_thr": 5,
+        "TA": 4.1,
+        "TB": 6.0,
+        "TC": 39.1,
+        "TD": 50.8,
+        "severe": 10.1,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -15,
+        "Y_thr": 8,
+        "TA": 2.7,
+        "TB": 7.4,
+        "TC": 22.4,
+        "TD": 67.5,
+        "severe": 10.100000000000001,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -15,
+        "Y_thr": 12,
+        "TA": 1.4,
+        "TB": 8.8,
+        "TC": 10.7,
+        "TD": 79.2,
+        "severe": 10.200000000000001,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -20,
+        "Y_thr": 5,
+        "TA": 1.9,
+        "TB": 2.7,
+        "TC": 41.2,
+        "TD": 54.1,
+        "severe": 4.6,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -20,
+        "Y_thr": 8,
+        "TA": 1.4,
+        "TB": 3.3,
+        "TC": 23.7,
+        "TD": 71.6,
+        "severe": 4.699999999999999,
+        "max_is_TD": true
+      },
+      {
+        "X_thr": -20,
+        "Y_thr": 12,
+        "TA": 0.6,
+        "TB": 4.1,
+        "TC": 11.5,
+        "TD": 83.9,
+        "severe": 4.699999999999999,
+        "max_is_TD": true
+      }
+    ],
+    "severe_share_range": [
+      4.6,
+      23.8
+    ],
+    "conclusion_robust_severe_small": true,
+    "max_class_always_TD": true
+  },
+  "dupkey_risk": {
+    "dup_county_names": 1,
+    "names_with_type_conflict": 1,
+    "conflict_rate_pct": 100.0,
+    "examples": [
+      {
+        "county": "鼓楼区",
+        "cities": [
+          "南京市",
+          "福州市",
+          "开封市"
+        ],
+        "types": [
+          "T-A",
+          "T-C",
+          "T-D"
+        ]
+      }
+    ]
+  },
+  "implication": "论文八局限中\"阈值未扫敏感性\"已补:九组阈值下重度份额3–25%、最大类恒为T-D,量级结论稳健;重名县类型冲突率直接量化了TOOLKIT §1.5的必要性"
+}
