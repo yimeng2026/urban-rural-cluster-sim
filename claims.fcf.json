@@ -1157,5 +1157,38 @@
       }
     ],
     "caveats": "2020户籍缺失留空不插值;2023→2024常住-12.73万在2024口径修订核对前不平滑(method_break字段);常住2014-2022为第三方汇编待原表核验;年度面板目前仅菏泽一城,流出斜率识别仍需第二城。"
+  },
+  {
+    "claim_id": "URNET.county-migration-full.2026-12",
+    "statement": "两期县级净迁移表v2: 用2020普查表3\"本县(市、区)\"列≈H(本县人户一致)替代不可得的公安户籍,配合H2010(2010表同列)→2621县双期NP=P−H净迁移可测;NP_change十年变化=-11305万;净迁入0县/净流出2620县;NP_direction:净迁入增加89/净流出增加2510。",
+    "main_metric": {
+      "name": "two_period_counties",
+      "direction": "higher_better",
+      "threshold": ">=2000"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "零假设:两期可匹配县<1000",
+      "params": {
+        "n_matched": 2621,
+        "NP2020": -19579.0,
+        "NP2010": -8272.0,
+        "NPchg": -11305.0,
+        "net_in_counties": 0,
+        "net_out_counties": 2620
+      }
+    },
+    "stop_conditions": [
+      "两期匹配<1000"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "通过",
+    "evidence": [
+      {
+        "name": "county_migration_full_v2.csv",
+        "sha256": "40943977fee0e477b2270531df4381126de364379233b1b04a368a2db20d0e45"
+      }
+    ],
+    "caveats": "H用普查表3本县列(本县人户一致)而非公安户籍——两者差异=户籍迁移未落地者;I仅含跨县迁入(不含本县乡镇间);自然增长未分离;区划变动±60%代理剔除;县名跨市重名用(city,county)复合键处理。"
   }
 ]

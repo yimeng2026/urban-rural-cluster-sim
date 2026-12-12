@@ -21,6 +21,18 @@ import numpy as np,pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')
 REPO=r'D:\_urbansim_work\urban_rural_cluster_sim'
 
+# v0.3: X×Y 全样本分型
+full=pd.read_csv(os.path.join(REPO,'outputs','hidden_shrinkers_full.csv'),encoding='utf-8-sig')
+full=full[(full.g_pct>-60)&(full.g_pct<60)]
+
+def typ(r):
+    if r.g_pct<=-15: return 'T-A 内城置换型' if r.cg_pct>=8 else 'T-B 结构衰定型'
+    return 'T-C 慢速流失型' if r.cg_pct>=8 else 'T-D 温和收缩型'
+full['type']=full.apply(typ,axis=1)
+dist=full.type.value_counts()
+print(f'v0.3 X×Y 分型 (n={len(full)}):')
+print((dist/dist.sum()*100).round(1).to_string())
+
 
 # ── v0.2 修正(2026-12-12):追采负面结果 + Z' 重定义 ──────────────────
 # 追采结论: 榆树/双峰/公主岭编制床位公开不可得(公主岭2025预算PDF仅给人员:
