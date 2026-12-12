@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菏泽年度面板 · 真实序列 × T9 推演对照</title>
+<style>
+:root{--ink:#1a1a2e;--sub:#666;--line:#e4e7ee;--blue:#1f5c8b;--bg:#f7f8fa;--ok:#1e8e4e;--bad:#c0392b;--gold:#c9a227}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(150deg,#12314f,#2a7ab0);color:#fff;padding:32px 28px;border-radius:0 0 16px 16px}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:13px;opacity:.88}
+h2{font-size:19px;margin:30px 0 8px;border-left:5px solid var(--blue);padding-left:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--blue)}
+.kpi span{font-size:11.5px;color:var(--sub)}
+svg{width:100%;height:auto}
+.legend{display:flex;gap:16px;font-size:12.5px;margin:4px 0;flex-wrap:wrap}
+.sw{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#D9E2F3;color:#1F3864;font-size:12px}
+.note{background:#FFF7E0;border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:12.5px;color:#6B5200;margin:12px 0}
+.g{color:var(--ok);font-weight:700}.r{color:var(--bad);font-weight:700}
+a{color:var(--blue);font-weight:700}
+footer{font-size:12px;color:#999;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<h1>菏泽年度面板：真实净迁移序列 × T9 推演对照</h1>
+<p>项目首份年度 G 面板（2014–2024，10 个连续年度值）与引擎 60 个月推演的同屏对照——真实数据检验推演形状，不是拟合出来的吻合。</p>
+</div></header>
+<div class="wrap">
+
+<div class="kpi">
+<div><b>−146.8 → −167.4</b><span>G 存量差（万人，2014→2024）</span></div>
+<div><b>−17.4% → −19.7%</b><span>G 率变化</span></div>
+<div><b>2023 起加速</b><span>此前十年稳定 −145~−153</span></div>
+<div><b>常住↑ 缺口↑</b><span>2014–2018 常住增长与净流出并存</span></div>
+</div>
+
+<h2>真实序列：常住、户籍与缺口（万人）</h2>
+<div class="card">
+<div class="legend"><span><span class="sw" style="background:#1f5c8b"></span>常住人口</span><span><span class="sw" style="background:#7a8aa0"></span>户籍人口</span><span><span class="sw" style="background:#c0392b"></span>G=常住−户籍（右移绘制）</span></div>
+<div id="realChart"></div>
+<p class="note"><b>2020 年户籍缺失留空</b>（不插值）；2024 年常住较 2023 −12.73 万，在核对 2024 统计口径修订前保留原值并标 method_break；2014–2022 常住为年鉴系列公开汇编（待原表核验），2023/2024 为公报值。</p>
+</div>
+
+<h2>逐年明细（10 个年度 G 值）</h2>
+<div class="card"><table id="tbl"></table></div>
+
+<h2>与 T9 推演的形状对照</h2>
+<div class="card">
+<div class="legend"><span><span class="sw" style="background:#c0392b"></span>真实：菏泽 G 率%</span><span><span class="sw" style="background:#1e8e4e"></span>引擎：规范四闸门 η</span><span><span class="sw" style="background:#c0392b;border-bottom:2px dashed #c0392b;height:0"></span>引擎：违背禁忌 η</span></div>
+<div id="cmpChart"></div>
+<table style="margin-top:10px">
+<tr><th>维度</th><th>真实菏泽（2014–2024）</th><th>引擎推演（60 月）</th><th>形状判定</th></tr>
+<tr><td>无干预/违背禁忌路径</td><td>缺口十年扩大 20.6 万，2023 后加速（−157→−167）</td><td>镇人口崩至 500，η 1.09→0.21</td><td class="r">同向：放任→深化</td></tr>
+<tr><td>规范路径</td><td class="g">尚未实施（观察期）</td><td>η 1.09→1.70，人口稳升</td><td>待验证</td></tr>
+<tr><td>常住增长≠回流</td><td>2014–2018 常住 +32.7 万而缺口扩大</td><td>引擎中 O/S/η 与总量解耦</td><td class="g">一致（关键校验）</td></tr>
+</table>
+<p class="note"><b>诚实边界：</b>引擎是镇村尺度 60 个月模拟，真实序列是县级 10 年——两者尺度与单位不同，对照只比<b>形状与方向</b>（放任路径缺口扩大 vs 收缩加速），不做数值拟合。"常住增长与缺口扩大并存"是引擎结构（η 与总量分离）第一次被真实年度数据正面校验。</p>
+</div>
+
+<h2>这个面板解锁了什么</h2>
+<div class="card">
+<p style="font-size:14px">① 年度净迁移面板从"受阻"改为"菏泽单城可行"——流出深化第一次在年度尺度连续可测；② 为流出斜率识别提供了第一个可扩样本的模板（同法可试山东其他市年鉴汇编）；③ 双重风险叠加县名单（122 县）中菏泽系 4 县（单县/成武已先行流失）可复用此面板结构。</p>
+</div>
+
+<footer>数据：panel/heze_annual_G_panel.csv ｜ 引擎：outputs/exp1_t9_*.csv ｜ 方法：scripts/heze_annual_panel.py ｜ 生成 2026-12-12 ｜ <a href="PORTAL.html">← 总入口</a> · <a href="T9_sandbox.html">T9 沙盘</a></footer>
+</div>
+
+<script>
+const D=[{"year":2014,"res":843.8,"hk":990.6,"G":-146.8,"gr":-17.4,"st":"third_party_assembled"},{"year":2015,"res":850.0,"hk":1003.06,"G":-153.06,"gr":-18.01,"st":"third_party_assembled"},{"year":2016,"res":862.3,"hk":1015.0,"G":-152.7,"gr":-17.71,"st":"third_party_assembled"},{"year":2017,"res":873.6,"hk":1019.0,"G":-145.4,"gr":-16.64,"st":"third_party_assembled"},{"year":2018,"res":876.5,"hk":1025.0,"G":-148.5,"gr":-16.94,"st":"third_party_assembled"},{"year":2019,"res":878.2,"hk":1026.0,"G":-147.8,"gr":-16.83,"st":"third_party_assembled"},{"year":2020,"res":879.6,"hk":null,"G":null,"gr":null,"st":"third_party_assembled"},{"year":2021,"res":873.2,"hk":1027.0,"G":-153.8,"gr":-17.61,"st":"third_party_assembled"},{"year":2022,"res":868.3,"hk":1021.0,"G":-152.7,"gr":-17.59,"st":"third_party_assembled"},{"year":2023,"res":863.55,"hk":1020.9,"G":-157.35,"gr":-18.22,"st":"verified_pub"},{"year":2024,"res":850.82,"hk":1018.24,"G":-167.42,"gr":-19.68,"st":"verified_pub"}];
+const OK=[1.091,1.094,1.164,1.17,1.176,1.669,1.674,1.68,1.686,1.692,1.697],BAD=[1.091,1.094,1.096,0.269,0.242,0.222,0.213,0.213,0.213,0.213,0.213];
+function draw(id,series,opts){
+  const w=900,h=opts.h||240,pad=46;
+  const all=series.flatMap(s=>s.data.filter(v=>v!=null));
+  const mn=Math.min(...all),mx=Math.max(...all);
+  const X=i=>pad+(w-2*pad)*i/(opts.n-1);
+  const Y=v=>h-pad-(h-2*pad)*(v-mn)/((mx-mn)||1);
+  let out='';
+  series.forEach(s=>{
+    let started=false,path='';
+    s.data.forEach((v,i)=>{if(v==null){started=false;return;}path+=(started?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)+' ';started=true;});
+    out+=`<path d="${path}" fill="none" stroke="${s.c}" stroke-width="2.5" ${s.dash?'stroke-dasharray="5 3"':''}/>`;
+    s.data.forEach((v,i)=>{if(v!=null)out+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${s.c}"/>`;});
+  });
+  opts.labels.forEach((lb,i)=>{if(i%2==0)out+=`<text x="${X(i)}" y="${h-pad+15}" font-size="10" fill="#999" text-anchor="middle">${lb}</text>`;});
+  [mn,(mn+mx)/2,mx].forEach(v=>{out+=`<text x="${pad-6}" y="${Y(v)+4}" font-size="10" fill="#999" text-anchor="end">${Math.round(v*10)/10}</text>`;});
+  document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#ccc"/><line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#ccc"/>${out}</svg>`;
+}
+const yrs=D.map(r=>r.year);
+draw('realChart',[
+ {c:'#1f5c8b',data:D.map(r=>r.res)},
+ {c:'#7a8aa0',data:D.map(r=>r.hk)},
+ {c:'#c0392b',data:D.map(r=>r.G!=null?r.G+300:null)},
+],{n:yrs.length,labels:yrs});
+draw('cmpChart',[
+ {c:'#c0392b',data:D.map(r=>r.gr)},
+ {c:'#1e8e4e',data:OK},
+ {c:'#c0392b',dash:true,data:BAD},
+],{n:yrs.length,labels:yrs,h:220});
+document.getElementById('tbl').innerHTML='<tr><th>年份</th><th>常住</th><th>户籍</th><th>G（万）</th><th>G率%</th><th>来源层级</th></tr>'+
+ D.map(r=>`<tr><td>${r.year}</td><td>${r.res}</td><td>${r.hk??'<span style="color:#aaa">缺(不插值)</span>'}</td><td>${r.G??'—'}</td><td class="r">${r.gr??'—'}</td><td style="font-size:11.5px;color:#888">${r.st}</td></tr>`).join('');
+</script>
+</body>
+</html>
