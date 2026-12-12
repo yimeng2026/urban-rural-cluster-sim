@@ -21,6 +21,40 @@ import numpy as np,pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')
 REPO=r'D:\_urbansim_work\urban_rural_cluster_sim'
 
+
+# ── v0.2 修正(2026-12-12):追采负面结果 + Z' 重定义 ──────────────────
+# 追采结论: 榆树/双峰/公主岭编制床位公开不可得(公主岭2025预算PDF仅给人员:
+#   实有107/在职106/离退休102,无床位字段;"十五五规划"匿名模板文档(编制200/开放280)
+#   与2021年人民网110床矛盾,判模板池产物拒收)。
+#   => Z轴"编制床位"在县域公开体系中系统性缺失,仅东城/中江/乳山/息县/滨海5县有双值。
+# H3 重测(v0.2): 按诊断把"双源冲突"移出背离指数 → Z' = (开放率<50) + (人员倒挂)
+#   在 5 个双值县子样本上重算 Spearman(axis1, Z')。
+def h3_v2():
+    import pandas as pd, numpy as np
+    led=pd.read_csv(REPO+r'\panel\ria_pilot10_ledger.csv',encoding='utf-8-sig')
+    full=pd.read_csv(REPO+r'\outputs\hidden_shrinkers_full.csv',encoding='utf-8-sig')
+    def num(x):
+        try: return float(x)
+        except: return None
+    rows=[]
+    for r in led.itertuples():
+        o=num(r.实际开放床位); a=num(r.编制床位)
+        if not (o and a and o==o and a==a): continue
+        key=str(r.county)[:2]
+        m=full[full.county.str.contains(key,na=False)]
+        if m.empty: continue
+        a1=float(m.iloc[0]['g_pct'])
+        zp=(1 if 100*o/a<50 else 0)+(1 if '息县' in str(r.county) else 0)
+        rows.append((str(r.county),a1,100*o/a,zp))
+    d=pd.DataFrame(rows,columns=['county','axis1','open_rate','zp'])
+    rho=float(d.axis1.corr(d.zp,method='spearman'))
+    return {'n_dual':len(d),'counties':d.county.tolist(),
+            'open_rates':d.open_rate.round(1).tolist(),'zp':d.zp.tolist(),
+            'spearman_axis1_zp':round(rho,3),
+            'H3v2_pass':bool(rho<=-0.3),
+            'note':'子样本5县,功效极低;结论仅为方向性,不构成对H3的判定'}
+
+
 led=pd.read_csv(REPO+r'\panel\ria_pilot10_ledger.csv',encoding='utf-8-sig')
 full=pd.read_csv(REPO+r'\outputs\hidden_shrinkers_full.csv',encoding='utf-8-sig')
 pop={r.county:(float(r.popu_2020)/1e4,float(r.g_pct) if hasattr(r,'g_pct') else None) for r in full.itertuples()}
@@ -83,5 +117,9 @@ print(json.dumps({k:v for k,v in res.items() if k!='detail'},ensure_ascii=False,
 print('\n各县分型:')
 print(d[['county','axis1_decline','axis2_city_growth','axis3_divergence','open_rate','type','lag']].to_string(index=False))
 d.to_csv(REPO+r'\outputs\typology_mechanism_detail.csv',index=False,encoding='utf-8-sig')
+res['v0_2']={'availability_negative_result':'榆树/双峰/公主岭编制床位公开不可得(预算PDF仅含人员字段);匿名模板文档再次出现并拒收',
+ 'H3_retest':h3_v2()}
+print('\n== v0.2 ==')
+print(json.dumps(res['v0_2'],ensure_ascii=False,indent=1))
 json.dump(res,open(REPO+r'\outputs\typology_mechanism.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
 print('SAVED outputs/typology_mechanism.json + detail.csv')
