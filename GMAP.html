@@ -43,8 +43,10 @@ footer{padding:16px 32px;color:var(--dim);font-size:12px;border-top:1px solid va
   <div class="panel">
     <div class="mode">
       <button class="on" data-mode="g">2020 户籍在外存量</button>
+      <button data-mode="g10">2010 户籍在外存量</button>
       <button data-mode="d">十年变化 ΔG</button>
       <button data-mode="r">流出强度 G/常住%</button>
+      <button data-mode="prov">省级汇总</button>
     </div>
     <div id="map"></div>
     <div class="legend">
@@ -78,9 +80,12 @@ let DATA=[],chart,mode='g';
 fetch('docs/assets/gmap_data.json').then(r=>r.json()).then(j=>{DATA=j;init();});
 function val(d){
   if(mode==='g') return d.g;
+  if(mode==='g10') return d.g10;
   if(mode==='d') return d.d;
   if(mode==='r') return (d.g!=null&&d.pop)?d.g/d.pop*100:null;
 }
+let PROV=[];
+fetch('docs/assets/gmap_province.json').then(r=>r.json()).then(j=>{PROV=j;});
 function init(){
   chart=echarts.init(document.getElementById('map'));
   document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.mode;render();});
@@ -94,8 +99,7 @@ function init(){
 }
 function nullGeo(){return null;}
 function render(){
-  const pts=DATA.filter(d=>val(d)!=null).map(d=>({name:d.n,value:[d.lng||0,0,d.val||0],data:d}));
-  // lng/lat stored? rebuild
+  if(mode==='prov'){renderProv();return;}
   const points=DATA.filter(d=>val(d)!=null).map(d=>({name:d.n,value:[d.lng, d.lat||34, val(d)],data:d}));
   chart.setOption({
     backgroundColor:'transparent',
@@ -107,6 +111,22 @@ function render(){
       symbolSize:v=>Math.min(3+Math.sqrt(Math.abs(v.value[2]))*3.2,34),
       itemStyle:{color:p=>p.value[2]>0?'#d9534f':'#3fa66b',opacity:0.82,borderColor:'rgba(255,255,255,0.4)',borderWidth:0.4},
       emphasis:{scale:1.4}
+    }],
+    visualMap:{show:false,min:-1,max:1,inRange:{color:['#3fa66b','#d9534f']}}
+  });
+}
+function renderProv(){
+  const points=PROV.map(p=>({name:p.p,value:[p.lng,p.lat,mode==='prov'?p.g20:p.g20],data:p}));
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{formatter:p=>{const d=p.data.data;return `<b>${d.p}</b>（${d.n} 县）<br>2020 户籍在外 = <b>${d.g20.toFixed(0)} 万</b><br>2010 = ${d.g10?d.g10.toFixed(0)+' 万':'—'}<br>十年增幅 = ${d.g10?((d.g20/d.g10-1)*100).toFixed(0)+'%':'—'}`;}},
+    geo:{map:'china',roam:true,itemStyle:{areaColor:'#131b2b',borderColor:'#2a3550'},emphasis:{label:{show:false}}},
+    series:[{
+      type:'scatter',coordinateSystem:'geo',
+      data:points,label:{show:true,position:'top',formatter:p=>p.name,fontSize:11,color:'#dbe4f5'},
+      symbolSize:v=>Math.min(8+Math.sqrt(Math.abs(v.value[2]))*2.6,48),
+      itemStyle:{color:'#d9534f',opacity:0.75,borderColor:'rgba(255,255,255,0.5)',borderWidth:0.6},
+      emphasis:{scale:1.2}
     }],
     visualMap:{show:false,min:-1,max:1,inRange:{color:['#3fa66b','#d9534f']}}
   });
