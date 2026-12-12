@@ -1,0 +1,92 @@
+{
+  "sources": [
+    {
+      "id": "A",
+      "name": "马克数据网 县域户籍人口 2000-2020",
+      "url": "https://www.macrodatas.cn/article/1147467994",
+      "coverage": "~2660区县, 55860条, 2000-2020",
+      "versions": [
+        "原始数据(优先)",
+        "线性插值(禁用)",
+        "回归填补(禁用)"
+      ],
+      "status": "identified_not_downloaded",
+      "priority": 1,
+      "use": "H_raw for 2010+2020",
+      "risk": "需确认哪些县缺失;插值版严禁混入"
+    },
+    {
+      "id": "B",
+      "name": "数研Lab 中国县域统计年鉴面板 2000-2021",
+      "url": "https://www.sydatalab.cn/content/802e298f-9006-4256-b4de-5ff35a0353a5/",
+      "coverage": "~2680区县, 2000-2021, 含户籍人口数",
+      "versions": [
+        "原始数据(优先)",
+        "插值版(禁用)"
+      ],
+      "status": "identified_not_downloaded",
+      "priority": 2,
+      "use": "H_raw 交叉核对",
+      "risk": "需区分原始vs插值"
+    },
+    {
+      "id": "B2",
+      "name": "数研Lab 中国县域统计年鉴面板 2000-2023 更新版",
+      "url": "https://www.sydatalab.cn/content/aded13c7-2376-4895-9bc9-12cc0d4292b7/",
+      "coverage": "同上+2022-2023",
+      "status": "identified_not_downloaded",
+      "priority": 2,
+      "use": "H_raw 更新版"
+    },
+    {
+      "id": "C1",
+      "name": "众鲤数据网 2020七普分县资料 八张表Excel",
+      "url": "https://zldatas.com/1737.html",
+      "coverage": "2020表3 迁入三分类, OCR+人工校对",
+      "status": "identified_not_downloaded",
+      "priority": 1,
+      "use": "I2020 by source type",
+      "risk": "需会员权限;需与PDF核对"
+    },
+    {
+      "id": "C2",
+      "name": "统计年鉴下载站 2020表3独立条目",
+      "url": "https://www.tjnjdata.com/navipage-n3022120106000103.html",
+      "coverage": "2020表3 PDF(可能含Excel)",
+      "status": "identified_not_downloaded",
+      "priority": 2,
+      "use": "表3校验",
+      "risk": "需金币"
+    },
+    {
+      "id": "D",
+      "name": "地球系统科学数据中心 人口普查分县数据集 2000/2010/2020",
+      "url": "https://www.geodata.cn/data/datadetails.html?dataguid=1666042922634&docid=724",
+      "coverage": "2000/2010/2020 三期, ~10.22MB",
+      "status": "identified_need_order",
+      "priority": 1,
+      "use": "独立核验来源",
+      "risk": "需数据订单审核;可能非出版物表3原版"
+    }
+  ],
+  "output_files": {
+    "A": "county_hukou_H_raw_2010_2020.xlsx",
+    "B": "census2020_county_table3.xlsx"
+  },
+  "rules": [
+    "只用原始版,不混插值/回归填补",
+    "本县(市、区)列≠户籍总人口H(后者含已迁出者)",
+    "保留原始行政区划代码和名称",
+    "保留原始单位(人/万人)",
+    "功能新区(经开区/高新区)单独标记",
+    "区划变更单独标记",
+    "数据缺失标missing,不插值"
+  ],
+  "h_panel_current": {
+    "rows": 67,
+    "counties": 55,
+    "cities": 5,
+    "provinces": 5,
+    "missing": "2597县无H(约80市未覆盖)"
+  }
+}
