@@ -1060,5 +1060,36 @@
       }
     ],
     "caveats": "五维(fiscal/org/property/connectivity/market)为中性默认2.5——分布为保守下限画像;县级现场核验后经configs/county_intake覆盖可细化到T9/T6路径;unittest 5/5通过。"
+  },
+  {
+    "claim_id": "URTYP.mechanism-model-v01.2026-12",
+    "statement": "三轴机制模型(收缩深度×虹吸强度×机构背离)14县实测:H1最大类占比>=40%通过(T-B 57.1%);H2 T-A与T-B背离差>=1未通过(0.12);H3 Spearman(收缩深度,背离)<=-0.3未通过且符号相反(+0.656)——诊断为Z轴覆盖伪影(冲突标记集中于浅收缩新采县,深收缩县缺编制床位致Z=0),v0.2须补齐Z后重测。",
+    "main_metric": {
+      "name": "H1_max_class_share",
+      "direction": "higher_better",
+      "threshold": ">=40%"
+    },
+    "zero_model": {
+      "type": "other",
+      "definition": "零假设:类型分布均匀(最大类<40%)且背离与收缩深度无关(|rho|<0.3)——H1否定均匀零假设;H2/H3的方向性预测未被支持",
+      "params": {
+        "H1": 57.1,
+        "H2_gap": 0.12,
+        "H3_rho": 0.656
+      }
+    },
+    "stop_conditions": [
+      "Z轴可得县<5(当前恰为5,已处边界)",
+      "样本<10县"
+    ],
+    "research_phase": "Confirmatory",
+    "verdict": "部分通过(H1通过;H2/H3未获支持,附失败诊断)",
+    "evidence": [
+      {
+        "name": "typology_mechanism.json",
+        "sha256": "11d2744036fb8e1033e542ce90bbfcc7e0e5619be3362e1fb89f82456380866b"
+      }
+    ],
+    "caveats": "n=14功效低,H2/H3为未获支持而非被否定;阈值为固定约定未扫敏感性;H3正号本质是采集批次与收缩深度的混淆——该诊断本身是模型价值;无因果声明。"
   }
 ]

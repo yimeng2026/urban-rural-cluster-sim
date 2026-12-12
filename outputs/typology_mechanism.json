@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-12",
+  "model": "typology-mechanism v0.1",
+  "n": 14,
+  "type_distribution": {
+    "T-B 结构衰定型": 8,
+    "T-A 内城置换型": 4,
+    "T-C 慢速流失型": 1,
+    "T-D 温和收缩型": 1
+  },
+  "hypotheses": {
+    "H1_max_class_share_pct": 57.1,
+    "H1_pass": true,
+    "H2_TA_minus_TB_divergence": 0.12,
+    "H2_pass": false,
+    "H3_spearman_decline_vs_divergence": 0.656,
+    "H3_pass": false
+  },
+  "lagging_counties": [],
+  "detail": [
+    {
+      "county": "滨海新区",
+      "province": "天津",
+      "city": "天津",
+      "axis1_decline": -16.69,
+      "axis2_city_growth": 7.25,
+      "axis3_divergence": 1,
+      "open_rate": 95.12,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "conflict_需复核"
+    },
+    {
+      "county": "鼓楼区",
+      "province": "江苏",
+      "city": "南京",
+      "axis1_decline": -26.02,
+      "axis2_city_growth": 16.38,
+      "axis3_divergence": 0,
+      "open_rate": NaN,
+      "type": "T-A 内城置换型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "榆树市",
+      "province": "吉林",
+      "city": "长春",
+      "axis1_decline": -27.96,
+      "axis2_city_growth": 3.42,
+      "axis3_divergence": 0,
+      "open_rate": NaN,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "九台区+德惠市+中韩（长春）国际合作示范区",
+      "province": "吉林",
+      "city": "长春",
+      "axis1_decline": -18.15,
+      "axis2_city_growth": 3.42,
+      "axis3_divergence": 0,
+      "open_rate": NaN,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "blocked"
+    },
+    {
+      "county": "秦淮区",
+      "province": "江苏",
+      "city": "南京",
+      "axis1_decline": -26.5,
+      "axis2_city_growth": 16.38,
+      "axis3_divergence": 0,
+      "open_rate": NaN,
+      "type": "T-A 内城置换型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "中江县",
+      "province": "四川",
+      "city": "德阳",
+      "axis1_decline": -20.29,
+      "axis2_city_growth": 2.17,
+      "axis3_divergence": 0,
+      "open_rate": 72.73,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "东城区",
+      "province": "北京",
+      "city": "北京",
+      "axis1_decline": -22.89,
+      "axis2_city_growth": 11.63,
+      "axis3_divergence": 1,
+      "open_rate": 44.3,
+      "type": "T-A 内城置换型",
+      "lag": false,
+      "status": "third_party+"
+    },
+    {
+      "county": "双峰县",
+      "province": "湖南",
+      "city": "娄底",
+      "axis1_decline": -19.69,
+      "axis2_city_growth": 1.12,
+      "axis3_divergence": 0,
+      "open_rate": NaN,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "平度市",
+      "province": "山东",
+      "city": "青岛",
+      "axis1_decline": -12.23,
+      "axis2_city_growth": 15.57,
+      "axis3_divergence": 1,
+      "open_rate": NaN,
+      "type": "T-C 慢速流失型",
+      "lag": false,
+      "status": "conflict_需复核"
+    },
+    {
+      "county": "硚口区",
+      "province": "湖北",
+      "city": "武汉",
+      "axis1_decline": -19.65,
+      "axis2_city_growth": 26.76,
+      "axis3_divergence": 1,
+      "open_rate": NaN,
+      "type": "T-A 内城置换型",
+      "lag": false,
+      "status": "conflict_需复核"
+    },
+    {
+      "county": "公主岭市",
+      "province": "吉林省",
+      "city": "长春",
+      "axis1_decline": -21.1,
+      "axis2_city_growth": 3.42,
+      "axis3_divergence": 0,
+      "open_rate": NaN,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "息县",
+      "province": "河南省",
+      "city": "信阳",
+      "axis1_decline": -16.08,
+      "axis2_city_growth": 2.05,
+      "axis3_divergence": 1,
+      "open_rate": 93.02,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "third_party"
+    },
+    {
+      "county": "乳山市",
+      "province": "山东省",
+      "city": "威海",
+      "axis1_decline": -18.94,
+      "axis2_city_growth": 3.63,
+      "axis3_divergence": 1,
+      "open_rate": 74.29,
+      "type": "T-B 结构衰定型",
+      "lag": false,
+      "status": "conflict_需复核"
+    },
+    {
+      "county": "定远县",
+      "province": "安徽省",
+      "city": "滁州",
+      "axis1_decline": -13.84,
+      "axis2_city_growth": 1.29,
+      "axis3_divergence": 1,
+      "open_rate": NaN,
+      "type": "T-D 温和收缩型",
+      "lag": false,
+      "status": "conflict_需复核"
+    }
+  ],
+  "honest_limits": [
+    "n=14 小样本,假设检验功效低;H2 若 T-A/T-B 任一类为空则不可判",
+    "Z 轴仅 5/14 县有开放率双值,背离指数覆盖不全——v0.2 需补双值县",
+    "阈值(-15%/8%/50%/1.5)为本文固定值,敏感性未扫;类型规则是约定不是推导",
+    "无因果:类型描述共现,不解释成因",
+    "机构数据年代 2013-2026 不齐"
+  ]
+}
